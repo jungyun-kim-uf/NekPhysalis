@@ -1,0 +1,9 @@
+-2
+1
+# polynomial_order_convergence P10; custom body-fitted generator.
+# Custom body-fitted generator only; do NOT use stock genbox.
+Box
+-12 -8
+-72 88 1.0
+0.0 40 1.0
+v  ,O  ,A  ,v

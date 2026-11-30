@@ -1,0 +1,18 @@
+[GENERAL]
+timeStepper = BDF2
+variableDt = no
+dt = 2.0000000000000001e-04
+writeInterval = 50000
+numSteps = 200000
+[PROBLEMTYPE]
+equation = incompNS
+axiSymmetry = yes
+swirl = no
+
+[PRESSURE]
+residualtol = 1E-6
+
+[VELOCITY]
+density = 1.0
+viscosity = 1.0000000000E-04
+residualtol = 1E-8

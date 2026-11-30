@@ -16,3 +16,10 @@ __pycache__/
 # Backup files
 *.bak
 *~
+
+# Nek5000 generated executable and runtime state
+nek5000
+.state
+*.o
+*.mod
+__pycache__/
