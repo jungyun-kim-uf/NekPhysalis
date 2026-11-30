@@ -1,0 +1,212 @@
+{
+  "status": "NOT_CLOSED",
+  "checks": [
+    {
+      "check": "PCORR node residual recomputation",
+      "status": "PASS",
+      "detail": "element-local values compared to solver phase summary"
+    },
+    {
+      "check": "final interior constrained velocity residual",
+      "status": "PASS",
+      "detail": "6.531989015363192e-09"
+    },
+    {
+      "check": "final cage residual",
+      "status": "PASS",
+      "detail": "5.236398282464337e-08"
+    },
+    {
+      "check": "transient cage preservation",
+      "status": "OBSERVED",
+      "detail": "peak sampled RMS=2.4775082; known baseline limitation, not closure failure"
+    },
+    {
+      "check": "pressure gauge-free matching",
+      "status": "PASS",
+      "detail": "raw=0.0670892623201165, gauge-free=1.5823112613210483e-17; absolute pressure units"
+    },
+    {
+      "check": "MPI rank evidence",
+      "status": "PASS",
+      "detail": "{'actual_log_ranks': [8], 'expected': 8, 'diagnostic_counts': {'velocity': 8, 'pressure': 8, 'expected': 64}, 'note': 'archive legacy expected value is not authoritative'}"
+    },
+    {
+      "check": "P sweep log coverage",
+      "status": "PASS",
+      "detail": "6/6"
+    },
+    {
+      "check": "P6 force and coefficient reproducibility",
+      "status": "PASS",
+      "detail": "force relative=1.300617e-07, coefficient vector relative=2.5708341e-07"
+    },
+    {
+      "check": "case configuration review",
+      "status": "REVIEW",
+      "detail": "inspect case_input_hashes.csv and diffs; confirm actual inputs and MPI log"
+    },
+    {
+      "check": "source provenance",
+      "status": "REVIEW",
+      "detail": "115 files, 2 differences; manual numerical diff/build review required"
+    },
+    {
+      "check": "BF checkpoint time",
+      "status": "REVIEW",
+      "detail": "BF step=200000, time=0.4000000000004; compare actual NP field time and steady convergence"
+    },
+    {
+      "check": "BF temporal convergence",
+      "status": "REVIEW",
+      "detail": "{'previous_time': 0.3000000000003, 'final_time': 0.4000000000004, 'velocity_RMS_Uinf': 0.0010430216838897583, 'pressure_gf_RMS': 6.641397112744754e-06}"
+    },
+    {
+      "check": "BF surface geometry",
+      "status": "PASS",
+      "detail": "max radial offset/a=8.0768435e-08; geometric face identification, confirm wall BC"
+    },
+    {
+      "check": "P6 field reproducibility",
+      "status": "PASS",
+      "detail": "[{'region': 'all', 'velocity_RMS_Uinf': 9.93854953957219e-10, 'velocity_relative_L2': 9.93836522591732e-10, 'pressure_gf_RMS': 3.824032159195661e-08}, {'region': 'exterior', 'velocity_RMS_Uinf': 9.93105811337297e-10, 'velocity_relative_L2': 9.930849420366667e-10, 'pressure_gf_RMS': 3.8194458685837546e-08}, {'region': 'interior', 'velocity_RMS_Uinf': 1.7389857018290743e-08, 'velocity_relative_L2': 1.646471055948047e-06, 'pressure_gf_RMS': 8.372739317025011e-07}]"
+    },
+    {
+      "check": "P6 field pressure reproducibility",
+      "status": "PASS",
+      "detail": "absolute pressure units; all/exterior/interior"
+    },
+    {
+      "check": "P6 actual GLL field crosscheck",
+      "status": "PASS",
+      "detail": "RMS=9.311507271639941e-17; max coordinate distance=1.802027509264653e-18; max copy error=5.4672143489065705e-16"
+    },
+    {
+      "check": "Stage38 direct logged three-way",
+      "status": "PASS",
+      "detail": "42/42 complete logged rings; 0 issues; review phase and BF time separately"
+    },
+    {
+      "check": "Stage38 coefficient phase",
+      "status": "REVIEW",
+      "detail": "writer checkpoint phase and BF reference time require independent review"
+    },
+    {
+      "check": "P3 sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "P5 sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "P6 sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "P8 sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "P10 sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "P12 sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "Pdiag sampling",
+      "status": "PASS",
+      "detail": "SEM ring coverage and interior quadrature"
+    },
+    {
+      "check": "P3 native interior RMS",
+      "status": "PASS",
+      "detail": "[{'P': 3, 'region': 'all_inside', 'kind': 'native_GLJ_GLL_geometric', 'n': 16, 'rms': 4.5503565318568727e-10, 'max': np.float64(8.640027860254225e-10)}]"
+    },
+    {
+      "check": "P5 native interior RMS",
+      "status": "PASS",
+      "detail": "[{'P': 5, 'region': 'all_inside', 'kind': 'native_GLJ_GLL_geometric', 'n': 44, 'rms': 1.4473212283320237e-08, 'max': np.float64(4.2839545762297216e-08)}]"
+    },
+    {
+      "check": "P6 native interior RMS",
+      "status": "PASS",
+      "detail": "[{'P': 6, 'region': 'all_inside', 'kind': 'native_GLJ_GLL_geometric', 'n': 60, 'rms': 3.016243686822492e-08, 'max': np.float64(1.4068781268183426e-07)}]"
+    },
+    {
+      "check": "P8 native interior RMS",
+      "status": "PASS",
+      "detail": "[{'P': 8, 'region': 'all_inside', 'kind': 'native_GLJ_GLL_geometric', 'n': 104, 'rms': 4.021126804355574e-09, 'max': np.float64(1.7742075637089838e-08)}]"
+    },
+    {
+      "check": "P10 native interior RMS",
+      "status": "PASS",
+      "detail": "[{'P': 10, 'region': 'all_inside', 'kind': 'native_GLJ_GLL_geometric', 'n': 156, 'rms': 8.63496674716735e-09, 'max': np.float64(8.459009620032362e-08)}]"
+    },
+    {
+      "check": "P12 native interior RMS",
+      "status": "PASS",
+      "detail": "[{'P': 12, 'region': 'all_inside', 'kind': 'native_GLJ_GLL_geometric', 'n': 224, 'rms': 1.2117753272330857e-08, 'max': np.float64(1.1709650241993393e-07)}]"
+    },
+    {
+      "check": "BF exterior and surface coverage",
+      "status": "REVIEW",
+      "detail": "inspect numerical errors and verify BF physical conditions/time/mesh convergence; SEM surface is background trace"
+    },
+    {
+      "check": "Optional independent Lamb reconstruction",
+      "status": "REVIEW",
+      "detail": "optional independent exact-surface reconstruction; Stage38 logged rings evaluated separately; requires source-verified phase"
+    },
+    {
+      "check": "traction validation",
+      "status": "REVIEW",
+      "detail": "requires verified viscosity and BF; inspect stress and pressure gauge convention"
+    },
+    {
+      "check": "physical leakage causality",
+      "status": "LIMITATION",
+      "detail": "SEM trace/interior velocity cannot establish physical leakage; requires independent physical-field definition and controlled comparison"
+    }
+  ],
+  "arguments": {
+    "root": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/00uniformmesh/NekPhysalis_uniformmesh_U20_2D_spectral_convergence_test_REVISED",
+    "diag": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/00uniformmesh/NekPhysalis_P6_64MPI_diagnostic/P06_U6400_HN3_GL048_S1S1_Q1140_DIAG_8MPI",
+    "bf": "/blue/bala1s/jungyun.kim/Nek5000-master/run/BF_S4_REPORT_CONVERGENCE_120CASES/02_polynomial_order_convergence_updated_dt/BF_Re100_P_24",
+    "bf_field": "set0.f00004",
+    "field": "set0.f00004",
+    "out": "BASELINE_FINAL",
+    "step": "40000",
+    "a": "0.005",
+    "z0": "0.0",
+    "Uinf": "1.0",
+    "viscosity": "0.0001",
+    "rho": "1.0",
+    "n_angle": "96",
+    "n_radius": "24",
+    "repro_tol": "0.001",
+    "node_tol": "1e-06",
+    "final_cage_tol": "1e-06",
+    "pressure_tol": "1e-06",
+    "expected_diag_ranks": "8",
+    "mpi_log": "None",
+    "bf_reviewed": "False",
+    "case_reviewed": "False",
+    "baseline_core": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/00uniformmesh/NekPhysalis_uniformmesh_U20_2D_spectral_convergence_test_REVISED/P06_U6400_HN3_GL048_S1S1_Q1140_32MPI/.nek_uniformmesh/core",
+    "diag_core": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/00uniformmesh/NekPhysalis_P6_64MPI_diagnostic/P06_U6400_HN3_GL048_S1S1_Q1140_DIAG_8MPI/.nek_uniformmesh/core",
+    "source_reviewed": "False",
+    "lamb_csv": "None",
+    "lamb_reviewed": "False",
+    "diagnostic_only": "False",
+    "stage38_only": "False",
+    "self_test": "False"
+  }
+}

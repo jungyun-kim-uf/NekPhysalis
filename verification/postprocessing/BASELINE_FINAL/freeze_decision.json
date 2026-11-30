@@ -1,0 +1,13 @@
+{
+  "numerical_development_status": "DEVELOPMENT_NUMERICAL_CHECKS_PASS",
+  "required_checks_not_passed": [],
+  "publication_status": "REVIEW_REQUIRED",
+  "publication_open_items": [
+    "BF local spatial and temporal uncertainty and wall BC",
+    "Lamb coefficient evaluation phase",
+    "exact Lamb surface velocity, pressure and traction",
+    "compiled binary provenance",
+    "quadrature refinement of interior volume metric"
+  ],
+  "note": "No automatic git freeze; no claim of physical leakage or exact surface no-slip verification."
+}

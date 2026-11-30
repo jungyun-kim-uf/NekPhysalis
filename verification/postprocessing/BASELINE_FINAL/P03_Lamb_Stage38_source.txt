@@ -1,0 +1,590 @@
+15375:       subroutine s35ad_axisym8_vel(s35rx,s35ry,s35rz,
+15376:      $ s35rr,s35a,s35nu,s35ux,s35uy,s35uz)
+15377:       real s35rx,s35ry,s35rz,s35rr,s35a,s35nu
+15378:       real s35ux,s35uy,s35uz
+15379:       real s35p8(8),s35f8(8),s35pr8(8),s35fr8(8)
+15380:       common /s35ad_lamb8/ s35p8,s35f8,s35pr8,s35fr8
+15381: 
+15382:       real s35ct,s35st,s35rho,s35cp,s35sp
+15383:       real s35roa,s35y,s35dy,s35fn
+15384:       real s35au1,s35au2,s35au3
+15385:       real s35bu1,s35bu2,s35bu3
+15386:       real s35pr,s35pt,s35fr,s35ft
+15387:       real s35ur,s35ut,s35up
+15388:       integer s35n
+15389: 
+15390:       s35ux=0.0
+15391:       s35uy=0.0
+15392:       s35uz=0.0
+15393:       if (s35rr.le.1.0e-30) return
+15394: 
+15395:       s35ct=s35rz/s35rr
+15396:       s35rho=sqrt(s35rx*s35rx+s35ry*s35ry)
+15397:       s35st=s35rho/s35rr
+15398:       if (s35rho.gt.1.0e-30) then
+15399:          s35cp=s35rx/s35rho
+15400:          s35sp=s35ry/s35rho
+15401:       else
+15402:          s35cp=1.0
+15403:          s35sp=0.0
+15404:       endif
+15405:       s35roa=s35rr/max(s35a,1.0e-30)
+15406:       s35ur=0.0
+15407:       s35ut=0.0
+15408: 
+15409:       do s35n=1,3
+15410:          s35fn=float(s35n)
+15411:          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+15412: 
+15413:          s35au1=s35fn*(s35fn+3.0)
+15414:      $      /(2.0*(2.0*s35fn+3.0))*s35roa**(s35n+1)
+15415:          s35au2=0.25*s35fn*(s35fn-2.0)*s35roa**(-s35n)
+15416:          s35au3=-0.25*s35fn*s35fn*(2.0*s35fn+1.0)
+15417:      $      /(2.0*s35fn+3.0)*s35roa**(-(s35n+2))
+15418: 
+15419:          s35pr=(s35nu/s35a)*
+15420:      $      (s35au1/(s35fn+3.0)
+15421:      $      +s35au3/(-s35fn))*s35p8(s35n)
+15422:          s35pt=(s35nu/s35a)*
+15423:      $      (s35au1/(s35fn*(s35fn+1.0))
+15424:      $      +s35au3/(s35fn*(s35fn+1.0)))
+15425:      $      *s35p8(s35n)
+15426: 
+15427:          if (s35n.eq.2) then
+15428:             s35pr=s35pr-(s35nu/s35a)*0.25*s35fn
+15429:      $         *s35roa**(-s35n)*s35p8(s35n)
+15430:          else if (abs(s35au2).gt.1.0e-30) then
+15431:             s35pr=s35pr+(s35nu/s35a)*
+15432:      $         s35au2/(-s35fn+2.0)*s35p8(s35n)
+15433:             s35pt=s35pt+(s35nu/s35a)*
+15434:      $         s35au2/(s35fn*(s35fn+1.0))*s35p8(s35n)
+15435:          endif
+15436: 
+15437:          s35bu1=s35fn*(s35fn+1.0)*s35roa**(s35n-1)
+15438:          s35bu2=0.5*s35fn*(s35fn-2.0)*(2.0*s35fn+1.0)
+15439:      $      *s35roa**(-s35n)
+15440:          s35bu3=-0.5*s35fn*s35fn*(2.0*s35fn-1.0)
+15441:      $      *s35roa**(-(s35n+2))
+15442: 
+15443:          s35fr=(s35nu/s35a)*
+15444:      $      (s35bu1/(s35fn+1.0)
+15445:      $      +s35bu3/(-s35fn))*s35f8(s35n)
+15446:          s35ft=(s35nu/s35a)*
+15447:      $      (s35bu1/(s35fn*(s35fn+1.0))
+15448:      $      +s35bu3/(s35fn*(s35fn+1.0)))
+15449:      $      *s35f8(s35n)
+15450: 
+15451:          if (s35n.eq.2) then
+15452:             s35fr=s35fr-(s35nu/s35a)*0.5*s35fn
+15453:      $         *(2.0*s35fn+1.0)*s35roa**(-s35n)
+15454:      $         *s35f8(s35n)
+15455:          else if (abs(s35bu2).gt.1.0e-30) then
+15456:             s35fr=s35fr+(s35nu/s35a)*
+15457:      $         s35bu2/(-s35fn+2.0)*s35f8(s35n)
+15458:             s35ft=s35ft+(s35nu/s35a)*
+15459:      $         s35bu2/(s35fn*(s35fn+1.0))*s35f8(s35n)
+15460:          endif
+15461: 
+15462:          s35ur=s35ur+(s35pr+s35fr)*s35y
+15463:          s35ut=s35ut+(s35pt+s35ft)*s35dy
+15464:       enddo
+15465: 
+15466:       s35up=s35ur*s35st+s35ut*s35ct
+15467:       s35ux=s35up*s35cp
+15468:       s35uy=s35up*s35sp
+15469:       s35uz=s35ur*s35ct-s35ut*s35st
+15470:       return
+15471:       end
+15472: 
+15473:       subroutine s35ad_axisym8_press(s35rx,s35ry,s35rz,
+15474:      $ s35rr,s35a,s35ptil)
+15475:       include 'SIZE'
+15476:       include 'TOTAL'
+15477:       real s35rx,s35ry,s35rz,s35rr,s35a,s35ptil
+15478:       real s35p8(8),s35f8(8),s35pr8(8),s35fr8(8)
+15479:       common /s35ad_lamb8/ s35p8,s35f8,s35pr8,s35fr8
+15480: 
+15481:       real s35rho,s35mu,s35nu,s35roa,s35aor
+15482:       real s35ct,s35y,s35dy,s35fn,s35ap,s35bp,s35pl
+15483:       integer s35n
+15484: 
+15485:       s35ptil=0.0
+15486:       if (s35rr.le.1.0e-30) return
+15487:       s35rho=max(abs(param(1)),1.0e-30)
+15488:       s35mu=abs(param(2))
+15489:       s35nu=s35mu/s35rho
+15490:       s35roa=s35rr/max(s35a,1.0e-30)
+15491:       s35aor=s35a/max(s35rr,1.0e-30)
+15492:       s35ct=s35rz/s35rr
+15493:       s35pl=0.0
+15494: 
+15495:       do s35n=1,3
+15496:          s35fn=float(s35n)
+15497:          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+15498:          s35ap=(1.0-0.5*s35fn*(2.0*s35fn-1.0)
+15499:      $      /(s35fn+1.0)*s35aor**(2*s35n+1))*s35roa**s35n
+15500:          s35bp=-(s35fn*(2.0*s35fn-1.0)*(2.0*s35fn+1.0)
+15501:      $      /(s35fn+1.0))*s35aor**(s35n+1)
+15502:          s35pl=s35pl+
+15503:      $      (s35ap*s35p8(s35n)+s35bp*s35f8(s35n))*s35y
+15504:       enddo
+15505:       s35ptil=(s35mu*s35nu/(s35a*s35a))*s35pl
+15506:       return
+15507:       end
+15508: 
+16414:       subroutine s35ad_write_signature
+16415: c     Cheap restart-smoke signature: global U and gauge-free P norms plus
+16416: c     the committed N=1..8 coefficient vector.
+16417:       include 'SIZE'
+16418:       include 'TOTAL'
+16419: 
+16420:       real s35p8(8),s35f8(8),s35pr8(8),s35fr8(8)
+16421:       common /s35ad_lamb8/ s35p8,s35f8,s35pr8,s35fr8
+16422: 
+16423:       real s35su2,s35sp,s35sp2,s35sw,s35w,s35pm
+16424:       real s35un,s35pn
+16425:       integer s35i,s35j,s35k,s35e,s35fu
+16426: 
+16427:       s35su2=0.0
+16428:       do s35e=1,nelv
+16429:       do s35k=1,lz1
+16430:       do s35j=1,ly1
+16431:       do s35i=1,lx1
+16432:          s35w=bm1(s35i,s35j,s35k,s35e)
+16433:          s35su2=s35su2+s35w*
+16434:      $      (vx(s35i,s35j,s35k,s35e)**2+
+16435:      $       vy(s35i,s35j,s35k,s35e)**2)
+16436:       enddo
+16437:       enddo
+16438:       enddo
+16439:       enddo
+16440:       s35su2=glsum(s35su2,1)
+16441: 
+16442:       s35sp=0.0
+16443:       s35sw=0.0
+16444:       do s35e=1,nelv
+16445:       do s35k=1,lz2
+16446:       do s35j=1,ly2
+16447:       do s35i=1,lx2
+16448:          s35w=bm2(s35i,s35j,s35k,s35e)
+16449:          s35sp=s35sp+s35w*pr(s35i,s35j,s35k,s35e)
+16450:          s35sw=s35sw+s35w
+16451:       enddo
+16452:       enddo
+16453:       enddo
+16454:       enddo
+16455:       s35sp=glsum(s35sp,1)
+16456:       s35sw=glsum(s35sw,1)
+16457:       s35pm=s35sp/max(s35sw,1.0e-30)
+16458: 
+16459:       s35sp2=0.0
+16460:       do s35e=1,nelv
+16461:       do s35k=1,lz2
+16462:       do s35j=1,ly2
+16463:       do s35i=1,lx2
+16464:          s35w=bm2(s35i,s35j,s35k,s35e)
+16465:          s35pn=pr(s35i,s35j,s35k,s35e)-s35pm
+16466:          s35sp2=s35sp2+s35w*s35pn*s35pn
+16467:       enddo
+16468:       enddo
+16469:       enddo
+16470:       enddo
+16471:       s35sp2=glsum(s35sp2,1)
+16472: 
+16473:       s35un=sqrt(max(s35su2,0.0))
+16474:       s35pn=sqrt(max(s35sp2,0.0))
+16475: 
+16476:       if (nid.eq.0) then
+16477:          s35fu=994
+16478:          if (istep.eq.0) then
+16479:             open(s35fu,file='stage35AD_signature.dat',
+16480:      $           status='replace')
+16481:             write(s35fu,'(A)')
+16482:      $       '# step time Unorm PmfNorm P1..P8 Phi1..Phi8'
+16483:          else
+16484:             open(s35fu,file='stage35AD_signature.dat',
+16485:      $           status='unknown',position='append')
+16486:          endif
+16487:          write(s35fu,'(I10,1x,1p19e22.13)') istep,time,
+16488:      $      s35un,s35pn,s35p8,s35f8
+16489:          close(s35fu)
+16490:       endif
+16491: 
+16492:       return
+16493:       end
+16494: 
+16495: c     Layered restart audit.
+16496: c       mode 1: immediately after Nek full_restart load
+16497: c       mode 2: immediately after Physalis sidecar restore
+16498: c       mode 3: after U8/P8 cage reconstruction
+16499: c       mode 4: source reference snapshot
+16500: c       mode 5: first continued step after replay
+16501:       include 'SIZE'
+16502:       include 'TOTAL'
+16503: 
+16504:       integer s35mode
+16505:       integer s35slot,s35fu,s35i,s35j,s35k,s35e
+16506:       integer s35ncu,s35ncp
+16507:       character*80 s35name
+16508:       real s35u2,s35uz2,s35ur2
+16509:       real s35psum,s35pwt,s35pm,s35p2,s35px,s35px2
+16510:       real s35pp,s35w
+16511:       real s35cu2,s35cp2,s35cpm,s35cpw
+16512:       real s35hs
+16513:       real s35tiny
+16514:       parameter(s35tiny=1.0e-300)
+16515: 
+16516:       real s35p8(8),s35f8(8),s35pr8(8),s35fr8(8)
+16517:       common /s35ad_lamb8/ s35p8,s35f8,s35pr8,s35fr8
+16518: 
+16519:       real p_re(4,5),p_im(4,5),phi_re(4,5),phi_im(4,5)
+16520:       real v_re(4,5),v_im(4,5)
+16521:       real p_re_old(4,5),p_im_old(4,5)
+16522:       real phi_re_old(4,5),phi_im_old(4,5)
+16523:       real v_re_old(4,5),v_im_old(4,5)
+16524:       common /phys_lamb/ p_re,p_im,phi_re,phi_im,v_re,v_im,
+16525:      $ p_re_old,p_im_old,phi_re_old,phi_im_old,
+16526:      $ v_re_old,v_im_old
+16527: 
+16528:       integer phmax
+16529:       parameter(phmax=2*lorder-1)
+16530:       real ph_x(3,phmax),ph_w(3,phmax),ph_acc(3,phmax)
+16531:       real ph_pr(4,5,phmax),ph_pi(4,5,phmax)
+16532:       real ph_fr(4,5,phmax),ph_fi(4,5,phmax)
+16533:       real ph_vr(4,5,phmax),ph_vi(4,5,phmax)
+16534:       real ph_pref(phmax)
+16535:       common /physalis_history_r/ ph_x,ph_w,ph_acc,
+16536:      $ ph_pr,ph_pi,ph_fr,ph_fi,ph_vr,ph_vi,ph_pref
+16537:       integer ph_initialized,ph_count
+16538:       common /physalis_history_i/ ph_initialized,ph_count
+16539: 
+16540:       real phys_pressure_ref
+16541:       common /physalis_pressure_reference/ phys_pressure_ref
+16542:       integer phys_pressure_ref_step
+16543:       common /physalis_pressure_reference_i/
+16544:      $ phys_pressure_ref_step
+16545: 
+16546:       integer mask_inside_u(lx1,ly1,lz1,lelv)
+16547:       integer mask_cage_u(lx1,ly1,lz1,lelv)
+16548:       integer mask_inside_p(lx2,ly2,lz2,lelv)
+16549:       integer mask_cage_p(lx2,ly2,lz2,lelv)
+16550:       common /physalis_masks_u/ mask_inside_u,mask_cage_u
+16551:       common /physalis_masks_p/ mask_inside_p,mask_cage_p
+16552: 
+16553:       real u_bc_cage(lx1,ly1,lz1,lelv)
+16554:       real v_bc_cage(lx1,ly1,lz1,lelv)
+16555:       real w_bc_cage(lx1,ly1,lz1,lelv)
+16556:       real p_bc_cage(lx2,ly2,lz2,lelv)
+16557:       common /physalis_bc_u/ u_bc_cage,v_bc_cage,w_bc_cage
+16558:       common /physalis_bc_p/ p_bc_cage
+16559: 
+16560:       integer stage24_active,stage24_udyn,stage24_pdyn
+16561:       integer stage24_ref_saved
+16562:       common /stage24_ctl_i/ stage24_active,stage24_udyn,
+16563:      $ stage24_pdyn,stage24_ref_saved
+16564: 
+16565:       integer phys_vmask_valid
+16566:       common /physalis_vmask_ctl/ phys_vmask_valid
+16567: 
+16568: c     Field signatures.
+16569:       s35uz2=0.0
+16570:       s35ur2=0.0
+16571:       do s35e=1,nelv
+16572:       do s35k=1,lz1
+16573:       do s35j=1,ly1
+16574:       do s35i=1,lx1
+16575:          s35w=bm1(s35i,s35j,s35k,s35e)
+16576:          s35uz2=s35uz2+s35w*vx(s35i,s35j,s35k,s35e)**2
+16577:          s35ur2=s35ur2+s35w*vy(s35i,s35j,s35k,s35e)**2
+16578:       enddo
+16579:       enddo
+16580:       enddo
+16581:       enddo
+16582:       s35uz2=glsum(s35uz2,1)
+16583:       s35ur2=glsum(s35ur2,1)
+16584:       s35u2=s35uz2+s35ur2
+16585: 
+16586:       s35psum=0.0
+16587:       s35pwt=0.0
+16588:       do s35e=1,nelv
+16589:       do s35k=1,lz2
+16590:       do s35j=1,ly2
+16591:       do s35i=1,lx2
+16592:          s35w=bm2(s35i,s35j,s35k,s35e)
+16593:          s35psum=s35psum+s35w*pr(s35i,s35j,s35k,s35e)
+16594:          s35pwt=s35pwt+s35w
+16595:       enddo
+16596:       enddo
+16597:       enddo
+16598:       enddo
+16599:       s35psum=glsum(s35psum,1)
+16600:       s35pwt=glsum(s35pwt,1)
+16601:       s35pm=s35psum/max(s35pwt,s35tiny)
+16602: 
+16603:       s35p2=0.0
+16604:       s35px=0.0
+16605:       s35px2=0.0
+16606:       do s35e=1,nelv
+16607:       do s35k=1,lz2
+16608:       do s35j=1,ly2
+16609:       do s35i=1,lx2
+16610:          s35w=bm2(s35i,s35j,s35k,s35e)
+16611:          s35pp=pr(s35i,s35j,s35k,s35e)-s35pm
+16612:          s35p2=s35p2+s35w*s35pp*s35pp
+16613:          s35px=s35px+s35w*xm2(s35i,s35j,s35k,s35e)*s35pp
+16614:          s35px2=s35px2+s35w*xm2(s35i,s35j,s35k,s35e)**2
+16615:      $      *s35pp
+16616:       enddo
+16617:       enddo
+16618:       enddo
+16619:       enddo
+16620:       s35p2=glsum(s35p2,1)
+16621:       s35px=glsum(s35px,1)
+16622:       s35px2=glsum(s35px2,1)
+16623: 
+16624: c     Cage signatures.
+16625:       s35cu2=0.0
+16626:       s35ncu=0
+16627:       do s35e=1,nelv
+16628:       do s35k=1,lz1
+16629:       do s35j=1,ly1
+16630:       do s35i=1,lx1
+16631:          if (mask_cage_u(s35i,s35j,s35k,s35e).eq.1) then
+16632:             s35cu2=s35cu2+
+16633:      $       u_bc_cage(s35i,s35j,s35k,s35e)**2+
+16634:      $       v_bc_cage(s35i,s35j,s35k,s35e)**2
+16635:             s35ncu=s35ncu+1
+16636:          endif
+16637:       enddo
+16638:       enddo
+16639:       enddo
+16640:       enddo
+16641:       s35cu2=glsum(s35cu2,1)
+16642:       s35ncu=iglsum(s35ncu,1)
+16643: 
+16644:       s35cpm=0.0
+16645:       s35cpw=0.0
+16646:       s35ncp=0
+16647:       do s35e=1,nelv
+16648:       do s35k=1,lz2
+16649:       do s35j=1,ly2
+16650:       do s35i=1,lx2
+16651:          if (mask_cage_p(s35i,s35j,s35k,s35e).eq.1) then
+16652:             s35cpm=s35cpm+p_bc_cage(s35i,s35j,s35k,s35e)
+16653:             s35cpw=s35cpw+1.0
+16654:             s35ncp=s35ncp+1
+16655:          endif
+16656:       enddo
+16657:       enddo
+16658:       enddo
+16659:       enddo
+16660:       s35cpm=glsum(s35cpm,1)
+16661:       s35cpw=glsum(s35cpw,1)
+16662:       s35ncp=iglsum(s35ncp,1)
+16663:       s35cpm=s35cpm/max(s35cpw,1.0)
+16664: 
+16665:       s35cp2=0.0
+16666:       do s35e=1,nelv
+16667:       do s35k=1,lz2
+16668:       do s35j=1,ly2
+16669:       do s35i=1,lx2
+16670:          if (mask_cage_p(s35i,s35j,s35k,s35e).eq.1) then
+16671:             s35pp=p_bc_cage(s35i,s35j,s35k,s35e)-s35cpm
+16672:             s35cp2=s35cp2+s35pp*s35pp
+16673:          endif
+16674:       enddo
+16675:       enddo
+16676:       enddo
+16677:       enddo
+16678:       s35cp2=glsum(s35cp2,1)
+16679: 
+16680:       s35hs=0.0
+16681:       do s35i=1,phmax
+16682:          s35hs=s35hs+ph_pref(s35i)**2
+16683:       enddo
+16684:       s35hs=glsum(s35hs,1)
+16685: 
+16686:       if (nid.ne.0) return
+16687: 
+16688:       s35slot=istep+1
+16689:       if (s35mode.eq.1)
+16690:      $   write(s35name,'(A,I1,A)')
+16691:      $   'stage35AE_load_slot',s35slot,'.dat'
+16692:       if (s35mode.eq.2)
+16693:      $   write(s35name,'(A,I1,A)')
+16694:      $   'stage35AE_state_slot',s35slot,'.dat'
+16695:       if (s35mode.eq.3)
+16696:      $   write(s35name,'(A,I1,A)')
+16697:      $   'stage35AE_cage_slot',s35slot,'.dat'
+16698:       if (s35mode.eq.4)
+16699:      $   write(s35name,'(A,I9.9,A)')
+16700:      $   'stage35AE_src_step',istep,'.dat'
+16701:       if (s35mode.eq.5)
+16702:      $   write(s35name,'(A)')
+16703:      $   'stage35AE_continue_step8.dat'
+16704: 
+16705:       s35fu=995
+16706:       open(s35fu,file=s35name,status='replace',form='formatted')
+16707:       write(s35fu,'(A,2I12,1pE24.16)')
+16708:      $   'META ',s35mode,istep,time
+16709:       write(s35fu,'(A,1p6E24.16)')
+16710:      $   'FIELD ',s35u2,s35uz2,s35ur2,s35p2,s35px,s35px2
+16711:       write(s35fu,'(A,1p8E24.16)') 'P8C ',s35p8
+16712:       write(s35fu,'(A,1p8E24.16)') 'F8C ',s35f8
+16713:       write(s35fu,'(A,1p8E24.16)') 'P8R ',s35pr8
+16714:       write(s35fu,'(A,1p8E24.16)') 'F8R ',s35fr8
+16715:       write(s35fu,'(A,1p4E24.16)')
+16716:      $   'LP ',(p_re(s35i,1),s35i=1,4)
+16717:       write(s35fu,'(A,1p4E24.16)')
+16718:      $   'LF ',(phi_re(s35i,1),s35i=1,4)
+16719:       write(s35fu,'(A,1p4E24.16)')
+16720:      $   'LPO ',(p_re_old(s35i,1),s35i=1,4)
+16721:       write(s35fu,'(A,1p4E24.16)')
+16722:      $   'LFO ',(phi_re_old(s35i,1),s35i=1,4)
+16723:       write(s35fu,'(A,1p3E24.16)')
+16724:      $   'CAGE ',s35cu2,s35cp2,s35cpm
+16725:       write(s35fu,'(A,4I12)')
+16726:      $   'COUNT ',s35ncu,s35ncp,ph_initialized,ph_count
+16727:       write(s35fu,'(A,1p2E24.16,3I12)')
+16728:      $   'CTRL ',phys_pressure_ref,s35hs,
+16729:      $   phys_pressure_ref_step,stage24_ref_saved,phys_vmask_valid
+16730:       close(s35fu)
+16731: 
+16732:       return
+16733:       end
+16734: 
+18027:       subroutine stage38_sample_near_sphere
+18028:       include 'SIZE'
+18029:       include 'TOTAL'
+18030:       integer nr,nt,ns
+18031:       parameter(nr=7,nt=48,ns=nr*nt)
+18032:       real ra(nr),xi(nt),wi(nt)
+18033:       real x(ns),y(ns),z(ns),ur(ns),uz(ns),p(ns)
+18034:       real luz(ns),lur(ns),lp(ns)
+18035:       real uzdz(ns),uzdr(ns),urdz(ns),urdr(ns)
+18036:       real rrhat(ns),muhat(ns),what(ns)
+18037:       real rst(ldim,ns),dist(ns)
+18038:       integer rc(ns),proc(ns),el(ns),rid(ns),tid(ns)
+18039:       real s38pm(lx1,ly1,lz1,lelt)
+18040:       real s38pw1(lx1,ly1,lz1,lelt)
+18041:       real s38pw2(lx1,ly1,lz1,lelt)
+18042:       real g1(lx1,ly1,lz1,lelt)
+18043:       real g2(lx1,ly1,lz1,lelt)
+18044:       real g3(lx1,ly1,lz1,lelt)
+18045:       real g4(lx1,ly1,lz1,lelt)
+18046:       real gd(lx1,ly1,lz1,lelt)
+18047:       real phys_xp,phys_yp,phys_zp,phys_up,phys_vp,phys_wp
+18048:       real phys_ox,phys_oy,phys_oz,phys_a,phys_rhop
+18049:       common /physalis_particle/ phys_xp,phys_yp,phys_zp,
+18050:      $ phys_up,phys_vp,phys_wp,phys_ox,phys_oy,phys_oz,
+18051:      $ phys_a,phys_rhop
+18052:       integer ih_intp
+18053:       common /intp_h/ ih_intp
+18054:       logical intp_phys_rdy
+18055:       common /phys_intp_rdy/ intp_phys_rdy
+18056:       integer npp,nidd,nekcomm,nekgroup,nekreal
+18057:       common /nekmpi/ nidd,npp,nekcomm,nekgroup,nekreal
+18058:       real rho,mu,nu,rr,ddr,ddz,ultheta
+18059:       real tol
+18060:       integer k,j,id,n,nfail,nfailg,ltot,i
+18061:       character*80 fname
+18062: 
+18063:       ra(1)=1.05d0
+18064:       ra(2)=1.10d0
+18065:       ra(3)=1.14d0
+18066:       ra(4)=1.15d0
+18067:       ra(5)=1.20d0
+18068:       ra(6)=1.30d0
+18069:       ra(7)=1.50d0
+18070:       call s35ar_gl_init(xi,wi)
+18071:       n=0
+18072:       do k=1,nr
+18073:        do j=1,nt
+18074:         id=(k-1)*nt+j
+18075:         if(mod(id-1,np).ne.nid) cycle
+18076:         n=n+1
+18077:         rid(n)=k
+18078:         tid(n)=j
+18079:         rrhat(n)=ra(k)
+18080:         muhat(n)=xi(j)
+18081:         what(n)=wi(j)
+18082:         ddz=phys_a*ra(k)*xi(j)
+18083:         ddr=phys_a*ra(k)*sqrt(max(0.0d0,1.0d0-xi(j)**2))
+18084:         x(n)=phys_zp+ddz
+18085:         y(n)=ddr
+18086:         z(n)=0.0d0
+18087:        enddo
+18088:       enddo
+18089:       ltot=lx1*ly1*lz1*nelt
+18090:       if (.not.intp_phys_rdy) then
+18091:          tol=5.0d-13
+18092:          call fgslib_findpts_setup(ih_intp,nekcomm,npp,ldim,
+18093:      $       xm1,ym1,zm1,lx1,ly1,lz1,nelt,
+18094:      $       2*lx1,2*ly1,2*lz1,0.01,
+18095:      $       ltot,ltot,256,tol)
+18096:          intp_phys_rdy=.true.
+18097:       endif
+18098:       call fgslib_findpts(ih_intp,rc,1,proc,1,el,1,
+18099:      $  rst,ldim,dist,1,x,1,y,1,z,1,n)
+18100:       nfail=0
+18101:       do i=1,n
+18102:         if(rc(i).ge.2) nfail=nfail+1
+18103:       enddo
+18104:       nfailg=iglsum(nfail,1)
+18105:       if(nfailg.gt.0) then
+18106:         if(nid.eq.0) write(6,'(A,I8)')
+18107:      $   'U20R FATAL: near ring findpts failures=',nfailg
+18108:         call exitt
+18109:       endif
+18110:       call fgslib_findpts_eval(ih_intp,uz,1,rc,1,
+18111:      $ proc,1,el,1,rst,ldim,n,vx)
+18112:       call fgslib_findpts_eval(ih_intp,ur,1,rc,1,
+18113:      $ proc,1,el,1,rst,ldim,n,vy)
+18114:       if(lx2.ne.lx1) then
+18115:         call mappr(s38pm,pr,s38pw1,s38pw2)
+18116:       else
+18117:         call copy(s38pm,pr,ltot)
+18118:       endif
+18119:       call fgslib_findpts_eval(ih_intp,p,1,rc,1,
+18120:      $ proc,1,el,1,rst,ldim,n,s38pm)
+18121:       call gradm1(g1,g2,gd,vx)
+18122:       call gradm1(g3,g4,gd,vy)
+18123:       call fgslib_findpts_eval(ih_intp,uzdz,1,rc,1,
+18124:      $ proc,1,el,1,rst,ldim,n,g1)
+18125:       call fgslib_findpts_eval(ih_intp,uzdr,1,rc,1,
+18126:      $ proc,1,el,1,rst,ldim,n,g2)
+18127:       call fgslib_findpts_eval(ih_intp,urdz,1,rc,1,
+18128:      $ proc,1,el,1,rst,ldim,n,g3)
+18129:       call fgslib_findpts_eval(ih_intp,urdr,1,rc,1,
+18130:      $ proc,1,el,1,rst,ldim,n,g4)
+18131: 
+18132:       rho=max(abs(param(1)),1.0d-30)
+18133:       mu=abs(param(2))
+18134:       nu=mu/rho
+18135:       do i=1,n
+18136:          ddz=x(i)-phys_zp
+18137:          ddr=y(i)
+18138:          rr=sqrt(ddz*ddz+ddr*ddr)
+18139:          call s35ad_axisym8_vel(ddr,0.0d0,ddz,rr,
+18140:      $    phys_a,nu,lur(i),ultheta,luz(i))
+18141:          call s35ad_axisym8_press(ddr,0.0d0,ddz,rr,
+18142:      $    phys_a,lp(i))
+18143:       enddo
+18144: 
+18145:       write(fname,'("stage38_rings_r",I5.5,"_t",I6.6,
+18146:      $ ".dat")') nid,istep
+18147:       open(975,file=fname,status='replace')
+18148:       write(975,'(A)')
+18149:      $ '# ringID thetaID step time s/a mu GLweight z/a R/a '//
+18150:      $ 'Uz Ur pGlobal UzLamb UrLamb pLamb '//
+18151:      $ 'dUz_dz dUz_dR dUr_dz dUr_dR rc'
+18152:       do i=1,n
+18153:          write(975,'(3I9,1x,1p16e24.15,1x,I2)')
+18154:      $   rid(i),tid(i),istep,time,rrhat(i),muhat(i),
+18155:      $   what(i),(x(i)-phys_zp)/phys_a,y(i)/phys_a,
+18156:      $   uz(i),ur(i),p(i),luz(i),lur(i),lp(i),
+18157:      $   uzdz(i),uzdr(i),urdz(i),urdr(i),rc(i)
+18158:       enddo
+18159:       close(975)
+18160:       return
+18161:       end

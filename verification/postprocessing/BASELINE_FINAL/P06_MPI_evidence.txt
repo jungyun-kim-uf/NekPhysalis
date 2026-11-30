@@ -1,0 +1,2 @@
+slurm_51887710.log: Number of MPI ranks :          32
+slurm_51887710.log: partioning elements to MPI ranks

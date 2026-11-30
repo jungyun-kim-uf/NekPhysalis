@@ -1,0 +1,36 @@
+--- baseline/bdry.f
++++ diagnostic/bdry.f
+@@ -712,6 +712,9 @@
+       CALL ADD2(V1,TMP1,NTOT)
+       CALL ADD2(V2,TMP2,NTOT)
+       IF (IF3D.OR.IFAXIS) CALL ADD2(V3,TMP3,NTOT)
++c     Q6D: actual mask-enforced Dirichlet field.
++      if (ifield.eq.1)
++     $   call q6d_vel('BC_APPLIED',v1,v2,v3)
+ 
+       if (ifneknekc) call fix_surface_flux
+ 
+--- baseline/induct.f
++++ diagnostic/induct.f
+@@ -268,7 +268,10 @@
+       if (ifprjp)   call gensolnp (dp,h1,h2,h2inv,pset(1,i),nprv(i))
+ 
+       call add2(up,dp,ntot2)
++c     Q6D: pressure cage before/after enforcement.
++      call q6d_pressure('P_CAGE_BEFORE',up)
+       if (phys_mode.ge.5) call physalis_enforce_pressure_cage(up)
++      call q6d_pressure('P_CAGE_AFTER',up)
+ 
+       call opgradt  (w1 ,w2 ,w3 ,dp)
+       call opbinv   (dv1,dv2,dv3,w1 ,w2 ,w3 ,h2inv)
+@@ -279,7 +282,10 @@
+       call physalis_apply_u_free_mask(dv1,dv2,dv3,1)
+ 
+       dtb  = dt/bd(1)
++c     Q6D: velocity immediately before/after pressure correction.
++      call q6d_vel('PCORR_BEFORE',ux,uy,uz)
+       call opadd2cm (ux ,uy ,uz ,dv1,dv2,dv3, dtb )
++      call q6d_vel('PCORR_AFTER',ux,uy,uz)
+ 
+       if (ifmhd)  call chkptol
+ 

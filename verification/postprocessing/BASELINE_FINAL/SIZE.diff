@@ -1,0 +1,11 @@
+--- baseline/SIZE
++++ diagnostic/SIZE
+@@ -17,7 +17,7 @@
+ c     U20 NekPhysalis P-convergence, P=6.
+ c     Wang Sec.3.1 physical extents adapted to axisym.
+       parameter (lelg=10000)
+-      parameter (lpmin=32) ! match MPI task count
++      parameter (lpmin=8) ! P6 diagnostics: exactly 64 MPI ranks
+       parameter (lpmax=16384)              ! diagnostic MPI ranks
+       parameter (ldimt=3)              ! auxiliary fields
+ 

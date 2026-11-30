@@ -1,0 +1,195 @@
+--- baseline/set.usr
++++ diagnostic/set.usr
+@@ -2577,6 +2577,9 @@
+          call stage24_apply_target_mode
+          call physalis_history_init_once
+       endif
++c     Q6D: actual topology/BC after pre-plan3 construction.
++      call q6d_vel('PRE_PLAN3',vx,vy,vz)
++      call q6d_pressure('PRE_PLAN3_P',pr)
+       return
+       end
+ c-----------------------------------------------------------------------
+@@ -2619,6 +2622,9 @@
+          return
+       endif
+ 
++c     Q6D: plan3 finished, BEFORE coefficient/BC refresh.
++      call q6d_vel('POST_PLAN3',vx,vy,vz)
++      call q6d_pressure('POST_PLAN3_P',pr)
+       if (phys_replay_enabled.eq.1 .and.
+      $    phys_mode.ge.7 .and. n_phys_inner.gt.0) then
+          call physalis_projection_restore_audit(0,0)
+@@ -2635,6 +2641,9 @@
+          if (istep.eq.1 .or. mod(istep,100).eq.0)
+      $      call stage27_write_postsolve_diag
+       endif
++c     Q6D: post-iteration coefficients may have refreshed.
++      call q6d_vel('POST_COEFF_UPDATE',vx,vy,vz)
++      call q6d_pressure('POST_COEFF_P',pr)
+       return
+       end
+       subroutine physalis_save_timestep_state
+@@ -18159,3 +18168,162 @@
+       close(975)
+       return
+       end
++
++
++c-----------------------------------------------------------------------
++c  Q6D: diagnostic ONLY.  No modification to Nek state/BC/coefficients.
++c  Store actual solver masks and pointwise velocities on selected steps.
++c  Each MPI rank writes its own file, including element-local duplicates.
++c  Axial coordinate xm1, radial ym1 in the 2D axisymmetric case.
++c-----------------------------------------------------------------------
++      logical function q6d_want()
++      include 'SIZE'
++      include 'TOTAL'
++      q6d_want=.false.
++      if (istep.le.0) return
++      if (istep.eq.1.or.istep.eq.2.or.istep.eq.3.or.
++     $    istep.eq.10.or.istep.eq.100) q6d_want=.true.
++      if (mod(istep,1000).eq.0) q6d_want=.true.
++      return
++      end
++c-----------------------------------------------------------------------
++      subroutine q6d_vel(phase,ux,uy,uz)
++      include 'SIZE'
++      include 'TOTAL'
++      character*(*) phase
++      real ux(lx1,ly1,lz1,lelv)
++      real uy(lx1,ly1,lz1,lelv)
++      real uz(lx1,ly1,lz1,lelv)
++      integer mask_inside_u(lx1,ly1,lz1,lelv)
++      integer mask_cage_u(lx1,ly1,lz1,lelv)
++      real u_bc_cage(lx1,ly1,lz1,lelv)
++      real v_bc_cage(lx1,ly1,lz1,lelv)
++      real w_bc_cage(lx1,ly1,lz1,lelv)
++      common /physalis_masks_u/ mask_inside_u,mask_cage_u
++      common /physalis_bc_u/ u_bc_cage,v_bc_cage,w_bc_cage
++      real phys_xp,phys_yp,phys_zp,phys_up,phys_vp,phys_wp
++      real phys_ox,phys_oy,phys_oz,phys_a,phys_rhop
++      common /physalis_particle/ phys_xp,phys_yp,phys_zp,
++     $ phys_up,phys_vp,phys_wp,phys_ox,phys_oy,phys_oz,
++     $ phys_a,phys_rhop
++      integer i,j,k,e,zone,iu,cu,ios
++      real rz,rr,rs,un,ut,uzbc,urbc,uwbc,du,dv,dw
++      character*80 fn
++      logical exists
++      logical q6d_want
++      if (.not.q6d_want()) return
++      if (ldim.ne.2) return
++      write(fn,'("Q6diag_vel_rank",i4.4,".csv")') nid
++      inquire(file=fn,exist=exists)
++      open(unit=291,file=fn,status='unknown',position='append',
++     $ iostat=ios)
++      if (ios.ne.0) then
++         write(6,*) 'Q6D: velocity file opening failed',nid
++         call exitt
++      endif
++      if (.not.exists) then
++         write(291,'(a)')
++     $    'phase,step,time,rank,local_element,global_element,'
++     $   //'i,j,k,zone,inside_u,cage_u,z_a,R_a,s_a,uz,ur,uw,'
++     $   //'uz_bc,ur_bc,uw_bc,dz,dr,dw,u_n,u_t'
++      endif
++      do e=1,nelv
++      do k=1,lz1
++      do j=1,ly1
++      do i=1,lx1
++         iu=mask_inside_u(i,j,k,e)
++         cu=mask_cage_u(i,j,k,e)
++         rz=(xm1(i,j,k,e)-phys_zp)/max(phys_a,1.0e-30)
++         rr=(ym1(i,j,k,e)-phys_xp)/max(phys_a,1.0e-30)
++         rs=sqrt(rz*rz+rr*rr)
++         zone=0
++         if (iu.eq.1) zone=1
++         if (cu.eq.1) zone=2
++         if (zone.eq.0.and.rs.le.1.50) zone=3
++         if (zone.eq.0) cycle
++         uzbc=u_bc_cage(i,j,k,e)
++         urbc=v_bc_cage(i,j,k,e)
++         uwbc=w_bc_cage(i,j,k,e)
++         du=ux(i,j,k,e)-uzbc
++         dv=uy(i,j,k,e)-urbc
++         dw=uz(i,j,k,e)-uwbc
++         un=0.0
++         ut=0.0
++         if (rs.gt.1.0e-12) then
++            un=(ux(i,j,k,e)*rz+uy(i,j,k,e)*rr)/rs
++            ut=(-ux(i,j,k,e)*rr+uy(i,j,k,e)*rz)/rs
++         endif
++         write(291,'(a,",",i0,",",es24.16,9(",",i0),'
++     $   //'14(",",es24.16))')
++     $    trim(phase),istep,time,nid,e,lglel(e),i,j,k,zone,
++     $    iu,cu,rz,rr,rs,ux(i,j,k,e),uy(i,j,k,e),
++     $    uz(i,j,k,e),uzbc,urbc,uwbc,du,dv,dw,un,ut
++      enddo
++      enddo
++      enddo
++      enddo
++      close(291)
++      return
++      end
++c-----------------------------------------------------------------------
++      subroutine q6d_pressure(phase,up)
++      include 'SIZE'
++      include 'TOTAL'
++      character*(*) phase
++      real up(lx2,ly2,lz2,lelv)
++      integer mask_inside_p(lx2,ly2,lz2,lelv)
++      integer mask_cage_p(lx2,ly2,lz2,lelv)
++      real p_bc_cage(lx2,ly2,lz2,lelv)
++      common /physalis_masks_p/ mask_inside_p,mask_cage_p
++      common /physalis_bc_p/ p_bc_cage
++      real phys_xp,phys_yp,phys_zp,phys_up,phys_vp,phys_wp
++      real phys_ox,phys_oy,phys_oz,phys_a,phys_rhop
++      common /physalis_particle/ phys_xp,phys_yp,phys_zp,
++     $ phys_up,phys_vp,phys_wp,phys_ox,phys_oy,phys_oz,
++     $ phys_a,phys_rhop
++      integer i,j,k,e,zone,ip,cp,ios
++      real rz,rr,rs
++      character*80 fn
++      logical exists
++      logical q6d_want
++      if (.not.q6d_want()) return
++      if (ldim.ne.2) return
++      write(fn,'("Q6diag_pressure_rank",i4.4,".csv")') nid
++      inquire(file=fn,exist=exists)
++      open(unit=292,file=fn,status='unknown',position='append',
++     $ iostat=ios)
++      if (ios.ne.0) then
++         write(6,*) 'Q6D: pressure file opening failed',nid
++         call exitt
++      endif
++      if (.not.exists) then
++         write(292,'(a)')
++     $   'phase,step,time,rank,local_element,global_element,'
++     $   //'i,j,k,zone,inside_p,cage_p,z_a,R_a,s_a,p,p_bc,p_diff'
++      endif
++      do e=1,nelv
++      do k=1,lz2
++      do j=1,ly2
++      do i=1,lx2
++         ip=mask_inside_p(i,j,k,e)
++         cp=mask_cage_p(i,j,k,e)
++         rz=(xm2(i,j,k,e)-phys_zp)/max(phys_a,1.0e-30)
++         rr=(ym2(i,j,k,e)-phys_xp)/max(phys_a,1.0e-30)
++         rs=sqrt(rz*rz+rr*rr)
++         zone=0
++         if (ip.eq.1) zone=1
++         if (cp.eq.1) zone=2
++         if (zone.eq.0.and.rs.le.1.50) zone=3
++         if (zone.eq.0) cycle
++         write(292,'(a,",",i0,",",es24.16,9(",",i0),'
++     $   //'6(",",es24.16))')
++     $    trim(phase),istep,time,nid,e,lglel(e),i,j,k,zone,
++     $    ip,cp,rz,rr,rs,up(i,j,k,e),p_bc_cage(i,j,k,e),
++     $    up(i,j,k,e)-p_bc_cage(i,j,k,e)
++      enddo
++      enddo
++      enddo
++      enddo
++      close(292)
++      return
++      end

@@ -1,0 +1,2 @@
+Q6_diag_53545789.out: Number of MPI ranks :           8
+Q6_diag_53545789.out: partioning elements to MPI ranks

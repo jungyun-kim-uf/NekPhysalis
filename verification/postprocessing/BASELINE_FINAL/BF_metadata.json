@@ -1,0 +1,9 @@
+{
+  "path": "/blue/bala1s/jungyun.kim/Nek5000-master/run/BF_S4_REPORT_CONVERGENCE_120CASES/02_polynomial_order_convergence_updated_dt/BF_Re100_P_24/set0.f00004",
+  "step": 200000,
+  "time": 0.4000000000004,
+  "polynomial_order": 24,
+  "element_count": 714,
+  "axis_elements": 56,
+  "axial_coordinate_remap_max": 1.0723194669822605e-05
+}
