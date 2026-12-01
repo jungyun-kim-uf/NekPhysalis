@@ -1,0 +1,64 @@
+--- /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-baseline/NekPhysalis_P6_64MPI_diagnostic/P06_U6400_HN3_GL048_S1S1_Q1140_DIAG_8MPI/ACTIVE_CORE_BK/core/induct.f
++++ /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-Temporal constraint preservation/STAGE1_TEMPORAL_TESTS/A03_CONSISTENT/ACTIVE_CORE_BK/core/induct.f
+@@ -244,6 +244,7 @@
+       call copy    (h2,vtrans(1,1,1,1,ifield),ntot1)
+       call invers2 (h2inv,h2,ntot1)
+ 
++      call s1_divaudit('BEFORE',ux,uy,uz)
+       call opdiv   (dp,ux,uy,uz)
+ 
+       bdti = -bd(1)/dt
+@@ -285,6 +286,7 @@
+ c     Q6D: velocity immediately before/after pressure correction.
+       call q6d_vel('PCORR_BEFORE',ux,uy,uz)
+       call opadd2cm (ux ,uy ,uz ,dv1,dv2,dv3, dtb )
++      call s1_divaudit('AFTER',ux,uy,uz)
+       call q6d_vel('PCORR_AFTER',ux,uy,uz)
+ 
+       if (ifmhd)  call chkptol
+@@ -1153,3 +1155,45 @@
+ 
+       return
+       end
++
++c     Stage1 diagnostic: weak discrete divergence, not pointwise div.
++      subroutine s1_divaudit(tag,u,v,w)
++      include 'SIZE'
++      include 'TOTAL'
++      character*(*) tag
++      real u(lx1,ly1,lz1,lelv),v(lx1,ly1,lz1,lelv)
++      real w(lx1,ly1,lz1,lelv)
++      real d(lx2,ly2,lz2,lelv)
++      real ss,sp,sf,qq
++      integer mask_inside_p(lx2,ly2,lz2,lelv)
++      integer mask_cage_p(lx2,ly2,lz2,lelv)
++      common /physalis_masks_p/ mask_inside_p,mask_cage_p
++      integer i,j,k,e
++      if (istep.gt.100) return
++      call opdiv(d,u,v,w)
++      ss=0.0
++      sp=0.0
++      sf=0.0
++      do e=1,nelv
++      do k=1,lz2
++      do j=1,ly2
++      do i=1,lx2
++         qq=d(i,j,k,e)**2
++         ss=ss+qq
++         if (mask_inside_p(i,j,k,e).eq.1.or.
++     $       mask_cage_p(i,j,k,e).eq.1) then
++            sp=sp+qq
++         else
++            sf=sf+qq
++         endif
++      enddo
++      enddo
++      enddo
++      enddo
++      ss=sqrt(glsum(ss,1))
++      sp=sqrt(glsum(sp,1))
++      sf=sqrt(glsum(sf,1))
++      if (nid.eq.0) write(6,'(A,1X,A,1X,I8,3(1X,E23.15))')
++     $ 'S1DIV',tag,istep,ss,sp,sf
++      return
++      end

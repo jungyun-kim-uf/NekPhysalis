@@ -1,0 +1,14 @@
+--- /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-baseline/NekPhysalis_P6_64MPI_diagnostic/P06_U6400_HN3_GL048_S1S1_Q1140_DIAG_8MPI/ACTIVE_CORE_BK/core/navier1.f
++++ /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-Temporal constraint preservation/STAGE1_TEMPORAL_TESTS/A03_CONSISTENT/ACTIVE_CORE_BK/core/navier1.f
+@@ -4884,7 +4884,10 @@
+       real zbi_q,zbi_mx_l,zbi_mx_g
+ 
+       if (phys_mode.lt.5) return
+-      if (stage9_cage_mode.ne.22) return
++      if (stage9_cage_mode.ne.22) then
++         if (stage9_cage_mode.ne.1008) return
++         if (.not.(.true.)) return
++      endif
+       if (istep.le.0) return
+ 
+       zbi_nm_l=0
