@@ -1,0 +1,467 @@
+{
+  "scope": "Stage10X: attained-error feasibility and a BF-blind physical mixed prototype.\nUses 10D native probes, 10J actual forcing, and verified 9R BF data.\nNo new time integration; never writes production files or fits production coefficients to BF.",
+  "steps": 0,
+  "threads": 8,
+  "source": {
+    "checked_manifest_files": [
+      "ACTIVE_CORE_BK/core/plan4.f",
+      "QH_CORE_PROVENANCE.json",
+      "QH_N13_REFERENCE.dat",
+      "QH_READY",
+      "QH_RULE.dat",
+      "SIZE",
+      "set.par",
+      "set.slurm",
+      "set.usr",
+      "td_manufactured.dat"
+    ],
+    "raw_rows": [
+      18144,
+      22
+    ],
+    "rank_files": 32,
+    "max_raw_vs_npz": 0.0,
+    "assembly_max_absolute_inner": 0.0,
+    "mass_relative_inner": 7.437946566563217e-15,
+    "max_native_action_relative": 1.1508654975997231e-10,
+    "linear_control_relative": [
+      1.0703670333607256e-15,
+      6.188940537291386e-16
+    ],
+    "basis_superposition_relative": [
+      2.5664286583077007e-16,
+      2.567038434806448e-16
+    ],
+    "probe_action_relative": [
+      [
+        1.5318521814358992e-13,
+        3.904673724377583e-12
+      ],
+      [
+        2.8232802286096308e-14,
+        1.3909598596804025e-12
+      ],
+      [
+        2.95130259498196e-13,
+        5.818582134122472e-12
+      ],
+      [
+        2.3299537181601104e-14,
+        1.4243913046193325e-12
+      ],
+      [
+        5.4265410886255e-13,
+        7.2562232949106e-12
+      ],
+      [
+        4.663149044502389e-14,
+        1.5577033026216183e-12
+      ],
+      [
+        6.915563926803286e-13,
+        6.4134810277880616e-12
+      ],
+      [
+        8.568987806057939e-14,
+        1.5409395808994863e-12
+      ],
+      [
+        1.228369385314149e-12,
+        1.122794426795404e-11
+      ],
+      [
+        1.5102571782492174e-13,
+        2.225974655672342e-12
+      ],
+      [
+        2.966262900205579e-14,
+        1.3892096470482628e-12
+      ],
+      [
+        5.400140556921319e-13,
+        6.806987754244165e-12
+      ],
+      [
+        4.528162008805188e-12,
+        1.1508654975997231e-10
+      ],
+      [
+        7.345131112974572e-13,
+        3.277550864255848e-11
+      ],
+      [
+        3.932482988968321e-12,
+        7.754787216953711e-11
+      ],
+      [
+        2.6581544223318837e-13,
+        1.68554106222505e-11
+      ],
+      [
+        5.486205248739901e-12,
+        7.336018790366728e-11
+      ],
+      [
+        4.3960242889382364e-13,
+        1.4598170106083603e-11
+      ],
+      [
+        5.620432765584791e-12,
+        5.213079161654893e-11
+      ],
+      [
+        6.616195985393425e-13,
+        1.196653758368157e-11
+      ],
+      [
+        1.0115194920181145e-11,
+        9.246194256072349e-11
+      ],
+      [
+        1.2058490697766344e-12,
+        1.7773778496156512e-11
+      ],
+      [
+        7.634928910006196e-13,
+        3.27351461030123e-11
+      ],
+      [
+        6.375470141040077e-12,
+        8.036333734465398e-11
+      ],
+      [
+        1.7648955712945672e-14,
+        4.906370270411027e-13
+      ],
+      [
+        1.726859438487138e-14,
+        4.903992211715944e-13
+      ],
+      [
+        7.567303506873336e-15,
+        1.4468548843491186e-13
+      ],
+      [
+        7.73068199178413e-15,
+        1.0751581352118036e-13
+      ]
+    ],
+    "source_npz_sha256": "80e8bab280a08730388cb6a52f26f2d81eb8f010c23465260a4daf532e2789a9",
+    "source_audit_sha256": "0d23858d19230d0cf3d01f4b42ba3ce8a6e697e4232c138e7525e32a6ebb842e"
+  },
+  "capture_audit": {
+    "momentum_relative": 7.724959349762723e-15,
+    "momentum_net_relative": 1.6208836540749475e-11,
+    "acceleration_replay_relative": 3.5560593762931116e-17,
+    "pressure_volume_relative": 2.2112941501762082e-11,
+    "pressure_rhs_relative": 5.965135464581261e-06
+  },
+  "patch_N": 561,
+  "near_wall_samples": 3072,
+  "checkpoint_patch_max": 4.9960036108132044e-15,
+  "baseline": {
+    "Un": 7.52055027980724,
+    "Ut": 7.695926621820733,
+    "pressure": 13.59975702099963,
+    "traction": 12.210718939292425,
+    "near_wall": 5.898642934956862
+  },
+  "cases": {
+    "A_FREE_PATCH": {
+      "metrics_over_goal": {
+        "Un": 0.0017947988661260468,
+        "Ut": 0.0021699712453370594,
+        "pressure": 0.0015178641422927297,
+        "traction": 0.006115687579696867,
+        "near_wall": 0.019357573491099588
+      },
+      "least_squares": {
+        "rank": 850,
+        "cols": 1650,
+        "rows": 11264,
+        "condition_retained": 781153917840.317,
+        "smallest": 2.622771310473721e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 664,
+        "normal_equation_relative": 4.925117212514552e-07,
+        "rms_budget_lower_bound_estimate": 0.009190770160181086,
+        "max_budget_at_LS_solution": 0.019357573491099588
+      },
+      "max_abs_velocity": 315843160.2309979,
+      "max_abs_pressure": 14206705.626460427,
+      "free_coordinates": 1650,
+      "checks": {
+        "native_OPDIV_s_inv": 21651874392.623512,
+        "native_CDTP_s_inv": 21377163986.068882,
+        "dense_max_Un": 3.1939158923659253e-05,
+        "dense_max_Ut": 6.974691884125219e-06
+      }
+    },
+    "B_FIXED_OUTER": {
+      "metrics_over_goal": {
+        "Un": 0.0018037080570000009,
+        "Ut": 0.0022072054622942466,
+        "pressure": 0.0015434065009682241,
+        "traction": 0.006202855679286287,
+        "near_wall": 0.019393279542722654
+      },
+      "least_squares": {
+        "rank": 814,
+        "cols": 1457,
+        "rows": 11264,
+        "condition_retained": 975317813028.9147,
+        "smallest": 2.739675767590268e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 539,
+        "normal_equation_relative": 4.210572794931004e-07,
+        "rms_budget_lower_bound_estimate": 0.009220433067554469,
+        "max_budget_at_LS_solution": 0.019393279542722654
+      },
+      "max_abs_velocity": 101460833.89110929,
+      "max_abs_pressure": 14203051.18503409,
+      "free_coordinates": 1457,
+      "checks": {
+        "native_OPDIV_s_inv": 10780863554.582533,
+        "native_CDTP_s_inv": 10701891937.283987,
+        "dense_max_Un": 3.23160275854644e-05,
+        "dense_max_Ut": 7.240297655003865e-06
+      }
+    },
+    "C_9R_FIXED_CAGE": {
+      "metrics_over_goal": {
+        "Un": 0.6209674716502793,
+        "Ut": 2.193397001636787,
+        "pressure": 0.1840719125405393,
+        "traction": 2.1137806870105598,
+        "near_wall": 3.4279791121203584
+      },
+      "least_squares": {
+        "rank": 586,
+        "cols": 1140,
+        "rows": 11264,
+        "condition_retained": 965160965644.413,
+        "smallest": 4.794284437071315e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 539,
+        "normal_equation_relative": 1.2684166472314301e-07,
+        "rms_budget_lower_bound_estimate": 2.071211386759893,
+        "max_budget_at_LS_solution": 3.4279791121203584
+      },
+      "max_abs_velocity": 18473192178.18328,
+      "max_abs_pressure": 1843.187808089056,
+      "free_coordinates": 1140,
+      "checks": {
+        "native_OPDIV_s_inv": 4471367329517.015,
+        "native_CDTP_s_inv": 4464489823908.135,
+        "dense_max_Un": 0.000304047862769823,
+        "dense_max_Ut": 0.0010007864815023105
+      }
+    },
+    "D_9R_LIVE_MATCH": {
+      "metrics_over_goal": {
+        "Un": 0.6175536307184823,
+        "Ut": 2.1639974305044265,
+        "pressure": 0.18896245779979462,
+        "traction": 0.9448486717975748,
+        "near_wall": 1.3916010323772088
+      },
+      "least_squares": {
+        "rank": 586,
+        "cols": 1140,
+        "rows": 11264,
+        "condition_retained": 842308864994.1364,
+        "smallest": 3.4889505648744054e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 293,
+        "normal_equation_relative": 5.130889774139166e-08,
+        "rms_budget_lower_bound_estimate": 1.2593058947878502,
+        "max_budget_at_LS_solution": 2.1639974305044265
+      },
+      "max_abs_velocity": 3388908374.281878,
+      "max_abs_pressure": 504216791.6808463,
+      "extraction_rank": 10,
+      "closure": 9.682353555075408e-18,
+      "free_coordinates": 1140,
+      "checks": {
+        "native_OPDIV_s_inv": 885363210347.4597,
+        "native_CDTP_s_inv": 884699808204.113,
+        "dense_max_Un": 0.0002592948103685748,
+        "dense_max_Ut": 0.0010348986738557442
+      }
+    },
+    "E_RELEASE_INTERIOR_LIVE": {
+      "metrics_over_goal": {
+        "Un": 0.03482956129259756,
+        "Ut": 0.04111257633665656,
+        "pressure": 0.021475376879718223,
+        "traction": 0.08927515526277723,
+        "near_wall": 0.4323793619017876
+      },
+      "least_squares": {
+        "rank": 768,
+        "cols": 1413,
+        "rows": 11264,
+        "condition_retained": 922551033944.2292,
+        "smallest": 3.3207405160090806e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 293,
+        "normal_equation_relative": 1.2700103944738017e-07,
+        "rms_budget_lower_bound_estimate": 0.19914140915960296,
+        "max_budget_at_LS_solution": 0.4323793619017876
+      },
+      "max_abs_velocity": 1156639827.869814,
+      "max_abs_pressure": 722373588.8060277,
+      "extraction_rank": 10,
+      "closure": 1.9898092720749442e-17,
+      "free_coordinates": 1413,
+      "checks": {
+        "native_OPDIV_s_inv": 316525939442.2124,
+        "native_CDTP_s_inv": 316438079003.13696,
+        "dense_max_Un": 1.859603975854081e-05,
+        "dense_max_Ut": 0.00010806436980129724
+      }
+    },
+    "F_NATIVE_MOMENTUM": {
+      "metrics_over_goal": {
+        "Un": 0.7465886611437191,
+        "Ut": 2.350561838512233,
+        "pressure": 0.3067427814987676,
+        "traction": 0.8713002062601901,
+        "near_wall": 2.576625775238105
+      },
+      "least_squares": {
+        "rank": 352,
+        "cols": 400,
+        "rows": 11264,
+        "condition_retained": 56086820832.53811,
+        "smallest": 4.591252527889314e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 0,
+        "normal_equation_relative": 3.507304708922886e-08,
+        "rms_budget_lower_bound_estimate": 1.6477130277792194,
+        "max_budget_at_LS_solution": 2.576625775238105
+      },
+      "max_abs_velocity": 27901264.269953966,
+      "max_abs_pressure": 986645568.1754472,
+      "extraction_rank": 10,
+      "closure": 9.682353555075408e-18,
+      "equations": {
+        "rank": 740,
+        "rows": 740,
+        "relative_scaled_residual": 2.6900409662283227e-15
+      },
+      "free_coordinates": 400,
+      "checks": {
+        "native_OPDIV_s_inv": 21354664813.30808,
+        "native_CDTP_s_inv": 21200179024.725563,
+        "dense_max_Un": 0.0011082969368146594,
+        "dense_max_Ut": 0.0010486664603658604
+      }
+    },
+    "G_NATIVE_SPLIT": {
+      "metrics_over_goal": {
+        "Un": 7.5207139989768255,
+        "Ut": 7.695562864820987,
+        "pressure": 13.600652333102751,
+        "traction": 12.21143526649419,
+        "near_wall": 5.898237619724939
+      },
+      "least_squares": {
+        "rank": 0,
+        "cols": 0,
+        "rows": 11264,
+        "condition_retained": null,
+        "smallest": null,
+        "cutoff": 1e-12,
+        "zero_columns": 0,
+        "normal_equation_relative": 0.0,
+        "rms_budget_lower_bound_estimate": 9.8454957115756,
+        "max_budget_at_LS_solution": 13.600652333102751
+      },
+      "max_abs_velocity": 1.1018659106486237,
+      "max_abs_pressure": 0.6558602871856948,
+      "extraction_rank": 10,
+      "closure": 9.682353555075408e-18,
+      "equations": {
+        "rank": 1140,
+        "rows": 1140,
+        "relative_scaled_residual": 2.894732402325972e-15
+      },
+      "free_coordinates": 0,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4322891281242773,
+        "native_CDTP_s_inv": 2.3642629553459944,
+        "dense_max_Un": 0.004844484953293084,
+        "dense_max_Ut": 0.002280420402752889
+      }
+    }
+  },
+  "prototype": {
+    "P0_KEEP_INTERIOR": {
+      "metrics_over_goal": {
+        "Un": 12.850553055714823,
+        "Ut": 12.867365878818775,
+        "pressure": 392.2708410669993,
+        "traction": 341.66976954152705,
+        "near_wall": 5.846046505899395
+      },
+      "linear": {
+        "rank": 1140,
+        "cols": 1140,
+        "rows": 1140,
+        "condition_retained": 18080.155743475945,
+        "smallest": 0.0002866957221995041,
+        "cutoff": 1e-12,
+        "zero_columns": 0
+      },
+      "relative_scaled_equation_residual": 5.475530770192914e-13,
+      "max_abs_velocity": 1.1018029787731607,
+      "max_abs_pressure": 13.916310896071725,
+      "coefficient_relative_shift": 0.19096861497109774,
+      "checks": {
+        "native_OPDIV_s_inv": 1.7759087034756118,
+        "native_CDTP_s_inv": 1.8060522780611086,
+        "dense_max_Un": 0.003998215331459841,
+        "dense_max_Ut": 0.004442046961425195
+      },
+      "pass_gate": false,
+      "note": "BF used only after equation solve; frozen history and outer patch; no production promotion"
+    },
+    "P1_RELEASE_INTERIOR": {
+      "metrics_over_goal": {
+        "Un": 41.15275030423651,
+        "Ut": 38.87048978631146,
+        "pressure": 120.11015746721098,
+        "traction": 102.62805977560372,
+        "near_wall": 6.028774514738905
+      },
+      "linear": {
+        "rank": 1385,
+        "cols": 1413,
+        "rows": 1413,
+        "condition_retained": 722599999062.9198,
+        "smallest": 4.831349661737785e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 0
+      },
+      "relative_scaled_equation_residual": 4.4049535275028324e-07,
+      "max_abs_velocity": 87444.64172151289,
+      "max_abs_pressure": 8658788.074730802,
+      "coefficient_relative_shift": 0.300743164294057,
+      "checks": {
+        "native_OPDIV_s_inv": 9.712988379975744,
+        "native_CDTP_s_inv": 9.68120243141377,
+        "dense_max_Un": 0.015175093740509916,
+        "dense_max_Ut": 0.013375680138611047
+      },
+      "pass_gate": false,
+      "note": "BF used only after equation solve; frozen history and outer patch; no production promotion"
+    }
+  },
+  "baseline_checks": {
+    "native_OPDIV_s_inv": 2.4324181135853813,
+    "native_CDTP_s_inv": 2.364388972906532,
+    "dense_max_Un": 0.004844417358369052,
+    "dense_max_Ut": 0.0022798887289200744
+  }
+}

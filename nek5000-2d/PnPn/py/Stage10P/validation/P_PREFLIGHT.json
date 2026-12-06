@@ -1,0 +1,130 @@
+{
+  "P10_NEAR": {
+    "geometry": {
+      "unique_patch_velocity_cage_nodes": 27,
+      "unique_patch_pressure_cage_nodes": 25,
+      "velocity_radius_min_max_a": [
+        1.0,
+        1.042528801195539
+      ],
+      "pressure_radius_min_max_a": [
+        0.9279596339355373,
+        0.9937873743974316
+      ],
+      "extraction_outside_cage": true,
+      "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative",
+      "order": 10,
+      "extraction_radius": 1.06,
+      "hmean_over_a": 0.10240323302426499,
+      "gap_over_a": 0.01747119880446113,
+      "gap_over_hmean": 0.1706117891836602,
+      "gap_pass": true
+    },
+    "quadrature_recovery": 1.817230057163314e-15,
+    "fixed_coefficient_target": {
+      "Un_rms": 6.0859050955820646e-05,
+      "Ut_rms": 0.00046995261516771526,
+      "wall_strong_div_rms": 3.2230941251350687,
+      "exterior_cut_strong_div_rms": 3.9641078037380755,
+      "max_abs_ghost": 0.5879914273516194,
+      "scope": "fixed-coefficient analytical target polynomial, not coupled CFD"
+    },
+    "scope": "geometry plus frozen analytical map; no CFD prediction"
+  },
+  "P16_NEAR": {
+    "geometry": {
+      "unique_patch_velocity_cage_nodes": 43,
+      "unique_patch_pressure_cage_nodes": 41,
+      "velocity_radius_min_max_a": [
+        1.0,
+        1.0471608037387277
+      ],
+      "pressure_radius_min_max_a": [
+        0.9482798546924686,
+        0.9993222932657384
+      ],
+      "extraction_outside_cage": true,
+      "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative",
+      "order": 16,
+      "extraction_radius": 1.06,
+      "hmean_over_a": 0.06398167245408358,
+      "gap_over_a": 0.01283919626127239,
+      "gap_over_hmean": 0.20066990700323492,
+      "gap_pass": true
+    },
+    "quadrature_recovery": 1.817230057163314e-15,
+    "fixed_coefficient_target": {
+      "Un_rms": 5.534959986124834e-05,
+      "Ut_rms": 0.00018242018021102176,
+      "wall_strong_div_rms": 1.7654749960976646,
+      "exterior_cut_strong_div_rms": 8.529374549167636,
+      "max_abs_ghost": 0.3116536508987249,
+      "scope": "fixed-coefficient analytical target polynomial, not coupled CFD"
+    },
+    "scope": "geometry plus frozen analytical map; no CFD prediction"
+  },
+  "P20_NEAR": {
+    "geometry": {
+      "unique_patch_velocity_cage_nodes": 53,
+      "unique_patch_pressure_cage_nodes": 51,
+      "velocity_radius_min_max_a": [
+        1.0,
+        1.0366371075016825
+      ],
+      "pressure_radius_min_max_a": [
+        0.9558872555148988,
+        0.9984256468694335
+      ],
+      "extraction_outside_cage": true,
+      "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative",
+      "order": 20,
+      "extraction_radius": 1.05,
+      "hmean_over_a": 0.05123569377580312,
+      "gap_over_a": 0.013362892498317569,
+      "gap_over_hmean": 0.26081217045270905,
+      "gap_pass": true
+    },
+    "quadrature_recovery": 2.3055202214999685e-15,
+    "fixed_coefficient_target": {
+      "Un_rms": 5.0208360909807734e-05,
+      "Ut_rms": 0.0001586144790841668,
+      "wall_strong_div_rms": 1.6541813523795705,
+      "exterior_cut_strong_div_rms": 7.19518773266484,
+      "max_abs_ghost": 0.23872554328304135,
+      "scope": "fixed-coefficient analytical target polynomial, not coupled CFD"
+    },
+    "scope": "geometry plus frozen analytical map; no CFD prediction"
+  },
+  "P20_FAR_CONTROL": {
+    "geometry": {
+      "unique_patch_velocity_cage_nodes": 53,
+      "unique_patch_pressure_cage_nodes": 51,
+      "velocity_radius_min_max_a": [
+        1.0,
+        1.0366371075016825
+      ],
+      "pressure_radius_min_max_a": [
+        0.9558872555148988,
+        0.9984256468694335
+      ],
+      "extraction_outside_cage": true,
+      "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative",
+      "order": 20,
+      "extraction_radius": 1.14,
+      "hmean_over_a": 0.05123569377580312,
+      "gap_over_a": 0.10336289249831743,
+      "gap_over_hmean": 2.0174000756311066,
+      "gap_pass": true
+    },
+    "quadrature_recovery": 7.982022661067925e-16,
+    "fixed_coefficient_target": {
+      "Un_rms": 5.0208360909807876e-05,
+      "Ut_rms": 0.00015861447908416647,
+      "wall_strong_div_rms": 1.6541813523795748,
+      "exterior_cut_strong_div_rms": 7.1951877326648574,
+      "max_abs_ghost": 0.23872554328304135,
+      "scope": "fixed-coefficient analytical target polynomial, not coupled CFD"
+    },
+    "scope": "geometry plus frozen analytical map; no CFD prediction"
+  }
+}

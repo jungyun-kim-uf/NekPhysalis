@@ -1,0 +1,60 @@
+{
+  "scope": "O2a: frozen target representation vs actual 9R field. Not a manufactured CFD solve.",
+  "CFD_steps": 0,
+  "samples": {
+    "20000": {
+      "target_minus_Lamb": {
+        "Un": 0.00011138097938259718,
+        "Ut": 0.0003544364003180095,
+        "p": 0.0032222551311364696,
+        "shear": 0.0010485333057322637,
+        "normal_traction": 0.0037182634667918785
+      },
+      "actual_minus_target": {
+        "Un": 0.0007379757070285748,
+        "Ut": 0.000720221469163928,
+        "p": 0.026839650934083803,
+        "shear": 0.0006387298985510106,
+        "normal_traction": 0.02718364143118924
+      },
+      "actual_minus_Lamb": {
+        "Un": 0.000752055027980707,
+        "Ut": 0.0007695926621821454,
+        "p": 0.027380517572175172,
+        "shear": 0.0013088217248758834,
+        "normal_traction": 0.02784678946474425
+      },
+      "closure_max": 6.938893903907228e-18,
+      "target_div_RMS": 3.7451350592752735,
+      "actual_div_RMS": 6.816648809573275,
+      "warning": "target uses analytical values at ALL exterior patch nodes, including free nodes. Not the actual imposed boundary and not a causal PDE-error decomposition."
+    },
+    "40000": {
+      "target_minus_Lamb": {
+        "Un": 0.00011138929135051567,
+        "Ut": 0.0003544699394137581,
+        "p": 0.003222279303415788,
+        "shear": 0.0010486048340586458,
+        "normal_traction": 0.0037182895633053282
+      },
+      "actual_minus_target": {
+        "Un": 0.0007424700930389009,
+        "Ut": 0.0007227112587431434,
+        "p": 0.027039018867062285,
+        "shear": 0.0006401947662665631,
+        "normal_traction": 0.027385411037734394
+      },
+      "actual_minus_Lamb": {
+        "Un": 0.0007565524946855948,
+        "Ut": 0.0007715317552775384,
+        "p": 0.027577637714690236,
+        "shear": 0.001309558787612262,
+        "normal_traction": 0.028045903475302166
+      },
+      "closure_max": 6.938893903907228e-18,
+      "target_div_RMS": 3.7453714980073425,
+      "actual_div_RMS": 6.839650388167624,
+      "warning": "target uses analytical values at ALL exterior patch nodes, including free nodes. Not the actual imposed boundary and not a causal PDE-error decomposition."
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "scope": "11D: local two-way nonlinear Dirichlet-to-Neumann SEM/spherical-annulus coupling.\nActual 9R boundary only. No BF in equations. Inner radial numerical solve\ncondensed into outer mixed SEM equation. Physical interface R=1.30a,\nsquare patch extent 4a. Not a global Nek5000 transient implementation.\n",
+  "outer_nodes": 2145,
+  "free_velocity": 3624,
+  "pressure_unknowns": 1117,
+  "extension_stationarity": [
+    4.708697953489605e-16,
+    4.369134058008892e-16,
+    4.2217026492415153e-16
+  ],
+  "stokes_DtN_symmetry": 1.5404708292667938e-12,
+  "stokes_DtN_min_eigen": 0.04454533950161125,
+  "cases": {
+    "stokes": {
+      "residual": 4.3649904249476794e-12,
+      "history": [
+        4.3649904249476794e-12
+      ],
+      "converged": true,
+      "interface_velocity_RMS": 0.026852610564307197,
+      "interface_pressure_RMS_Pa": 0.05638812662392906,
+      "interface_traction_RMS_Pa": 0.09035447399479352,
+      "interface_flux": 1.1827517077134253e-06,
+      "outer_divergence_RMS_s_inv": 10.026483118199437,
+      "inner_source_relative": 2.340072638805671e+32,
+      "wall_pressure_RMS_vs_Lamb": 0.008744554179908512,
+      "wall_velocity_RMS": 2.3207134849934506e-12,
+      "wall_derivative_RMS_vs_Lamb": 0.14538177795744323
+    },
+    "actual": {
+      "residual": 6.373360703402821e-13,
+      "history": [
+        0.2560908411817972,
+        0.006044387937017272,
+        5.104310157787656e-05,
+        1.010014878482194e-08,
+        6.226349072383849e-13
+      ],
+      "converged": true,
+      "interface_velocity_RMS": 0.018319393300896904,
+      "interface_pressure_RMS_Pa": 0.07115402353205146,
+      "interface_traction_RMS_Pa": 0.098343716318812,
+      "interface_flux": -1.637777550208533e-07,
+      "outer_divergence_RMS_s_inv": 10.974695004905342,
+      "inner_source_relative": 5.5886324247613786e-12,
+      "wall_pressure_BF_relative": 0.057566976115545905,
+      "wall_traction_BF_relative": 0.05379599151437216,
+      "wall_shear_BF_relative": 0.039808025303108986,
+      "near_wall_BF_relative": 0.0301896484268564,
+      "wall_velocity_RMS": 3.571349611881402e-12,
+      "wall_velocity_max": 6.751036799460181e-12,
+      "near_wall_divergence_RMS_s_inv": 1.8414605371868597e-12,
+      "inner_wall_coeff": [
+        -318.0516995568066,
+        533.6910233277697,
+        566.6836867544137,
+        -144.68248688854038,
+        -223.2245859322034,
+        24.07211651681445,
+        6.178755532138023,
+        0.15877765279338824,
+        11.245213336200665,
+        -0.6287804411506764,
+        -2.337709538907424,
+        0.18031783634637283,
+        8.720710138067165,
+        -0.5056707420060457,
+        -4.365125802932546,
+        0.16480507847040274,
+        4.690714307062743,
+        -0.18940591099956058,
+        -1.4127633615884574,
+        0.043312622827920984,
+        0.3944091977646866,
+        -0.0038654021418684154,
+        -0.10020883930725681,
+        0.004956752934588798
+      ],
+      "outer_corrected_coeff": [
+        -318.0519282164117,
+        533.6911001891211,
+        566.6837445038307,
+        -144.6824887134563,
+        -223.22452405008224,
+        24.07210839665686,
+        6.178689414128613,
+        0.1587826405902363,
+        11.24524183548195,
+        -0.6287819086506331
+      ],
+      "inner_outer_matching_relative": 3.011996426006772e-07,
+      "wall_coeff_change_vs_9R": 0.08250559285424679,
+      "ode": {
+        "relative_all": 2.9615655899448834e-13,
+        "max_all": 3.7900349525443744e-11,
+        "max_interior": 1.7362111748298048e-11
+      },
+      "patch_exterior_relative": 0.005249459072165126,
+      "patch_near_wall_relative": 0.03018964842685639
+    }
+  },
+  "flux": {
+    "before": 0.006826158068121178,
+    "after": 2.5326962749261384e-16,
+    "max_change": 0.0012799046377727206
+  },
+  "production_ready": false
+}

@@ -1,0 +1,102 @@
+{
+  "11e": {
+    "pressure": {
+      "value": 0.005265030114398691,
+      "target": 0.01,
+      "pass_": true
+    },
+    "traction": {
+      "value": 0.0048658277107362065,
+      "target": 0.01,
+      "pass_": true
+    },
+    "near_wall": {
+      "value": 0.003153778077324676,
+      "target": 0.005,
+      "pass_": true
+    },
+    "local_patch_exterior_diagnostic": {
+      "value": 0.0022743708738520198,
+      "target": 0.001,
+      "pass_": false
+    },
+    "q1p5_velocity_jump": {
+      "value": 0.00020068546517602244,
+      "target": 0.0001,
+      "pass_": false
+    },
+    "q1p6_velocity_jump": {
+      "value": 5.416058822408892e-05,
+      "target": 0.0001,
+      "pass_": true
+    },
+    "q1p5_traction_jump": {
+      "value": 0.0003348109529110682,
+      "target": 0.001,
+      "pass_": true
+    },
+    "q1p6_traction_jump": {
+      "value": 0.00039382680274895006,
+      "target": 0.001,
+      "pass_": true
+    },
+    "q1p5_actual_coefficient_matching_diagnostic": {
+      "value": 0.001489581815849366,
+      "target": 1e-08,
+      "pass_": false
+    },
+    "raw_SEM_wall": "undefined in hole",
+    "global_exterior": "not measured",
+    "production_ready": false
+  },
+  "11e_dg": {
+    "pressure": {
+      "value": 0.005195155946627231,
+      "target": 0.01,
+      "pass_": true
+    },
+    "traction": {
+      "value": 0.004802533650594789,
+      "target": 0.01,
+      "pass_": true
+    },
+    "near_wall": {
+      "value": 0.0031287915933779957,
+      "target": 0.005,
+      "pass_": true
+    },
+    "local_patch_exterior_diagnostic": {
+      "value": 0.0022751522561091733,
+      "target": 0.001,
+      "pass_": false
+    },
+    "q1p5_velocity_jump": {
+      "value": 0.00019427677207077565,
+      "target": 0.0001,
+      "pass_": false
+    },
+    "q1p6_velocity_jump": {
+      "value": 5.124959369241365e-05,
+      "target": 0.0001,
+      "pass_": true
+    },
+    "q1p5_traction_jump": {
+      "value": 0.0003194424167265398,
+      "target": 0.001,
+      "pass_": true
+    },
+    "q1p6_traction_jump": {
+      "value": 0.0003774245562139003,
+      "target": 0.001,
+      "pass_": true
+    },
+    "q1p5_actual_coefficient_matching_diagnostic": {
+      "value": 0.001408696801067846,
+      "target": 1e-08,
+      "pass_": false
+    },
+    "raw_SEM_wall": "undefined in hole",
+    "global_exterior": "not measured",
+    "production_ready": false
+  }
+}

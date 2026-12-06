@@ -1,0 +1,38 @@
+{
+  "core_path": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-stage1-Temporal_constraint_preservation/NATIVE_EXTRACTION_FULL_RUNS/N13_NATIVE_V_NATIVE_P/.nek_uniformmesh/core",
+  "8G_core_file_count": 151,
+  "different_from_8G_core": [],
+  "original_induct_sha256": "3dace10cb6d0def73083dc29dfd5376e7359a606b727b031110822612a17c273",
+  "instrumented_induct_sha256": "c02edced20e367c03720f247b9dc0370203207701d4dba2ec676cfa07e4b8fe4",
+  "original_velocity_hooks": [
+    {
+      "file": "induct.f",
+      "routine": "q6d_vel",
+      "phase": "PCORR_BEFORE"
+    },
+    {
+      "file": "induct.f",
+      "routine": "q6d_vel",
+      "phase": "PCORR_AFTER"
+    }
+  ],
+  "surface_hooks": [
+    {
+      "file": "induct.f",
+      "routine": "es_audit",
+      "phase": "PCORR_BEFORE",
+      "origin": "added to both private copies"
+    },
+    {
+      "file": "induct.f",
+      "routine": "es_audit",
+      "phase": "PCORR_AFTER",
+      "origin": "added to both private copies"
+    }
+  ],
+  "required_surface_phases": [
+    "PCORR_BEFORE",
+    "PCORR_AFTER"
+  ],
+  "core_source_claim": "Original N13 private core selected on HPC; historical runtime core identity requires provenance/control replay."
+}

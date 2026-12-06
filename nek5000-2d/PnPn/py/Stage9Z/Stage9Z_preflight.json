@@ -1,0 +1,52 @@
+{
+  "9R_input_manifest_count": 166,
+  "actual_9Y_archive_size": 2466556,
+  "9Y_RMS_recomputed_max_abs_diff": 0.0,
+  "actual_9R_wall_native_reconstruction_max": 2.6147972675971687e-12,
+  "actual_9R_extraction_replay_max_relative": 1.200577796333539e-15,
+  "actual_9R_applied_target_max_gaugefree_error": 3.636847767385376e-13,
+  "prepare_default_4_cases": "PASS",
+  "prepare_final_frozen": "PASS",
+  "prepare_full_2_cases": "PASS",
+  "fortran_object_compilation": {
+    "P8_Z_BASE_set.usr": {
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 1316352
+    },
+    "P8_Z_CORE_C2_set.usr": {
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 1319184
+    },
+    "P8_Z_FROZEN_set.usr": {
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 1349576
+    },
+    "P8_Z_FROZEN_plan4.f": {
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 61872
+    },
+    "P8_Z_SURFACE_C2_set.usr": {
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 1319256
+    },
+    "9Z_final_frozen_P8_Z_FROZEN": {
+      "returncode": 0,
+      "bytes": 1351200
+    },
+    "9Z_full_test_P8_Z_CORE_C2": {
+      "returncode": 0,
+      "bytes": 1319152
+    },
+    "9Z_full_test_P8_Z_SURFACE_C2": {
+      "returncode": 0,
+      "bytes": 1319224
+    }
+  },
+  "frozen_analysis_parser_test": "PASS (synthetic placeholder response rows, not solved CFD)",
+  "actual_stage9Z_MPI_link_runtime": "NOT TESTED"
+}

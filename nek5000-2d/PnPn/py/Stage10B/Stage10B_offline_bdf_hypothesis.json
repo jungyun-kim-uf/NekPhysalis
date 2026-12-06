@@ -1,0 +1,111 @@
+{
+  "scope": "Hypothesis only: infer native PPE source Kp from actual checkpoint, not recorded PLAN4 RHS. Leading implicit-current weak BDF term from current velocity, not BDF history. Subtraction is diagnostic and is NOT a proposed production source modification.",
+  "results": {
+    "20000": {
+      "implied_minus_physical_dual_norm": 11.69017087813636,
+      "implicit_current_dual_norm": 11.846084851900734,
+      "difference_minus_current_dual_norm": 1.549627892568334,
+      "cosine_implied_difference_vs_current": 0.9914175688576725,
+      "hypothetical_pressure_wall": {
+        "Un_RMS": 0.000752055009499576,
+        "Ut_RMS": 0.0007695926602598128,
+        "surface_vector_RMS": 0.0010760388469006046,
+        "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.005379690172249578,
+        "normal_gradient_RMS_vs_Lamb_Pa_m": 30.52711487550342,
+        "mean_normal_gradient_Pa_m": -23.94090207704379,
+        "normal_gradient_modes": [
+          -23.94090207704379,
+          30.34594901919275,
+          -35.41222903689629,
+          6.6502428474926605,
+          -5.832335850177051,
+          -0.24249234799767438,
+          4.743866206350923,
+          -1.8196512263545697,
+          -1.542321556314611,
+          -2.3606954880327464,
+          8.397896671729482,
+          -4.103005626135334,
+          -0.7201065868942713
+        ],
+        "wall_compat_0_12_Pa_m": 28.754421512925692,
+        "coefficient_relative_vs_applied": 0.03336368980905929,
+        "wall_divergence_RMS_s_inv": 6.816679143254714,
+        "shear_RMS_vs_Lamb_Pa": 0.001308822876156086,
+        "traction_RMS_vs_Lamb_Pa": 0.006176637553563666,
+        "raw_coefficients": [
+          -361.4076962864223,
+          536.8359876983732,
+          500.55063374247237,
+          -132.15430380796653,
+          -185.28409640977196,
+          20.039284439894285,
+          -6.506072001867332,
+          0.962621039453561,
+          8.31950396382162,
+          -0.4225099565917612
+        ],
+        "max_Un": 0.0048445077200052825,
+        "max_Ut": 0.002279892401573606,
+        "flux_m3_s": -7.607224209097483e-08,
+        "BF_wall_metrics": {
+          "pressure_RMS_Pa": 0.01149664604219821,
+          "pressure_relative": 0.05779929210009355,
+          "shear_RMS_Pa": 0.0046755580464241265,
+          "shear_relative": 0.04150608404391442,
+          "traction_RMS_Pa": 0.012699456438265403,
+          "traction_relative": 0.05555578100484155
+        }
+      }
+    },
+    "40000": {
+      "implied_minus_physical_dual_norm": 11.750606744762905,
+      "implicit_current_dual_norm": 11.904948756848727,
+      "difference_minus_current_dual_norm": 1.5499445971627699,
+      "cosine_implied_difference_vs_current": 0.9914986757920311,
+      "hypothetical_pressure_wall": {
+        "Un_RMS": 0.0007565524761699732,
+        "Ut_RMS": 0.0007715317533360059,
+        "surface_vector_RMS": 0.0010805706342505563,
+        "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.005387802513861274,
+        "normal_gradient_RMS_vs_Lamb_Pa_m": 30.71453482233625,
+        "mean_normal_gradient_Pa_m": -24.15760358617517,
+        "normal_gradient_modes": [
+          -24.15760358617517,
+          30.34534030858775,
+          -35.370548192220475,
+          6.6494466583470455,
+          -5.88089465107614,
+          -0.24252148870447132,
+          4.757562461196773,
+          -1.8181682417166938,
+          -1.5623471509426496,
+          -2.361124040739304,
+          8.406076509055048,
+          -4.102295818483573,
+          -0.7317716110938874
+        ],
+        "wall_compat_0_12_Pa_m": 28.95227542542329,
+        "coefficient_relative_vs_applied": 0.03335114600794923,
+        "wall_divergence_RMS_s_inv": 6.839680621048523,
+        "shear_RMS_vs_Lamb_Pa": 0.0013095616821793253,
+        "traction_RMS_vs_Lamb_Pa": 0.006186942643792694,
+        "raw_coefficients": [
+          -361.584740208963,
+          536.9422871468197,
+          500.67776489697263,
+          -132.17979903795793,
+          -185.2599889834686,
+          20.036537366375963,
+          -6.5867268713058715,
+          0.9688737982656696,
+          8.301743736173329,
+          -0.4214752872976202
+        ],
+        "max_Un": 0.0048602289825547046,
+        "max_Ut": 0.002283886602995097,
+        "flux_m3_s": -7.659224296989293e-08
+      }
+    }
+  }
+}

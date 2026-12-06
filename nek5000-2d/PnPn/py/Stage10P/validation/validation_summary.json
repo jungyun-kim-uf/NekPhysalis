@@ -1,0 +1,16 @@
+{
+  "preparation_steps": [
+    1000,
+    80000
+  ],
+  "cases": 4,
+  "manifest_entries_per_case": 166,
+  "object_compilation": "4 smoke-deck set.usr objects; PARALLEL.default stand-in; legacy warning",
+  "mpi_linking": false,
+  "mpi_runtime": false,
+  "bf_q106_runtime": false,
+  "baseline_replay_max_relative": 2.1033e-15,
+  "baseline_replay_samples": 411,
+  "baseline_BF_pressure_percent": 13.599757,
+  "baseline_BF_traction_percent": 12.210719
+}

@@ -1,0 +1,112 @@
+{
+  "stage10u_actual_archive": {
+    "bytes": 32797,
+    "members": 9,
+    "workers": 32
+  },
+  "radial_transfer": {
+    "scope": "actual 9R only; BF excluded from table generation",
+    "source_field_sha256": "a97a07c3d1d4edfec206658e455f558d9b3c77244b044b4b200353b21c50d387",
+    "nrad": 33,
+    "angular_QE": 16,
+    "sample_count": 3104,
+    "cage_unique": 23,
+    "map_vs_independent_ode_max": 6.451991718670058e-13,
+    "coarse_fine_state_relative": 1.0036744089470468e-05,
+    "cage_particular_max_m_s": 0.0035834760536871887,
+    "shell_particular_velocity_max_m_s": 0.019927105189098182,
+    "shell_particular_pressure_max_Pa": 0.0259992787131825,
+    "original_coeff": [
+      -342.6112108078574,
+      526.0318421050383,
+      508.7712590798994,
+      -133.74298544476642,
+      -199.77785974309407,
+      21.73464713301482,
+      -5.689976520182567,
+      0.8938343863601157,
+      14.478720021417056,
+      -0.8298110488457752
+    ],
+    "corrected_coeff": [
+      -302.6224986043364,
+      508.91845555370344,
+      528.684874883391,
+      -137.90884089612342,
+      -231.84436063133097,
+      25.160736439611945,
+      5.970846580269754,
+      0.07432421107617887,
+      14.38497350133561,
+      -0.8638074385942305
+    ],
+    "coeff_relative_change": 0.06996384603771087,
+    "vv_tables.dat_sha256": "35ce715666749e6e7da453f83d6a1ddc317713feed365d081aa9b84eb0a20112",
+    "vv_tables.npz_sha256": "22ecb03fde8661aebef56677450311cf674782f0340a217b5820c5618bcb4363"
+  },
+  "native_serial_harness": {
+    "convection_relative": 1.697711200581542e-15,
+    "BDF2_relative": 5.645213456453503e-11,
+    "transfer_relative": 2.4284947721888792e-16,
+    "first_relaxation_max": 0.0,
+    "second_relaxation_max": 1.734723475976807e-18,
+    "shell_subtraction_max": 1.734723475976807e-16
+  },
+  "serial_harness_scope": "8 actual surrounding elements remapped to native GLL/GLJ, one process with collective stubs. BDF2 tested with analytic quadratic-in-time scaling of actual field; not MPI CFD.",
+  "native_serial_final_precheck_pass": true,
+  "preactivation_frozen_nodal_intervention": {
+    "scope": "actual free nodal values held fixed; constrained targets replaced without PDE solve; not a physical candidate result",
+    "baseline_wall_Un_Ut_RMS": [
+      0.0007520550279807075,
+      0.0007695926621820909
+    ],
+    "replacement_wall_Un_Ut_RMS": [
+      0.0007620388668280445,
+      0.000971622433901047
+    ],
+    "maximum_nodal_velocity_change": 0.01947492654674221
+  },
+  "object_compilation": {
+    "V1_FROZEN_PAIR": true,
+    "V2_LIVE_CONVECTION": true,
+    "V3_LIVE_BDF2": true
+  },
+  "matched_case_manifest_counts": {
+    "V1_FROZEN_PAIR": 168,
+    "V2_LIVE_CONVECTION": 168,
+    "V3_LIVE_BDF2": 168
+  },
+  "smoke_mock_calls": [
+    "--parsable --chdir=/mnt/data/stage10v_mockout/V1_FROZEN_PAIR --nodes=1 --ntasks=32 --ntasks-per-node=32 --cpus-per-task=1 /mnt/data/stage10v_mockout/V1_FROZEN_PAIR/set.slurm",
+    "--parsable --chdir=/mnt/data/stage10v_mockout/V2_LIVE_CONVECTION --nodes=1 --ntasks=32 --ntasks-per-node=32 --cpus-per-task=1 /mnt/data/stage10v_mockout/V2_LIVE_CONVECTION/set.slurm",
+    "--parsable --chdir=/mnt/data/stage10v_mockout/V3_LIVE_BDF2 --nodes=1 --ntasks=32 --ntasks-per-node=32 --cpus-per-task=1 /mnt/data/stage10v_mockout/V3_LIVE_BDF2/set.slurm"
+  ],
+  "baseline_physical_audit_ratios": {
+    "Un_rms": 1.0000000000000002,
+    "Ut_rms": 1.0000000000000042,
+    "Un_max_dense": 1.0000000000000016,
+    "Ut_max_dense": 1.000000000000037,
+    "div_rms": 1.0000000000000002,
+    "physical_near_wall_divergence_RMS_s_inv": 0.9999999999999983,
+    "physical_exterior_divergence_RMS_s_inv": 1.0000000000000087,
+    "wall_compatibility_modes_0_12_Pa_m": 0.9999999999999998,
+    "pressure_relative_RMS": 1.0,
+    "traction_vector_relative_RMS": 1.0,
+    "shear_relative_RMS": 1.0000000000000007,
+    "legacy_exterior": 1.0000000000000038,
+    "near_wall_1p001_1p14": 0.9999999999999997,
+    "D_all_original_free_RMS_s_inv": 1.0000000000000007,
+    "G_all_original_free_RMS_s_inv": 0.999999999999997
+  },
+  "synthetic_feedback_parser_fixture": {
+    "preactivation_raw_max_relative": 0.0,
+    "coefficient_recurrence_relative": 8.297207499593021e-17,
+    "particular_recurrence_relative": 0.0,
+    "force_map_replay_max_relative": 2.4284947721888792e-16,
+    "corrected_shell_replay_max_relative": 1.8878128737043288e-15
+  },
+  "MPI_link_runtime": "not run locally",
+  "legacy_warning": "array reference rstn(3) at archived line 4666, unchanged from baseline",
+  "native_temporal_note": "sample history derivative BDF2 at constant dt; not native dealiased AB vector",
+  "production_ready": false
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "independent analytical BDF2 manufactured; no actual capture; 1 BLAS thread per local process",
+  "cases": {
+    "J1_STRONG_E5_VP": {
+      "Un_RMS": 0.0002261220424187455,
+      "Ut_RMS": 0.00022650949837315124,
+      "wall_compat_0_12_Pa_m": 13.848559585211019,
+      "physical_div_RMS_s_inv": 3.3210828837534017,
+      "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.007502481211549568,
+      "status": "stationary",
+      "fd_relative": 1.317443461425297e-09,
+      "coefficient_error_relative": 0.020688337426480696
+    },
+    "J2_WEAK_BASE": {
+      "Un_RMS": 0.0002841812046057292,
+      "Ut_RMS": 0.0003105561191757842,
+      "wall_compat_0_12_Pa_m": 77.39110786438361,
+      "physical_div_RMS_s_inv": 1.7245170094961644,
+      "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.0014779785548730076,
+      "status": "stationary",
+      "fd_relative": 1.398052924983755e-09,
+      "coefficient_error_relative": 0.8772088468394139
+    },
+    "J3_WEAK_E5": {
+      "Un_RMS": 0.00021125039221997854,
+      "Ut_RMS": 0.0001864311940515106,
+      "wall_compat_0_12_Pa_m": 45.14082619624687,
+      "physical_div_RMS_s_inv": 1.2443243915746933,
+      "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.0011002022377097857,
+      "status": "stationary",
+      "fd_relative": 1.353772338142582e-09,
+      "coefficient_error_relative": 0.5365503976610162
+    },
+    "J4_WEAK_E5_VP": {
+      "Un_RMS": 0.00012498568177638593,
+      "Ut_RMS": 0.0001390765871774413,
+      "wall_compat_0_12_Pa_m": 15.04094932818265,
+      "physical_div_RMS_s_inv": 1.3607961647562352,
+      "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.002304933808048912,
+      "status": "stationary",
+      "fd_relative": 1.3852989298942633e-09,
+      "coefficient_error_relative": 0.000500211530984496
+    },
+    "J5_HYBRID_E5_VP": {
+      "Un_RMS": 0.00018774647542536986,
+      "Ut_RMS": 0.00021231891225795377,
+      "wall_compat_0_12_Pa_m": 14.297570865393515,
+      "physical_div_RMS_s_inv": 2.5208081364061377,
+      "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.006575659293157232,
+      "status": "stationary",
+      "fd_relative": 1.4050458149203074e-09,
+      "coefficient_error_relative": 0.011960530394547518
+    },
+    "J4_Q48": {
+      "Un_RMS": 0.00012498625390635864,
+      "Ut_RMS": 0.00013907968417370596,
+      "wall_compat_0_12_Pa_m": 15.041121293090692,
+      "physical_div_RMS_s_inv": 1.3608038887435392,
+      "pressure_gauge_free_RMS_vs_Lamb_Pa": 0.002304958745405352,
+      "status": "stationary",
+      "fd_relative": 1.5193700576501087e-09,
+      "coefficient_error_relative": 0.0005002009216608525
+    }
+  },
+  "Q24_Q48_J4_max_field_diff": [
+    3.975965423563821e-08,
+    4.7736902208939114e-08,
+    2.5659729736560166e-06
+  ]
+}

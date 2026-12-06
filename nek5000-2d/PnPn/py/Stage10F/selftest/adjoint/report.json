@@ -1,0 +1,12 @@
+{
+  "mode": "adjoint",
+  "condition": 86.4188157121561,
+  "relative_residual": 9.877559820625699e-17,
+  "original_momentum": 1.0395861869767154e-14,
+  "physical_continuity": 3.1401849173675502e-15,
+  "native_continuity": 0.1393881832271133,
+  "coefficient_residual": 3.3306690738754696e-16,
+  "adjoint_defect": 0.0,
+  "evidence": "synthetic algebraic only",
+  "reference_error": 5.875833888845126e-15
+}

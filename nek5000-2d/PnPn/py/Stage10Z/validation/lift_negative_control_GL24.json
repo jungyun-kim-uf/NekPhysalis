@@ -1,0 +1,375 @@
+{
+  "scope": "Stage10Z: flux-compatible local analytical/SEM transmission with forced\nspherical harmonic lift. Steady local model, NOT a global Nek5000 patch.",
+  "flux": {
+    "before": 0.005275372713251519,
+    "after": 2.2724877535296173e-16,
+    "max_boundary_change": 0.0039565295349386406,
+    "profile_amplitude": 0.0039565295349386406,
+    "physical_volume_flux_before_m3_s": 8.286536080449515e-07
+  },
+  "order": 24,
+  "raw_SEM_wall_defined": false,
+  "cases": {
+    "Z0_FLUX_HOMOGENEOUS": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 3.9127454802829856e-14,
+      "nonlinear_history": [
+        0.20350407227096956,
+        0.054717644946683595,
+        0.0009254953407102944,
+        2.9641586789409684e-07,
+        3.9127454802829856e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.005378418656440006,
+      "interface_traction_gauge_free_RMS": 0.00719291998290362,
+      "interface_pressure_offset_Pa": -0.07236818853056926,
+      "physical_outer_divergence_RMS_s_inv": 3.5429264518113066,
+      "integrated_divergence_dimensionless": -0.004544665558932632,
+      "corrected_matching_relative": 5.516291014669479e-16,
+      "coeff": [
+        -342.7903250064006,
+        526.0068277986757,
+        504.1707802531222,
+        -133.44638705333475,
+        -192.54383572650792,
+        21.19872035989216,
+        0.9673048272108621,
+        0.39962115403411896,
+        11.767050269444448,
+        -0.7045665799687575
+      ],
+      "wall_pressure_BF_relative": 0.062458897828338716,
+      "wall_traction_BF_relative": 0.05689590372064106,
+      "hybrid_near_wall_BF_relative": 0.03342242114397081
+    },
+    "Z1_FROZEN_PARTICULAR": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 5.487808445792533e-14,
+      "nonlinear_history": [
+        0.20523074937597952,
+        0.056080299365958895,
+        0.0009633047835436126,
+        3.392688614066022e-07,
+        5.487808445792533e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.011015502084224539,
+      "interface_traction_gauge_free_RMS": 0.007372865637598324,
+      "interface_pressure_offset_Pa": -0.07809439815227937,
+      "physical_outer_divergence_RMS_s_inv": 10.854841860302635,
+      "integrated_divergence_dimensionless": 0.0026225802420390145,
+      "corrected_matching_relative": 4.363673655735265e-16,
+      "coeff": [
+        -312.6177176401538,
+        519.8086816955848,
+        525.5440258459571,
+        -138.4392841184335,
+        -229.61961265008233,
+        24.539430354669122,
+        16.112252985195887,
+        -0.41553588402719993,
+        9.869224099892412,
+        -0.5773607330652284
+      ],
+      "wall_pressure_BF_relative": 0.02241922095464327,
+      "wall_traction_BF_relative": 0.021997944004381386,
+      "hybrid_near_wall_BF_relative": 0.026797488048215502
+    },
+    "Z2_LIVE_01": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 5.688190149675524e-14,
+      "nonlinear_history": [
+        0.20583314431424227,
+        0.05647088459333602,
+        0.0009752062798550624,
+        3.466837344802599e-07,
+        5.688190149675524e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.011966980959010044,
+      "interface_traction_gauge_free_RMS": 0.007402694983911248,
+      "interface_pressure_offset_Pa": -0.07813697591002346,
+      "physical_outer_divergence_RMS_s_inv": 11.062217595740991,
+      "integrated_divergence_dimensionless": 0.0026690173147941774,
+      "corrected_matching_relative": 4.471817144440742e-16,
+      "coeff": [
+        -315.3033145992853,
+        522.7799149492353,
+        523.853881395338,
+        -138.20260017895077,
+        -232.01025618717188,
+        24.58474555686518,
+        18.710007470710494,
+        -0.5838106325274868,
+        12.343811470034932,
+        -0.6673265995516757
+      ],
+      "wall_pressure_BF_relative": 0.025848109375405732,
+      "wall_traction_BF_relative": 0.025337298761043396,
+      "hybrid_near_wall_BF_relative": 0.03167944462987887
+    },
+    "Z2_LIVE_02": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 5.844550655386695e-14,
+      "nonlinear_history": [
+        0.20626608154734405,
+        0.05669828346195107,
+        0.0009816152382014958,
+        3.5015894546087893e-07,
+        5.844550655386695e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.012492124108104385,
+      "interface_traction_gauge_free_RMS": 0.007407475700084548,
+      "interface_pressure_offset_Pa": -0.07816474325039444,
+      "physical_outer_divergence_RMS_s_inv": 11.14874453218704,
+      "integrated_divergence_dimensionless": 0.002640297719996618,
+      "corrected_matching_relative": 5.074612196184034e-16,
+      "coeff": [
+        -317.1556113162657,
+        524.6010259697023,
+        522.9188628790132,
+        -138.07120050600744,
+        -233.39207122602042,
+        24.617334846713494,
+        20.117072467040938,
+        -0.6826118872645631,
+        13.831288251172092,
+        -0.7193515193761263
+      ],
+      "wall_pressure_BF_relative": 0.02816904781661012,
+      "wall_traction_BF_relative": 0.0277127335183567,
+      "hybrid_near_wall_BF_relative": 0.03492998117224432
+    },
+    "Z2_LIVE_03": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 5.884215189187302e-14,
+      "nonlinear_history": [
+        0.20655400513192587,
+        0.056830111454167956,
+        0.0009850597380067173,
+        3.5175656573994977e-07,
+        5.884215189187302e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.012780448299422275,
+      "interface_traction_gauge_free_RMS": 0.007404109930577943,
+      "interface_pressure_offset_Pa": -0.0781798061799994,
+      "physical_outer_divergence_RMS_s_inv": 11.179417504874868,
+      "integrated_divergence_dimensionless": 0.0025931968576513105,
+      "corrected_matching_relative": 7.246223394960771e-16,
+      "coeff": [
+        -318.3659133014977,
+        525.7093199572387,
+        522.3875645431212,
+        -137.99565151571142,
+        -234.19357988739708,
+        24.6403088960786,
+        20.88709416928443,
+        -0.7414116567026656,
+        14.70197240172487,
+        -0.748538036297524
+      ],
+      "wall_pressure_BF_relative": 0.029658949883809974,
+      "wall_traction_BF_relative": 0.02922855848089626,
+      "hybrid_near_wall_BF_relative": 0.036887728023084716
+    },
+    "Z2_LIVE_04": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 5.857617053510637e-14,
+      "nonlinear_history": [
+        0.20673768824176425,
+        0.056906327746567446,
+        0.0009869099951609448,
+        3.5247772072760324e-07,
+        5.857617053510637e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.012938723394795694,
+      "interface_traction_gauge_free_RMS": 0.007399441746728383,
+      "interface_pressure_offset_Pa": -0.07818711131901704,
+      "physical_outer_divergence_RMS_s_inv": 11.187508387156413,
+      "integrated_divergence_dimensionless": 0.0025497345484282907,
+      "corrected_matching_relative": 8.55765078835601e-16,
+      "coeff": [
+        -319.130774701265,
+        526.3792269933032,
+        522.082032767666,
+        -137.95140605079385,
+        -234.65917348125873,
+        24.656036757845392,
+        21.31130491242035,
+        -0.7765750694217024,
+        15.200239162737256,
+        -0.7644453526170475
+      ],
+      "wall_pressure_BF_relative": 0.030591158331305126,
+      "wall_traction_BF_relative": 0.0301591480594054,
+      "hybrid_near_wall_BF_relative": 0.038025039833714955
+    },
+    "Z2_LIVE_05": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 5.957441127226639e-14,
+      "nonlinear_history": [
+        0.20685193501983365,
+        0.05695031143481323,
+        0.0009879043107422672,
+        3.527960012011368e-07,
+        5.957441127226639e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.013025694706791713,
+      "interface_traction_gauge_free_RMS": 0.007395569805360415,
+      "interface_pressure_offset_Pa": -0.07819035962491003,
+      "physical_outer_divergence_RMS_s_inv": 11.187686303585831,
+      "integrated_divergence_dimensionless": 0.0025162223064190544,
+      "corrected_matching_relative": 6.724144122830889e-16,
+      "coeff": [
+        -319.60319163110216,
+        526.7814895430377,
+        521.9063379703991,
+        -137.9253538845025,
+        -234.92976261264658,
+        24.666513750625082,
+        21.54560633291052,
+        -0.7975763226716309,
+        15.479926705505273,
+        -0.7728743700388344
+      ],
+      "wall_pressure_BF_relative": 0.03116471053125646,
+      "wall_traction_BF_relative": 0.03071932588983807,
+      "hybrid_near_wall_BF_relative": 0.03867344156540399
+    },
+    "Z2_LIVE_06": {
+      "rank": 964,
+      "dimension": 964,
+      "condition": 77077.93475315682,
+      "residual": 6.028612625435171e-14,
+      "nonlinear_history": [
+        0.20692181818413294,
+        0.056975656499543365,
+        0.0009884390460599497,
+        3.52931847067255e-07,
+        6.028612625435171e-14
+      ],
+      "status": "converged",
+      "interface_velocity_RMS": 0.013073547288761412,
+      "interface_traction_gauge_free_RMS": 0.007392830729663509,
+      "interface_pressure_offset_Pa": -0.07819170206635082,
+      "physical_outer_divergence_RMS_s_inv": 11.185774693145525,
+      "integrated_divergence_dimensionless": 0.002492653127206531,
+      "corrected_matching_relative": 8.762001831458264e-16,
+      "coeff": [
+        -319.89005951402436,
+        527.0215083551024,
+        521.8061743371791,
+        -137.9100678593425,
+        -235.08699619927734,
+        24.673333385316027,
+        21.6748254234848,
+        -0.8100535599782315,
+        15.634302714222478,
+        -0.777214065958059
+      ],
+      "wall_pressure_BF_relative": 0.031513029530972916,
+      "wall_traction_BF_relative": 0.031052203642986297,
+      "hybrid_near_wall_BF_relative": 0.039038548473970515
+    }
+  },
+  "lift_checks": {
+    "wall_value_max": 0.0,
+    "divergence_max_s_inv": 2.4980018054066022e-14
+  },
+  "live_force_fixed_point_relative": [
+    0.37953165203902395,
+    0.23741042997962605,
+    0.15161739193196686,
+    0.09779647480907243,
+    0.06314974525183546,
+    0.040634875862522
+  ],
+  "final_live_force_relative": 0.026001839293858256,
+  "gate": {
+    "Z0_FLUX_HOMOGENEOUS": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z1_FROZEN_PARTICULAR": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z2_LIVE_01": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z2_LIVE_02": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z2_LIVE_03": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z2_LIVE_04": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z2_LIVE_05": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    },
+    "Z2_LIVE_06": {
+      "algebraic": true,
+      "matching": true,
+      "interface_velocity": false,
+      "pressure": false,
+      "traction": false,
+      "near_wall": false
+    }
+  },
+  "production_ready": false,
+  "decision": "LOCAL_ONLY_NO_GLOBAL_CFD"
+}

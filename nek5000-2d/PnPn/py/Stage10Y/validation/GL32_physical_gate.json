@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "interface_velocity_RMS": 0.006387061430735044,
+    "interface_traction_jump_gauge_free_RMS": 0.011688879077983133,
+    "same_outer_domain_divergence_RMS_s_inv": 5.275223171019348,
+    "raw_near_wall_BF_relative": 0.029493214674784815
+  },
+  "cases": {
+    "Y0_HN1_STOKES_FIXED": {
+      "stable_centered_pressure_RMS_Pa": 1.0739786976939178e-15
+    },
+    "Y1_HN5_STOKES_LIVE": {
+      "stable_centered_pressure_RMS_Pa": 1.2253266765796826e-14
+    },
+    "Y2_HN5_FORCED_NS_LIVE": {
+      "stable_centered_pressure_RMS_Pa": 1.2253266765796826e-14
+    },
+    "Y2B_NONZERO_STOKES_LIVE": {
+      "stable_centered_pressure_RMS_Pa": 5.803145048291865e-06
+    },
+    "Y3_ACTUAL_NS_LIVE": {
+      "checks": {
+        "algebraic": true,
+        "matching": true,
+        "hybrid_near_wall": false,
+        "analytical_wall_pressure": false,
+        "analytical_wall_traction": false,
+        "interface_velocity": false,
+        "interface_traction_nonworse": true,
+        "physical_divergence_nonworse": true,
+        "raw_SEM_wall_defined": false
+      },
+      "local_screen_pass": false
+    }
+  },
+  "production_ready": false,
+  "decision": "STOP_NO_GLOBAL_CFD"
+}

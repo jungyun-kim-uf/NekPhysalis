@@ -1,0 +1,12 @@
+{
+  "mode": "frozen",
+  "condition": 82.33156827643825,
+  "relative_residual": 1.0405222041009488e-16,
+  "original_momentum": 0.3812362697182476,
+  "physical_continuity": 0.23546066662105591,
+  "native_continuity": 0.32537976276735375,
+  "coefficient_residual": 3.510833468576701e-16,
+  "adjoint_defect": 0.0,
+  "evidence": "synthetic algebraic only",
+  "reference_error": 0.20275920976738848
+}

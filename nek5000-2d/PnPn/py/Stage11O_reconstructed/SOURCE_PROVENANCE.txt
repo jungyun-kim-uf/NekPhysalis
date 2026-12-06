@@ -1,0 +1,3 @@
+Source archive: Stage11J_11L_verified.zip
+SHA256: cf0056a5a9bcbeefd4eca74fde9b5fec7c56a7037b1f8d627665cca9620fd1c1
+Original Stage11O archive unavailable. Reconstructed scripts are named *_rebuilt.py.

@@ -1,0 +1,40 @@
+{
+  "scope": "actual 9R only; BF excluded from table generation",
+  "source_field_sha256": "a97a07c3d1d4edfec206658e455f558d9b3c77244b044b4b200353b21c50d387",
+  "nrad": 33,
+  "angular_QE": 16,
+  "sample_count": 3104,
+  "cage_unique": 23,
+  "map_vs_independent_ode_max": 6.451991718670058e-13,
+  "coarse_fine_state_relative": 1.0036744089470468e-05,
+  "cage_particular_max_m_s": 0.0035834760536871887,
+  "shell_particular_velocity_max_m_s": 0.019927105189098182,
+  "shell_particular_pressure_max_Pa": 0.0259992787131825,
+  "original_coeff": [
+    -342.6112108078574,
+    526.0318421050383,
+    508.7712590798994,
+    -133.74298544476642,
+    -199.77785974309407,
+    21.73464713301482,
+    -5.689976520182567,
+    0.8938343863601157,
+    14.478720021417056,
+    -0.8298110488457752
+  ],
+  "corrected_coeff": [
+    -302.6224986043364,
+    508.91845555370344,
+    528.684874883391,
+    -137.90884089612342,
+    -231.84436063133097,
+    25.160736439611945,
+    5.970846580269754,
+    0.07432421107617887,
+    14.38497350133561,
+    -0.8638074385942305
+  ],
+  "coeff_relative_change": 0.06996384603771087,
+  "vv_tables.dat_sha256": "35ce715666749e6e7da453f83d6a1ddc317713feed365d081aa9b84eb0a20112",
+  "vv_tables.npz_sha256": "22ecb03fde8661aebef56677450311cf674782f0340a217b5820c5618bcb4363"
+}

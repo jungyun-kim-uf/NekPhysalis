@@ -1,0 +1,53 @@
+{
+  "base_manifest_count": 166,
+  "full_generation_check": true,
+  "smoke_generation_check": true,
+  "full_fortran_object_compilation": {
+    "P8_U_CUT_1": {
+      "set.f": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "plan4.f": {
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    "P8_U_CUT_2": {
+      "set.f": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "plan4.f": {
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    "P8_U_GLOBAL_1": {
+      "set.f": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "plan4.f": {
+        "returncode": 0,
+        "stderr": ""
+      }
+    },
+    "P8_U_GLOBAL_2": {
+      "set.f": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "plan4.f": {
+        "returncode": 0,
+        "stderr": ""
+      }
+    }
+  },
+  "python_syntax": true,
+  "bash_syntax": true,
+  "mpi_link": false,
+  "mpi_runtime": false,
+  "BF_original_reinterpolation": false,
+  "notes": "Full and smoke cases generated from recovered exact 9R manifest inputs; no CFD runtime in this environment."
+}

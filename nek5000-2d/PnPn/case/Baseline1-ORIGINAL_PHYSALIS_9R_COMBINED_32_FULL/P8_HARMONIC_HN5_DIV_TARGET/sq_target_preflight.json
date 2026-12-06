@@ -1,0 +1,35 @@
+{
+  "source_HN5": {
+    "Un_rms": 0.00010859324876557926,
+    "Ut_rms": 0.00037552609143079495,
+    "wall_strong_div_rms": 4.733187479217301,
+    "exterior_cut_strong_div_rms": 18.801222932576298,
+    "max_abs_ghost": 0.7374160223822485,
+    "scope": "fixed-coefficient analytical target polynomial, not coupled CFD",
+    "Un_sample_max": 0.00047701048021194827,
+    "Ut_sample_max": 0.0016597898431623243
+  },
+  "combined": {
+    "Un_rms": 0.00011131771128569236,
+    "Ut_rms": 0.0003538881317278138,
+    "wall_strong_div_rms": 3.7392617238897072,
+    "exterior_cut_strong_div_rms": 14.821457222333695,
+    "max_abs_ghost": 0.7720456612790086,
+    "scope": "fixed-coefficient analytical target polynomial, not coupled CFD",
+    "Un_sample_max": 0.0004303795262850273,
+    "Ut_sample_max": 0.0016103342967603409
+  },
+  "source_final_coefficients": [
+    -342.8179558834149,
+    525.439433417878,
+    509.36738291692126,
+    -133.77146573257008,
+    -200.50624857716215,
+    21.817258406687884,
+    -5.243201756618028,
+    0.8498290207425696,
+    14.702047345032268,
+    -0.8367252396399298
+  ],
+  "scope": "frozen coefficients; not evidence of coupled CFD improvement"
+}

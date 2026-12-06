@@ -1,0 +1,169 @@
+{
+  "scope": "Actual input-generation and object compilation; no new MPI execution. Synthetic signed rows are analyzer tests only.",
+  "input_and_source_checks": {
+    "FULL32": {
+      "plan4_original_recovered_after_removing_diagnostic_calls": true,
+      "navier1_original_recovered_after_removing_diagnostic_calls": true,
+      "set_usr_original_prefix_exact": true,
+      "configuration": {
+        "P8_B_RHS_AUDIT": {
+          "steps": 40000,
+          "ranks": 32,
+          "samples": [
+            1,
+            2,
+            3,
+            10,
+            100,
+            1000,
+            2500,
+            5000,
+            10000,
+            20000,
+            30000,
+            40000
+          ],
+          "modified_inputs": [
+            "ACTIVE_CORE_BK/core/navier1.f",
+            "ACTIVE_CORE_BK/core/plan4.f",
+            "QH_READY",
+            "set.slurm",
+            "set.usr",
+            "sf_config.json"
+          ],
+          "source_manifest": "e71a9b6017ee63c7661e4d9bc1aff822b48af03c757aebe168f6adcddc10a86d",
+          "reference_patch_max_error": {
+            "20000": 3.3306690738754696e-16,
+            "40000": 3.3306690738754696e-16
+          },
+          "diagnostic_columns": [
+            "minus_L_lift",
+            "user_current",
+            "preconv_other",
+            "convection_current",
+            "postconv_other",
+            "AB_history",
+            "BDF_history",
+            "post_BDF",
+            "negative_visc_curlcurl",
+            "visc_remainder",
+            "actual_volume",
+            "QTL_mass",
+            "external_face",
+            "ORTHO",
+            "actual_increment_rhs"
+          ]
+        }
+      }
+    },
+    "SMOKE8": {
+      "plan4_original_recovered_after_removing_diagnostic_calls": true,
+      "navier1_original_recovered_after_removing_diagnostic_calls": true,
+      "set_usr_original_prefix_exact": true,
+      "configuration": {
+        "P8_B_RHS_AUDIT": {
+          "steps": 10,
+          "ranks": 8,
+          "samples": [
+            1,
+            2,
+            3,
+            10
+          ],
+          "modified_inputs": [
+            "ACTIVE_CORE_BK/core/navier1.f",
+            "ACTIVE_CORE_BK/core/plan4.f",
+            "QH_READY",
+            "SIZE",
+            "set.par",
+            "set.slurm",
+            "set.usr",
+            "sf_config.json"
+          ],
+          "source_manifest": "e71a9b6017ee63c7661e4d9bc1aff822b48af03c757aebe168f6adcddc10a86d",
+          "reference_patch_max_error": {
+            "20000": 3.3306690738754696e-16,
+            "40000": 3.3306690738754696e-16
+          },
+          "diagnostic_columns": [
+            "minus_L_lift",
+            "user_current",
+            "preconv_other",
+            "convection_current",
+            "postconv_other",
+            "AB_history",
+            "BDF_history",
+            "post_BDF",
+            "negative_visc_curlcurl",
+            "visc_remainder",
+            "actual_volume",
+            "QTL_mass",
+            "external_face",
+            "ORTHO",
+            "actual_increment_rhs"
+          ]
+        }
+      }
+    }
+  },
+  "object_compilation": [
+    {
+      "mode": "FULL32",
+      "file": "set.usr",
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 1134360
+    },
+    {
+      "mode": "FULL32",
+      "file": "plan4.f",
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 53072
+    },
+    {
+      "mode": "FULL32",
+      "file": "navier1.f",
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 182552
+    },
+    {
+      "mode": "SMOKE8",
+      "file": "set.usr",
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 1134968
+    },
+    {
+      "mode": "SMOKE8",
+      "file": "plan4.f",
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 53440
+    },
+    {
+      "mode": "SMOKE8",
+      "file": "navier1.f",
+      "returncode": 0,
+      "stderr": "",
+      "bytes": 183192
+    }
+  ],
+  "synthetic_analyzer_test": {
+    "shape": [
+      648,
+      52
+    ],
+    "native_lift_replay_relative": 0.0,
+    "actual_reconstruction": {
+      "relative_free_residual": 5.2574189515512945e-15,
+      "max_difference_from_actual_Pa": 7.216449660063518e-16
+    },
+    "signed_pressure_superposition_max_Pa": 2.220446049250313e-16,
+    "continuum_source_partition_relative": 2.275138645807752e-15,
+    "physical_PPE_BF_relative": 0.056398948044793416
+  },
+  "actual_MPI_link_and_runtime": "NOT RUN; mpifort unavailable locally",
+  "HPC_10A_workers_summary_matches_each_worker": true
+}

@@ -1,0 +1,628 @@
+{
+  "scope": "Stage10X: attained-error feasibility and a BF-blind physical mixed prototype.\nUses 10D native probes, 10J actual forcing, and verified 9R BF data.\nNo new time integration; never writes production files or fits production coefficients to BF.",
+  "steps": 0,
+  "threads": 8,
+  "source": {
+    "checked_manifest_files": [
+      "ACTIVE_CORE_BK/core/plan4.f",
+      "QH_CORE_PROVENANCE.json",
+      "QH_N13_REFERENCE.dat",
+      "QH_READY",
+      "QH_RULE.dat",
+      "SIZE",
+      "set.par",
+      "set.slurm",
+      "set.usr",
+      "td_manufactured.dat"
+    ],
+    "raw_rows": [
+      18144,
+      22
+    ],
+    "rank_files": 32,
+    "max_raw_vs_npz": 0.0,
+    "assembly_max_absolute_inner": 0.0,
+    "mass_relative_inner": 7.434442401925756e-15,
+    "max_native_action_relative": 1.1427163169146348e-10,
+    "linear_control_relative": [
+      1.0703670333607256e-15,
+      6.188940537291386e-16
+    ],
+    "basis_superposition_relative": [
+      2.5664286583077007e-16,
+      2.567038434806448e-16
+    ],
+    "probe_action_relative": [
+      [
+        1.5060544973727746e-13,
+        3.87695639626694e-12
+      ],
+      [
+        2.908488036543296e-14,
+        1.3830615669012795e-12
+      ],
+      [
+        2.8359074011946636e-13,
+        5.770746109859963e-12
+      ],
+      [
+        2.389017244156654e-14,
+        1.4152579595561054e-12
+      ],
+      [
+        5.270223961938138e-13,
+        7.1908428198293846e-12
+      ],
+      [
+        4.403611722666877e-14,
+        1.5466957772033707e-12
+      ],
+      [
+        6.828156960450772e-13,
+        6.357759671628397e-12
+      ],
+      [
+        8.604188714372873e-14,
+        1.5295671333741112e-12
+      ],
+      [
+        1.1965933909401828e-12,
+        1.1180290241290505e-11
+      ],
+      [
+        1.4496638904818506e-13,
+        2.216268974588824e-12
+      ],
+      [
+        3.040399960177163e-14,
+        1.382117662166325e-12
+      ],
+      [
+        5.243494863558242e-13,
+        6.75822156465861e-12
+      ],
+      [
+        4.4530617530772765e-12,
+        1.1427163169146348e-10
+      ],
+      [
+        7.559476613393735e-13,
+        3.2593167975393794e-11
+      ],
+      [
+        3.778906783718686e-12,
+        7.69103312729479e-11
+      ],
+      [
+        2.7549332399506247e-13,
+        1.6747442067846718e-11
+      ],
+      [
+        5.3282188831671575e-12,
+        7.269922480216676e-11
+      ],
+      [
+        4.1572545049243513e-13,
+        1.4495164438773428e-11
+      ],
+      [
+        5.549406816880955e-12,
+        5.167787820290096e-11
+      ],
+      [
+        6.644281543543943e-13,
+        1.1878246033180222e-11
+      ],
+      [
+        9.853526824756482e-12,
+        9.206951612489593e-11
+      ],
+      [
+        1.1574727297158662e-12,
+        1.7696292572727047e-11
+      ],
+      [
+        7.838670652766643e-13,
+        3.2572294630693936e-11
+      ],
+      [
+        6.190572305177141e-12,
+        7.978780409919133e-11
+      ],
+      [
+        1.795562979927135e-14,
+        4.88035566869753e-13
+      ],
+      [
+        1.7433397373858764e-14,
+        4.88052691701327e-13
+      ],
+      [
+        7.75125510170706e-15,
+        1.4374097230588613e-13
+      ],
+      [
+        7.844852845416718e-15,
+        1.0722141273784848e-13
+      ]
+    ],
+    "source_npz_sha256": "80e8bab280a08730388cb6a52f26f2d81eb8f010c23465260a4daf532e2789a9",
+    "source_audit_sha256": "0d23858d19230d0cf3d01f4b42ba3ce8a6e697e4232c138e7525e32a6ebb842e"
+  },
+  "capture_audit": {
+    "momentum_relative": 7.730505523805507e-15,
+    "momentum_net_relative": 1.6220473757778293e-11,
+    "acceleration_replay_relative": 3.5560593762931116e-17,
+    "pressure_volume_relative": 2.2006576513772898e-11,
+    "pressure_rhs_relative": 5.965135465237716e-06
+  },
+  "patch_N": 561,
+  "near_wall_samples": 3072,
+  "checkpoint_patch_max": 4.773959005888173e-15,
+  "baseline": {
+    "Un": 7.520550279807231,
+    "Ut": 7.695926621820803,
+    "pressure": 13.59975702099963,
+    "traction": 12.210718939292425,
+    "near_wall": 5.898642934956861
+  },
+  "cases": {
+    "A_FREE_PATCH": {
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 0.02607178222307905,
+          "max_goal_ratio_candidate": 0.05488241597880781,
+          "metrics_over_goal": {
+            "Un": 0.003355876602121988,
+            "Ut": 0.0061263169465010665,
+            "pressure": 0.005354163496222788,
+            "traction": 0.01758262847061792,
+            "near_wall": 0.05488241597880781
+          },
+          "normalized_RMS_state_shift": 0.1,
+          "max_abs_velocity": 1.8241774723505828,
+          "max_abs_pressure": 0.6572996189755494
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 0.009472596219018779,
+          "max_goal_ratio_candidate": 0.019868252524857317,
+          "metrics_over_goal": {
+            "Un": 0.0017738956638375972,
+            "Ut": 0.0023747775428478004,
+            "pressure": 0.001659469367841416,
+            "traction": 0.0065646710692003505,
+            "near_wall": 0.019868252524857317
+          },
+          "normalized_RMS_state_shift": 0.9999999999999993,
+          "max_abs_velocity": 15.931627445722038,
+          "max_abs_pressure": 0.9112196662165823
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 0.008380351980346888,
+          "max_goal_ratio_candidate": 0.019787999256098917,
+          "metrics_over_goal": {
+            "Un": 0.001778650907974579,
+            "Ut": 0.002287961233139525,
+            "pressure": 0.0016477036499461973,
+            "traction": 0.006503737642160882,
+            "near_wall": 0.019787999256098917
+          },
+          "normalized_RMS_state_shift": 2.2288944499194594,
+          "max_abs_velocity": 41.51115559334742,
+          "max_abs_pressure": 1.4329391059553143
+        }
+      },
+      "free_coordinates": 1650,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4324181135853804,
+        "native_CDTP_s_inv": 2.3643889729065233,
+        "dense_max_Un": 0.004844417358369086,
+        "dense_max_Ut": 0.0022798887289200657
+      }
+    },
+    "B_FIXED_OUTER": {
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 0.026072072839778793,
+          "max_goal_ratio_candidate": 0.0548829979573969,
+          "metrics_over_goal": {
+            "Un": 0.0033559397857255975,
+            "Ut": 0.006126229798440678,
+            "pressure": 0.005354265798224375,
+            "traction": 0.017582953688318057,
+            "near_wall": 0.0548829979573969
+          },
+          "normalized_RMS_state_shift": 0.09999999999999998,
+          "max_abs_velocity": 1.8241738552474211,
+          "max_abs_pressure": 0.6572996648222339
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 0.009474049271255967,
+          "max_goal_ratio_candidate": 0.019870546574992164,
+          "metrics_over_goal": {
+            "Un": 0.0017752629978337335,
+            "Ut": 0.0023767488403662455,
+            "pressure": 0.0016577662916895546,
+            "traction": 0.006559782898085139,
+            "near_wall": 0.019870546574992164
+          },
+          "normalized_RMS_state_shift": 0.9999999999999998,
+          "max_abs_velocity": 16.421894694552282,
+          "max_abs_pressure": 0.7782157493817635
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 0.008592523240512665,
+          "max_goal_ratio_candidate": 0.01979717844389241,
+          "metrics_over_goal": {
+            "Un": 0.001786570053443394,
+            "Ut": 0.002314374160535203,
+            "pressure": 0.001626595616324819,
+            "traction": 0.006484447435676945,
+            "near_wall": 0.01979717844389241
+          },
+          "normalized_RMS_state_shift": 2.0831086552566433,
+          "max_abs_velocity": 41.08482414419752,
+          "max_abs_pressure": 1.0315399981404643
+        }
+      },
+      "free_coordinates": 1457,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4324181135853804,
+        "native_CDTP_s_inv": 2.3643889729065233,
+        "dense_max_Un": 0.004844417358369086,
+        "dense_max_Ut": 0.0022798887289200657
+      }
+    },
+    "C_9R_FIXED_CAGE": {
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 2.1147697621513717,
+          "max_goal_ratio_candidate": 3.453930329963112,
+          "metrics_over_goal": {
+            "Un": 0.7159785897278352,
+            "Ut": 2.328227600199087,
+            "pressure": 0.16677888496644436,
+            "traction": 2.114364376015105,
+            "near_wall": 3.453930329963112
+          },
+          "normalized_RMS_state_shift": 0.1,
+          "max_abs_velocity": 2.453753052449246,
+          "max_abs_pressure": 0.6558508859872343
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 2.0808158899214066,
+          "max_goal_ratio_candidate": 3.4455880194027793,
+          "metrics_over_goal": {
+            "Un": 0.6232291268066127,
+            "Ut": 2.211589603695351,
+            "pressure": 0.18160689259959953,
+            "traction": 2.1129062582571225,
+            "near_wall": 3.4455880194027793
+          },
+          "normalized_RMS_state_shift": 0.9999999999999998,
+          "max_abs_velocity": 12.028159042588918,
+          "max_abs_pressure": 0.7539217678317298
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 2.0777319010850395,
+          "max_goal_ratio_candidate": 3.440415206391401,
+          "metrics_over_goal": {
+            "Un": 0.6219604302153529,
+            "Ut": 2.2045062161304774,
+            "pressure": 0.18312058977618337,
+            "traction": 2.11380625613193,
+            "near_wall": 3.440415206391401
+          },
+          "normalized_RMS_state_shift": 10.0,
+          "max_abs_velocity": 128.01980196020943,
+          "max_abs_pressure": 5.935176167944504
+        }
+      },
+      "free_coordinates": 1140,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4324181135853804,
+        "native_CDTP_s_inv": 2.3643889729065233,
+        "dense_max_Un": 0.004844417358369086,
+        "dense_max_Ut": 0.0022798887289200657
+      }
+    },
+    "D_9R_LIVE_MATCH": {
+      "extraction_rank": 10,
+      "closure": 4.6486958486602326e-18,
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 1.2800602693661012,
+          "max_goal_ratio_candidate": 2.2023304367716157,
+          "metrics_over_goal": {
+            "Un": 0.6489494167682475,
+            "Ut": 2.2023304367716157,
+            "pressure": 0.18319780465713725,
+            "traction": 0.9632520095886024,
+            "near_wall": 1.3999860349967452
+          },
+          "normalized_RMS_state_shift": 0.1,
+          "max_abs_velocity": 1.9115452507998796,
+          "max_abs_pressure": 0.8346695950093537
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 1.2658974738241013,
+          "max_goal_ratio_candidate": 2.171619977560005,
+          "metrics_over_goal": {
+            "Un": 0.61972186955369,
+            "Ut": 2.171619977560005,
+            "pressure": 0.18704211240115737,
+            "traction": 0.943060919199461,
+            "near_wall": 1.41001592171776
+          },
+          "normalized_RMS_state_shift": 0.9999999999999991,
+          "max_abs_velocity": 17.58649771107349,
+          "max_abs_pressure": 2.6177826738975107
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 1.2634632417043887,
+          "max_goal_ratio_candidate": 2.166439901694604,
+          "metrics_over_goal": {
+            "Un": 0.6178599404956384,
+            "Ut": 2.166439901694604,
+            "pressure": 0.1887140058704426,
+            "traction": 0.9479896118120948,
+            "near_wall": 1.4043456781151311
+          },
+          "normalized_RMS_state_shift": 9.999999999999998,
+          "max_abs_velocity": 133.88645081641064,
+          "max_abs_pressure": 9.959829747324616
+        }
+      },
+      "free_coordinates": 1140,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4322507565798253,
+        "native_CDTP_s_inv": 2.364225788037512,
+        "dense_max_Un": 0.004844346219170155,
+        "dense_max_Ut": 0.0022806263068335213
+      }
+    },
+    "E_RELEASE_INTERIOR_LIVE": {
+      "extraction_rank": 10,
+      "closure": 7.396623827318152e-18,
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 0.27606787477054534,
+          "max_goal_ratio_candidate": 0.5604983853035311,
+          "metrics_over_goal": {
+            "Un": 0.023829210919796857,
+            "Ut": 0.07047306770646025,
+            "pressure": 0.036280200617807574,
+            "traction": 0.24506811288268696,
+            "near_wall": 0.5604983853035311
+          },
+          "normalized_RMS_state_shift": 0.1,
+          "max_abs_velocity": 1.6192897722797588,
+          "max_abs_pressure": 0.6549454688173748
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 0.23746663647904487,
+          "max_goal_ratio_candidate": 0.5092839390393731,
+          "metrics_over_goal": {
+            "Un": 0.020936905443863334,
+            "Ut": 0.03090435244664904,
+            "pressure": 0.029322250402596395,
+            "traction": 0.1425786073251754,
+            "near_wall": 0.5092839390393731
+          },
+          "normalized_RMS_state_shift": 0.999999999999915,
+          "max_abs_velocity": 14.90584834048337,
+          "max_abs_pressure": 0.6582716506343754
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 0.2195589320645894,
+          "max_goal_ratio_candidate": 0.4776029190420637,
+          "metrics_over_goal": {
+            "Un": 0.0227678137174548,
+            "Ut": 0.044985268194787126,
+            "pressure": 0.02787227526571562,
+            "traction": 0.09801960171929987,
+            "near_wall": 0.4776029190420637
+          },
+          "normalized_RMS_state_shift": 9.999999999999998,
+          "max_abs_velocity": 120.78391378992006,
+          "max_abs_pressure": 0.6633083753865447
+        }
+      },
+      "free_coordinates": 1413,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4322689092064227,
+        "native_CDTP_s_inv": 2.364244020326242,
+        "dense_max_Un": 0.004844344983915477,
+        "dense_max_Ut": 0.0022810515791702266
+      }
+    },
+    "F_NATIVE_MOMENTUM": {
+      "extraction_rank": 10,
+      "closure": 4.6486958486602326e-18,
+      "equations": {
+        "rank": 740,
+        "rows": 740,
+        "relative_scaled_residual": 2.6670206932631448e-15
+      },
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 2.839015473388731,
+          "max_goal_ratio_candidate": 4.908934170632985,
+          "metrics_over_goal": {
+            "Un": 1.5164597671877507,
+            "Ut": 2.864955000832302,
+            "pressure": 0.5219529665213586,
+            "traction": 2.3285955676203978,
+            "near_wall": 4.908934170632985
+          },
+          "normalized_RMS_state_shift": 0.1,
+          "max_abs_velocity": 1.1015727691723252,
+          "max_abs_pressure": 1.2312915089161731
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 2.67694919640094,
+          "max_goal_ratio_candidate": 4.786896934741252,
+          "metrics_over_goal": {
+            "Un": 1.0684363563228376,
+            "Ut": 2.6131650731607765,
+            "pressure": 0.510128656449772,
+            "traction": 2.164597778685856,
+            "near_wall": 4.786896934741252
+          },
+          "normalized_RMS_state_shift": 1.0,
+          "max_abs_velocity": 1.4041403953556297,
+          "max_abs_pressure": 15.476195150340128
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 2.4615498914191005,
+          "max_goal_ratio_candidate": 4.4725203671925575,
+          "metrics_over_goal": {
+            "Un": 0.884930373366005,
+            "Ut": 2.3979673231986776,
+            "pressure": 0.5891573405084091,
+            "traction": 1.8472264301013734,
+            "near_wall": 4.4725203671925575
+          },
+          "normalized_RMS_state_shift": 9.999999999999995,
+          "max_abs_velocity": 7.158992356818664,
+          "max_abs_pressure": 118.18881522660217
+        }
+      },
+      "free_coordinates": 400,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4323072139964914,
+        "native_CDTP_s_inv": 2.364280887826881,
+        "dense_max_Un": 0.004844450795305414,
+        "dense_max_Ut": 0.0022803843215347757
+      }
+    },
+    "G_NATIVE_SPLIT": {
+      "extraction_rank": 10,
+      "closure": 4.6486958486602326e-18,
+      "equations": {
+        "rank": 1140,
+        "rows": 1140,
+        "relative_scaled_residual": 2.813410517421428e-15
+      },
+      "bounded": {
+        "0.1": {
+          "dual_lower_bound_on_max_goal_ratio": 9.845495711575534,
+          "max_goal_ratio_candidate": 13.600652333102593,
+          "metrics_over_goal": {
+            "Un": 7.520713998976851,
+            "Ut": 7.695562864821035,
+            "pressure": 13.600652333102593,
+            "traction": 12.211435266494052,
+            "near_wall": 5.8982376197249495
+          },
+          "normalized_RMS_state_shift": 1.3085070983085277e-06,
+          "max_abs_velocity": 1.1018659106486237,
+          "max_abs_pressure": 0.6558602871856939
+        },
+        "1.0": {
+          "dual_lower_bound_on_max_goal_ratio": 9.845495711575534,
+          "max_goal_ratio_candidate": 13.600652333102593,
+          "metrics_over_goal": {
+            "Un": 7.520713998976851,
+            "Ut": 7.695562864821035,
+            "pressure": 13.600652333102593,
+            "traction": 12.211435266494052,
+            "near_wall": 5.8982376197249495
+          },
+          "normalized_RMS_state_shift": 1.3085070983085277e-06,
+          "max_abs_velocity": 1.1018659106486237,
+          "max_abs_pressure": 0.6558602871856939
+        },
+        "10.0": {
+          "dual_lower_bound_on_max_goal_ratio": 9.845495711575534,
+          "max_goal_ratio_candidate": 13.600652333102593,
+          "metrics_over_goal": {
+            "Un": 7.520713998976851,
+            "Ut": 7.695562864821035,
+            "pressure": 13.600652333102593,
+            "traction": 12.211435266494052,
+            "near_wall": 5.8982376197249495
+          },
+          "normalized_RMS_state_shift": 1.3085070983085277e-06,
+          "max_abs_velocity": 1.1018659106486237,
+          "max_abs_pressure": 0.6558602871856939
+        }
+      },
+      "free_coordinates": 0,
+      "checks": {
+        "native_OPDIV_s_inv": 2.4322891281242756,
+        "native_CDTP_s_inv": 2.364262955345992,
+        "dense_max_Un": 0.004844484953293132,
+        "dense_max_Ut": 0.0022804204027529
+      }
+    }
+  },
+  "prototype": {
+    "P0_KEEP_INTERIOR": {
+      "metrics_over_goal": {
+        "Un": 12.850553055718315,
+        "Ut": 12.867365878820019,
+        "pressure": 392.2708410671328,
+        "traction": 341.6697695416432,
+        "near_wall": 5.846046505899767
+      },
+      "linear": {
+        "rank": 1140,
+        "cols": 1140,
+        "rows": 1140,
+        "condition_retained": 18080.15574348285,
+        "smallest": 0.00028669572219939453,
+        "cutoff": 1e-12,
+        "zero_columns": 0
+      },
+      "relative_scaled_equation_residual": 5.243942890973282e-13,
+      "max_abs_velocity": 1.1018029787731594,
+      "max_abs_pressure": 13.916310896078619,
+      "coefficient_relative_shift": 0.19096861497137071,
+      "checks": {
+        "native_OPDIV_s_inv": 1.7759087034756285,
+        "native_CDTP_s_inv": 1.8060522780611277,
+        "dense_max_Un": 0.003998215331460699,
+        "dense_max_Ut": 0.004442046961425591
+      },
+      "pass_gate": false,
+      "note": "BF used only after equation solve; frozen history and outer patch; no production promotion"
+    },
+    "P1_RELEASE_INTERIOR": {
+      "metrics_over_goal": {
+        "Un": 41.15275861848407,
+        "Ut": 38.87050520318209,
+        "pressure": 120.11016377397465,
+        "traction": 102.62806165777444,
+        "near_wall": 6.028775090443885
+      },
+      "linear": {
+        "rank": 1385,
+        "cols": 1413,
+        "rows": 1413,
+        "condition_retained": 722598874485.5441,
+        "smallest": 3.817722196096814e-16,
+        "cutoff": 1e-12,
+        "zero_columns": 0
+      },
+      "relative_scaled_equation_residual": 4.404942114091998e-07,
+      "max_abs_velocity": 87445.24618833791,
+      "max_abs_pressure": 8658768.056381553,
+      "coefficient_relative_shift": 0.30074352683101724,
+      "checks": {
+        "native_OPDIV_s_inv": 9.712988378504326,
+        "native_CDTP_s_inv": 9.681202396470155,
+        "dense_max_Un": 0.015175089136306684,
+        "dense_max_Ut": 0.013375683729873007
+      },
+      "pass_gate": false,
+      "note": "BF used only after equation solve; frozen history and outer patch; no production promotion"
+    }
+  },
+  "baseline_checks": {
+    "native_OPDIV_s_inv": 2.4324181135853804,
+    "native_CDTP_s_inv": 2.3643889729065233,
+    "dense_max_Un": 0.004844417358369086,
+    "dense_max_Ut": 0.0022798887289200657
+  }
+}

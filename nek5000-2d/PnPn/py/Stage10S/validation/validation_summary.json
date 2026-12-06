@@ -1,0 +1,60 @@
+{
+  "source_manifest_sha256": "7cf48ff1c2d9807f861fe84da138a35d9ff8623ed880cd28e8cb2d6c2defedf2",
+  "source_final_sha256": "1dd8345cbadab4c4aed3efc725e26fc457052385d4836a753fd4cdc64090c164",
+  "R_actual_input_counts": {
+    "R0_HN1_FIXED": 166,
+    "R1_HN5_FIXED": 166,
+    "R2_HN5_LIVE": 166,
+    "R3_HN5_FIXED_INNER": 166,
+    "R4_HN5_LIVE_INNER": 166
+  },
+  "R_checkpoints_reviewed": 20,
+  "S_input_cases_generated": 5,
+  "input_count_per_case": 166,
+  "object_compilation_returncodes": {
+    "S0_FREE_NODAL": {
+      "usr_returncode": 0,
+      "plan4.f": 0,
+      "bdry.f": 0
+    },
+    "S1_U_ONLY_NODAL": {
+      "usr_returncode": 0,
+      "plan4.f": 0
+    },
+    "S2_P_ONLY_NODAL": {
+      "usr_returncode": 0,
+      "plan4.f": 0,
+      "bdry.f": 0
+    },
+    "S3_BOTH_WEAK_LOAD": {
+      "usr_returncode": 0
+    },
+    "S4_FREE_WEAK_LOAD": {
+      "usr_returncode": 0,
+      "plan4.f": 0,
+      "bdry.f": 0
+    }
+  },
+  "mock_sbatch_count": 5,
+  "mock_sbatch_exit": 0,
+  "runtime_mpi_executed": false,
+  "native_mass_runtime_gate_verified": false,
+  "load_validation": {
+    "source_manifest_sha256": "7cf48ff1c2d9807f861fe84da138a35d9ff8623ed880cd28e8cb2d6c2defedf2",
+    "source_final_sha256": "1dd8345cbadab4c4aed3efc725e26fc457052385d4836a753fd4cdc64090c164",
+    "element_ids": [
+      71,
+      72,
+      73,
+      74,
+      231,
+      232,
+      233,
+      234
+    ],
+    "split_GL32_vs_GL64_relative": 2.499174383484755e-10,
+    "nodal_vs_integrated_load_relative": 0.42114698795539496,
+    "min_mass": 5.358367626885921e-13,
+    "axisymmetric_measure": "r dz dr, no 2pi, matches archived coef.f BM1 definition; runtime check required"
+  }
+}

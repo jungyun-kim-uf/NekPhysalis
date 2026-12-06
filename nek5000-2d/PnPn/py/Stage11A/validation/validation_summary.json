@@ -1,0 +1,132 @@
+{
+  "scope": "Local steady comparator; no global Nek5000 solver",
+  "selftest": {
+    "5": {
+      "radial_recovery_max": 4.130182307271468e-12,
+      "gradient_relative": 7.599544273086701e-11,
+      "divergence_dimensionless_max": 2.7755575615628914e-16,
+      "independent_Lamb_relative": 3.876501905060771e-16,
+      "wall_velocity_max": 4.741323775100984e-16,
+      "old_Z_replay_relative": 1.046232846378195e-16
+    },
+    "8": {
+      "radial_recovery_max": 1.586944464726514e-11,
+      "gradient_relative": 9.400608016731743e-11,
+      "divergence_dimensionless_max": 9.992007221626409e-16,
+      "independent_Lamb_relative": 4.574531447306997e-16,
+      "wall_velocity_max": 2.126473317643526e-15
+    },
+    "poly_continuum_force_FD_relative": 1.4421401980795137e-09
+  },
+  "local_runs": {
+    "5": {
+      "last": "A1_SOURCE_14",
+      "source_residual": 7.322478801712557e-06,
+      "gate": {
+        "source": true,
+        "equation": true,
+        "outer_extraction": true,
+        "physical_inner_matches_extraction": false,
+        "velocity_jump": false,
+        "traction_jump": false,
+        "pressure": false,
+        "traction": false,
+        "near_wall": false,
+        "interface_flux": true,
+        "divergence_nonworse": true,
+        "cauchy_decomposition": true
+      },
+      "physical": {
+        "rank": 985,
+        "dimension": 985,
+        "condition": 79140.61537483778,
+        "residual": 3.562330445527984e-14,
+        "outer_extraction_relative": 6.23770950204297e-16,
+        "inner_vs_outer_extraction_relative": 0.02865091686417514,
+        "interface_velocity_RMS": 0.009122563612530605,
+        "interface_total_traction_RMS_Pa": 0.012722731467085809,
+        "interface_weak_traction_modal_residual_Pa": 1.7209441051184512e-16,
+        "interface_normal_flux_dimensionless": 2.3635607360183997e-17,
+        "outer_divergence_RMS_s_inv": 4.0783139891835285,
+        "extraction_continuation_normal_RMS": 0.006923998724038023,
+        "extraction_continuation_velocity_RMS": 0.011783953874053997,
+        "mortar_residual": 1.854762803111574e-16,
+        "wall_pressure_BF_relative": 0.023926301785232373,
+        "wall_traction_BF_relative": 0.023382451484841665,
+        "hybrid_near_wall_BF_relative": 0.02127818375129302,
+        "wall_traction_independent_replay_max_Pa": 5.0138018736767265e-12
+      },
+      "cauchy": {
+        "closure_relative": 5.320953117338296e-11,
+        "inner_continuation_replay_relative": 1.535563741512471e-12,
+        "outer_modal_extraction_replay_relative": 9.097493767914749e-16,
+        "outer_minus_inner_relative": 0.0286509168641755,
+        "interface_contribution_relative": 0.046951801956054924,
+        "annular_contribution_relative": 0.019062020760651513,
+        "interface_velocity_state_contribution_relative": 4.660842942412131e-16,
+        "interface_derivative_pressure_state_contribution_relative": 0.046951801956054987,
+        "interface_shear_state_contribution_relative": 0.0065366760820792045,
+        "interface_pressure_state_contribution_relative": 0.04999623471467584,
+        "higher_quadrature_extraction_relative": 6.879654168290167e-07,
+        "closure_gate": true
+      }
+    },
+    "8": {
+      "last": "A1_SOURCE_14",
+      "source_residual": 8.631825725032613e-06,
+      "gate": {
+        "source": true,
+        "equation": true,
+        "outer_extraction": true,
+        "physical_inner_matches_extraction": false,
+        "velocity_jump": false,
+        "traction_jump": false,
+        "pressure": false,
+        "traction": false,
+        "near_wall": false,
+        "interface_flux": true,
+        "divergence_nonworse": true,
+        "cauchy_decomposition": true
+      },
+      "physical": {
+        "rank": 997,
+        "dimension": 997,
+        "condition": 79090.52753402332,
+        "residual": 3.820719271343524e-14,
+        "outer_extraction_relative": 5.570140944121667e-16,
+        "inner_vs_outer_extraction_relative": 0.029268326868227893,
+        "interface_velocity_RMS": 0.005379017128544239,
+        "interface_total_traction_RMS_Pa": 0.015200765433950963,
+        "interface_weak_traction_modal_residual_Pa": 1.4777528451475876e-16,
+        "interface_normal_flux_dimensionless": -2.3730475050276478e-17,
+        "outer_divergence_RMS_s_inv": 4.2190468710165145,
+        "extraction_continuation_normal_RMS": 0.0026342960107558822,
+        "extraction_continuation_velocity_RMS": 0.009829042781165568,
+        "mortar_residual": 1.3849501118055595e-16,
+        "wall_pressure_BF_relative": 0.026970440059948003,
+        "wall_traction_BF_relative": 0.02528601963892005,
+        "hybrid_near_wall_BF_relative": 0.01825561377913341,
+        "wall_traction_independent_replay_max_Pa": 5.097991473412833e-12
+      },
+      "cauchy": {
+        "closure_relative": 2.7899067719140413e-11,
+        "inner_continuation_replay_relative": 8.246856227310029e-13,
+        "outer_modal_extraction_replay_relative": 8.307537586694912e-16,
+        "outer_minus_inner_relative": 0.029268326868228074,
+        "interface_contribution_relative": 0.04652362899736446,
+        "annular_contribution_relative": 0.0181308883561862,
+        "interface_velocity_state_contribution_relative": 8.272620687795503e-17,
+        "interface_derivative_pressure_state_contribution_relative": 0.04652362899736442,
+        "interface_shear_state_contribution_relative": 0.006512158920885148,
+        "interface_pressure_state_contribution_relative": 0.049421566064664565,
+        "higher_quadrature_extraction_relative": 7.41662776567955e-07,
+        "closure_gate": true
+      }
+    }
+  },
+  "python_compile": "PASS",
+  "bash_syntax": "PASS",
+  "mock_sbatch": "PASS",
+  "actual_HPC": "NOT_RUN",
+  "production_ready": false
+}

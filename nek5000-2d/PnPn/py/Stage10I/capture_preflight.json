@@ -1,0 +1,16 @@
+{
+  "10": {
+    "manifest_lines": 166,
+    "ranks": 32,
+    "bash_syntax_returncode": 0,
+    "account_qos_partition_directives": false,
+    "scope": "input preparation; no MPI execution"
+  },
+  "40000": {
+    "manifest_lines": 166,
+    "ranks": 32,
+    "bash_syntax_returncode": 0,
+    "account_qos_partition_directives": false,
+    "scope": "input preparation; no MPI execution"
+  }
+}

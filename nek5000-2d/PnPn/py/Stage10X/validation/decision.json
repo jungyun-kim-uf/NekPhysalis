@@ -1,0 +1,11 @@
+{
+  "scope": "Separate local 8-thread GL32 runs; no global CFD. Final combined launcher and added status screen not executed end-to-end.",
+  "baseline_physical_div_s_inv": 5.942384553311298,
+  "prototype_local_screen_pass": {
+    "P0_KEEP_INTERIOR": false,
+    "P1_RELEASE_INTERIOR": false,
+    "P2_ENERGY_EXTENSION": false
+  },
+  "decision": "STOP_NO_CFD_CANDIDATE",
+  "production_ready": false
+}

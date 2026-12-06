@@ -1,0 +1,52 @@
+{
+  "quadrature": 48,
+  "tests": {
+    "mask_scope": "local patch fixed outer boundary; actual masks if supplied",
+    "pressure_free": 400,
+    "velocity_free": 784,
+    "theta": 0.1,
+    "K_cut": {
+      "diag_scaled_min": 0.012324402954054561,
+      "diag_scaled_max": 2.4194887700545387,
+      "diag_scaled_cond": 196.3169152351157,
+      "native_preconditioned_min": 0.27723922443557336,
+      "native_preconditioned_max": 1.0000000000000067
+    },
+    "K_schur_blend": {
+      "diag_scaled_min": 0.014162444236375879,
+      "diag_scaled_max": 2.477855333431569,
+      "diag_scaled_cond": 174.95958268751804,
+      "native_preconditioned_min": 0.10161829405971301,
+      "native_preconditioned_max": 1.0000000000000067
+    },
+    "H_cut": {
+      "diag_scaled_min": 0.9211299528084467,
+      "diag_scaled_max": 1.0808510271430336,
+      "diag_scaled_cond": 1.173396895679715,
+      "native_preconditioned_min": 0.9180047507577208,
+      "native_preconditioned_max": 1.000000000000003
+    },
+    "K_constant_max": 7.105427357601002e-15,
+    "G_constant_max": 1.3877787807814457e-16,
+    "adjoint_relative": 1.3717169872374985e-16,
+    "weak_stokes_tests": [
+      {
+        "eid": 72,
+        "continuous_weak_relative": 6.7000545296839055e-15,
+        "continuous_divergence": 5.906823535439731e-16,
+        "gauge_action_max": 1.1449174941446927e-16,
+        "fluid_mass_min_eigenvalue": -1.0194742807000664e-20
+      },
+      {
+        "eid": 73,
+        "continuous_weak_relative": 9.80875914734977e-15,
+        "continuous_divergence": 5.275637497501064e-16,
+        "gauge_action_max": 1.3357370765021415e-16,
+        "fluid_mass_min_eigenvalue": -4.306896515419016e-18
+      }
+    ],
+    "S_energy_relative": 1.1697606597994296e-16
+  },
+  "CFD_steps": 0,
+  "mode": "input generation only"
+}

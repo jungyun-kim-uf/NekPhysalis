@@ -1,0 +1,401 @@
+{
+  "scope": "11E: overlapping Schwarz on an element-aligned SEM hole and modal annulus.\nNo cut elements, ghost extension, pressure pins, or BF data in the coupled solve.\nLocal steady comparator; NOT a global Nek5000 transient implementation.\n",
+  "elements": 30,
+  "outer_velocity_unknowns": 3680,
+  "pressure_unknowns": 1158,
+  "cases": {
+    "stokes": {
+      "converged": true,
+      "schwarz_relative": 3.213922003543402e-10,
+      "history": [
+        {
+          "relative": 1.9088716797373493e-06,
+          "outer_residual": 1.6659620382427045e-14,
+          "flux": {
+            "hole_flux_before": -4.517212178456479e-18,
+            "hole_flux_after": -2.7824887024796717e-18,
+            "max_change": 4.1687163170326036e-18
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": 0.0,
+            "boundary_velocity_truncation_RMS": 3.3862651755391934e-07,
+            "boundary_velocity_RMS": 0.3984427594627288
+          }
+        },
+        {
+          "relative": 2.2209002874687675e-07,
+          "outer_residual": 2.9540662125857312e-15,
+          "flux": {
+            "hole_flux_before": 1.1261383035433541e-17,
+            "hole_flux_after": -4.351128248357723e-18,
+            "max_change": 1.0392584930160869e-17
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -3.469446951953614e-17,
+            "boundary_velocity_truncation_RMS": 3.339374187074091e-07,
+            "boundary_velocity_RMS": 0.39844281374787544
+          }
+        },
+        {
+          "relative": 1.9305523858822142e-07,
+          "outer_residual": 3.0201800317937613e-15,
+          "flux": {
+            "hole_flux_before": 1.959436974972948e-18,
+            "hole_flux_after": 1.959436974972948e-18,
+            "max_change": 1.8082694739740644e-18
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.7755575615628914e-17,
+            "boundary_velocity_truncation_RMS": 3.3346464371403324e-07,
+            "boundary_velocity_RMS": 0.3984428630532311
+          }
+        },
+        {
+          "relative": 1.5869662650530296e-07,
+          "outer_residual": 2.9803669600782397e-15,
+          "flux": {
+            "hole_flux_before": 9.702361209460299e-19,
+            "hole_flux_after": 9.702361209460299e-19,
+            "max_change": 8.953839202089855e-19
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.0816681711721685e-17,
+            "boundary_velocity_truncation_RMS": 3.3368935637126366e-07,
+            "boundary_velocity_RMS": 0.3984429493436273
+          }
+        },
+        {
+          "relative": 5.123089160161344e-08,
+          "outer_residual": 3.0576878933317266e-15,
+          "flux": {
+            "hole_flux_before": -3.1678720789003283e-18,
+            "hole_flux_after": -3.1678720789003283e-18,
+            "max_change": 2.9234756978133006e-18
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.7755575615628914e-17,
+            "boundary_velocity_truncation_RMS": 3.3628393843567657e-07,
+            "boundary_velocity_RMS": 0.3984432274995509
+          }
+        },
+        {
+          "relative": 7.358728849122303e-09,
+          "outer_residual": 3.063611467349482e-15,
+          "flux": {
+            "hole_flux_before": 1.4228640391863583e-18,
+            "hole_flux_after": -2.046582912767256e-18,
+            "max_change": 1.313092301788196e-18
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.7755575615628914e-17,
+            "boundary_velocity_truncation_RMS": 3.3760662183897755e-07,
+            "boundary_velocity_RMS": 0.3984433254287282
+          }
+        },
+        {
+          "relative": 3.213922070139634e-10,
+          "outer_residual": 2.970761502687649e-15,
+          "flux": {
+            "hole_flux_before": 6.2101161812088985e-18,
+            "hole_flux_after": 1.0059457532784772e-18,
+            "max_change": 5.731015421135183e-18
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -3.469446951953614e-17,
+            "boundary_velocity_truncation_RMS": 3.378105879892047e-07,
+            "boundary_velocity_RMS": 0.3984433403996612
+          }
+        },
+        {
+          "relative": 3.213922003543402e-10,
+          "outer_residual": 2.9715366646637527e-15,
+          "flux": {
+            "hole_flux_before": 6.270739888086144e-19,
+            "hole_flux_after": 6.270739888086144e-19,
+            "max_change": 5.786962103751391e-19
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -3.469446951953614e-17,
+            "boundary_velocity_truncation_RMS": 3.3781058799023164e-07,
+            "boundary_velocity_RMS": 0.3984433403996612
+          }
+        }
+      ],
+      "wall_pressure_RMS_vs_Lamb": 5.29943207279662e-07,
+      "wall_derivative_RMS_vs_Lamb": 7.706861744934976e-06,
+      "outer_divergence": 0.0013510306532407482,
+      "overlap": {
+        "q": 1.5,
+        "actual_SEM_coefficient_vs_inner_relative": 2.906454208437511e-05,
+        "inner_continuation_coefficient_vs_wall_relative": 1.1812373420721681e-12,
+        "velocity_jump_RMS": 1.2147344892906035e-06,
+        "gauge_free_pressure_jump_RMS_Pa": 6.269197364937268e-07,
+        "gauge_free_traction_jump_RMS_Pa": 7.486345380306982e-07
+      }
+    },
+    "actual": {
+      "converged": true,
+      "schwarz_relative": 1.3765459579402523e-10,
+      "history": [
+        {
+          "relative": 0.002605871588099189,
+          "outer_residual": 1.1442096285638737e-11,
+          "flux": {
+            "hole_flux_before": -6.139362753287969e-06,
+            "hole_flux_after": 2.7755575615628914e-17,
+            "max_change": 5.665720509626122e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -1.952633195004272e-05,
+            "boundary_velocity_truncation_RMS": 9.374887178718576e-05,
+            "boundary_velocity_RMS": 0.8990259574795532
+          }
+        },
+        {
+          "relative": 0.0009261651665039211,
+          "outer_residual": 6.556448352472887e-13,
+          "flux": {
+            "hole_flux_before": -6.146776511062324e-06,
+            "hole_flux_after": -2.7755575615628914e-17,
+            "max_change": 5.672562307572182e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.061946559320238e-05,
+            "boundary_velocity_truncation_RMS": 8.548232699500343e-05,
+            "boundary_velocity_RMS": 0.8992842701326922
+          }
+        },
+        {
+          "relative": 0.0006699301327648141,
+          "outer_residual": 3.1536514210683744e-13,
+          "flux": {
+            "hole_flux_before": -6.1806627001947945e-06,
+            "hole_flux_after": -2.7755575615628914e-17,
+            "max_change": 5.703834230160253e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.155066361217428e-05,
+            "boundary_velocity_truncation_RMS": 6.958605068789233e-05,
+            "boundary_velocity_RMS": 0.8995119546902339
+          }
+        },
+        {
+          "relative": 0.00041365052706759345,
+          "outer_residual": 1.0520406036394277e-12,
+          "flux": {
+            "hole_flux_before": -6.227651092677311e-06,
+            "hole_flux_after": -5.551115123125783e-17,
+            "max_change": 5.7471975415821065e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.2639327667856035e-05,
+            "boundary_velocity_truncation_RMS": 5.370616520792749e-05,
+            "boundary_velocity_RMS": 0.8998162468949985
+          }
+        },
+        {
+          "relative": 0.00011535775340322994,
+          "outer_residual": 2.102689736483838e-12,
+          "flux": {
+            "hole_flux_before": -6.273279047369629e-06,
+            "hole_flux_after": 2.7755575615628914e-17,
+            "max_change": 5.789305370863591e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3582717387504726e-05,
+            "boundary_velocity_truncation_RMS": 5.116009629779583e-05,
+            "boundary_velocity_RMS": 0.9001406984411842
+          }
+        },
+        {
+          "relative": 4.037222996329896e-05,
+          "outer_residual": 3.7935975743027354e-14,
+          "flux": {
+            "hole_flux_before": -6.282011311614655e-06,
+            "hole_flux_after": 5.551115123125783e-17,
+            "max_change": 5.797363954566276e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.380783980554524e-05,
+            "boundary_velocity_truncation_RMS": 5.350129938029448e-05,
+            "boundary_velocity_RMS": 0.9002473828705125
+          }
+        },
+        {
+          "relative": 2.100816420032026e-05,
+          "outer_residual": 4.545937082462672e-15,
+          "flux": {
+            "hole_flux_before": -6.276561743262521e-06,
+            "hole_flux_after": 2.7755575615628914e-17,
+            "max_change": 5.792334811897559e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3738815484175557e-05,
+            "boundary_velocity_truncation_RMS": 5.412912816211688e-05,
+            "boundary_velocity_RMS": 0.9002593613104154
+          }
+        },
+        {
+          "relative": 5.640458651559672e-07,
+          "outer_residual": 4.524324865442431e-15,
+          "flux": {
+            "hole_flux_before": -6.2675560501268546e-06,
+            "hole_flux_after": -2.7755575615628914e-17,
+            "max_change": 5.784023893915914e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3597094935795537e-05,
+            "boundary_velocity_truncation_RMS": 5.413777783827708e-05,
+            "boundary_velocity_RMS": 0.9002484102213231
+          }
+        },
+        {
+          "relative": 7.209919237753174e-08,
+          "outer_residual": 4.161755522716731e-12,
+          "flux": {
+            "hole_flux_before": -6.2676506376035945e-06,
+            "hole_flux_after": 2.7755575615628914e-17,
+            "max_change": 5.784111184116616e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3599386377942677e-05,
+            "boundary_velocity_truncation_RMS": 5.415803985001036e-05,
+            "boundary_velocity_RMS": 0.9002490326411782
+          }
+        },
+        {
+          "relative": 1.429711775381121e-08,
+          "outer_residual": 6.190554505799034e-14,
+          "flux": {
+            "hole_flux_before": -6.267673838905585e-06,
+            "hole_flux_after": 2.7755575615628914e-17,
+            "max_change": 5.7841325954744104e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3599874225899153e-05,
+            "boundary_velocity_truncation_RMS": 5.416033416552898e-05,
+            "boundary_velocity_RMS": 0.9002491138700961
+          }
+        },
+        {
+          "relative": 1.3765317230398338e-10,
+          "outer_residual": 6.158570895653116e-15,
+          "flux": {
+            "hole_flux_before": -6.267680994709313e-06,
+            "hole_flux_after": 0.0,
+            "max_change": 5.784139199219061e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3600000555429324e-05,
+            "boundary_velocity_truncation_RMS": 5.416058821580494e-05,
+            "boundary_velocity_RMS": 0.900249128855336
+          }
+        },
+        {
+          "relative": 1.3765459579402523e-10,
+          "outer_residual": 7.99185258501823e-13,
+          "flux": {
+            "hole_flux_before": -6.2676809948480905e-06,
+            "hole_flux_after": -2.7755575615628914e-17,
+            "max_change": 5.7841391993471325e-06
+          },
+          "boundary_projection": {
+            "removed_mean_radial_velocity": -2.3600000556733836e-05,
+            "boundary_velocity_truncation_RMS": 5.416058822395418e-05,
+            "boundary_velocity_RMS": 0.9002491288553454
+          }
+        }
+      ],
+      "outer_divergence": 0.17686531812532968,
+      "overlap": {
+        "q": 1.5,
+        "actual_SEM_coefficient_vs_inner_relative": 0.001489581815849366,
+        "inner_continuation_coefficient_vs_wall_relative": 9.148871889987139e-13,
+        "velocity_jump_RMS": 0.00020068546517602244,
+        "gauge_free_pressure_jump_RMS_Pa": 0.00033192980784328956,
+        "gauge_free_traction_jump_RMS_Pa": 0.0003348109529110682
+      },
+      "outer_sphere": {
+        "q": 1.6,
+        "actual_SEM_coefficient_vs_inner_relative": 0.0011615357634879838,
+        "inner_continuation_coefficient_vs_wall_relative": 8.328816751312251e-13,
+        "velocity_jump_RMS": 5.416058822408892e-05,
+        "gauge_free_pressure_jump_RMS_Pa": 0.00036709302843870655,
+        "gauge_free_traction_jump_RMS_Pa": 0.00039382680274895006
+      },
+      "wall_pressure_BF_relative": 0.005265030114398691,
+      "wall_traction_BF_relative": 0.0048658277107362065,
+      "wall_shear_BF_relative": 0.0033335183656959338,
+      "near_wall_BF_relative": 0.003153778077324676,
+      "wall_velocity_RMS": 3.2206287314004908e-12,
+      "wall_velocity_max": 4.5495975852579655e-12,
+      "near_wall_divergence_RMS_s_inv": 6.900795044974255e-13,
+      "inner_wall_coeff": [
+        -282.5682256068673,
+        508.5752782173278,
+        529.4063315952621,
+        -138.51964114271797,
+        -232.38847161429672,
+        25.073723190939944,
+        10.685634446179494,
+        -0.21439587523240825,
+        16.493824429354433,
+        -0.987189839748682,
+        1.5477175830212468,
+        -0.13482334239353974,
+        -0.8012516418881659,
+        0.011057542550705127,
+        0.06326068579031341,
+        -0.007545528951948735,
+        0.26245340818584284,
+        -0.009702035549717115,
+        0.1163681567927476,
+        -0.0037457566324468274,
+        0.02486310214539937,
+        -0.0007226928581205547,
+        -3.4538283297765476e-05,
+        4.882619103167675e-05,
+        -0.0014719838419602709,
+        9.430010255306388e-05,
+        0.0006612347183632361,
+        1.4827134975063385e-05,
+        0.0001446935281003805,
+        4.292970788732281e-06,
+        0.0003051906861325952,
+        -6.488896398665347e-06
+      ],
+      "outer_corrected_coeff": [
+        -282.56875033722076,
+        508.5754607018228,
+        529.4064435228471,
+        -138.51964220831258,
+        -232.3883004372505,
+        25.07370106807687,
+        10.685478246138835,
+        -0.21438366022733973,
+        16.493856763331937,
+        -0.9871915834967435
+      ],
+      "inner_outer_matching_relative": 7.371540276354366e-07,
+      "wall_coeff_change_vs_9R": 0.08955926463873301,
+      "ode": {
+        "relative_all": 2.4482595729288504e-13,
+        "max_all": 4.1165293396261404e-11,
+        "max_interior": 1.1329603921694797e-11
+      },
+      "independent_full_PDE": {
+        "momentum_acceleration_RMS_m_s2": 0.014276280700622621,
+        "convection_acceleration_RMS_m_s2": 55.53213883406766,
+        "physical_divergence_RMS_s_inv": 3.530432793291498e-12
+      },
+      "patch_exterior_relative": 0.0022743708738520198,
+      "patch_near_wall_relative": 0.003153778077324591
+    }
+  },
+  "outer_flux": {
+    "before": 0.00682615806812099,
+    "after": -4.5102810375396984e-17,
+    "max_change": 0.0012799046377726855
+  },
+  "production_ready": false
+}

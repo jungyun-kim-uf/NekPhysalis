@@ -1,0 +1,16 @@
+{
+  "removed_elements": 6,
+  "active_elements": 26,
+  "interface_faces": 8,
+  "face": {
+    "hole_flux_after": 2.6275278249462026e-18,
+    "max_change": 4.163336342344337e-17,
+    "face_RMS": 1.4758367129487086e-17
+  },
+  "relative_velocity_error": 9.790783913946041e-15,
+  "momentum_residual": 6.106305299870862e-14,
+  "weak_divergence": 4.2164301909173044e-14,
+  "strong_divergence_s_inv": 1.6171997459323504e-11,
+  "zero_inner_state_norm": 0.0,
+  "production_ready": false
+}

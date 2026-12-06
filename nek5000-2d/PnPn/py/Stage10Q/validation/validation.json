@@ -1,0 +1,81 @@
+{
+  "fortran_vs_python_max_absolute": [
+    5.6621374255882984e-14,
+    3.935870726556878e-14,
+    1.3965879234328904e-17,
+    2.532374310248997e-11,
+    2.9899638320785016e-11
+  ],
+  "points": 4009,
+  "independent_fourth_order_fd_points": 2498,
+  "divergence_max_s_inv": 5.262375492233896e-08,
+  "force_relative_fd": 8.974620596394789e-09,
+  "force_max_abs_m_s2": 1.3704570925199278e-05,
+  "exact_coeff": [
+    0.0,
+    102.33267079464885,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scalar_product_relative": 6.917763206120455e-16,
+  "native_common_t08": {
+    "D_all_original_free_RMS_s_inv": 2.44348244356576,
+    "D_newly_pinned_RMS_s_inv": 11.003912592326241,
+    "D_remaining_free_RMS_s_inv": 1.8253065229573837,
+    "G_all_original_free_RMS_s_inv": 2.3761377632876357,
+    "G_newly_pinned_RMS_s_inv": 11.765289418937305,
+    "G_remaining_free_RMS_s_inv": 1.61317242541105
+  },
+  "generated_suite": {
+    "Q4_MMS_PAIRED": {
+      "manifest_rows": 166,
+      "plan4_sha256": "49e3ac0f115571f95c3ba9fcb3eb2fcf2924747ce28ddf5c672d96e56918efd6"
+    },
+    "Q0_CONTROL": {
+      "manifest_rows": 166,
+      "plan4_sha256": "49e3ac0f115571f95c3ba9fcb3eb2fcf2924747ce28ddf5c672d96e56918efd6"
+    },
+    "Q3_MMS_BASE": {
+      "manifest_rows": 166,
+      "plan4_sha256": "49e3ac0f115571f95c3ba9fcb3eb2fcf2924747ce28ddf5c672d96e56918efd6"
+    },
+    "Q1_COLOCATED": {
+      "manifest_rows": 166,
+      "plan4_sha256": "49e3ac0f115571f95c3ba9fcb3eb2fcf2924747ce28ddf5c672d96e56918efd6"
+    },
+    "Q5_MMS_CONSISTENT": {
+      "manifest_rows": 166,
+      "plan4_sha256": "49e3ac0f115571f95c3ba9fcb3eb2fcf2924747ce28ddf5c672d96e56918efd6"
+    }
+  },
+  "object_compilation": {
+    "Q1_COLOCATED": true,
+    "Q3_MMS_BASE": true,
+    "Q4_MMS_PAIRED": true,
+    "Q5_MMS_CONSISTENT": true
+  },
+  "MPI_link_runtime": "not tested",
+  "baseline_raw_t04": {
+    "Un_rms": 0.0007520550279807137,
+    "Ut_rms": 0.0007695926621821557,
+    "pressure_mismatch_rms": 0.027380517572175175,
+    "wall_compatibility_modes_0_12_Pa_m": 286.20593806742204,
+    "pressure_relative_RMS": 0.1359975702099952,
+    "traction_vector_relative_RMS": 0.12210718939292343
+  },
+  "archived_9R_full_audit_pass": true,
+  "archive_9R_sha256": "b1ee581f568515b95eeaa732f0e318abc51c20527faaa6e38416f13e303acd5b",
+  "mock_submission_ids": [
+    "mock_Q0_CONTROL Q0_CONTROL",
+    "mock_Q1_COLOCATED Q1_COLOCATED",
+    "mock_Q3_MMS_BASE Q3_MMS_BASE",
+    "mock_Q4_MMS_PAIRED Q4_MMS_PAIRED",
+    "mock_Q5_MMS_CONSISTENT Q5_MMS_CONSISTENT"
+  ]
+}

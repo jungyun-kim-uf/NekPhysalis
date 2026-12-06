@@ -1,0 +1,156 @@
+{
+  "stage10l_manifest_and_completion": {
+    "L1_SPATIAL": {
+      "manifest_entries": 167,
+      "manifest_bad": [],
+      "normal_end": true,
+      "completion": "40000 32"
+    },
+    "L3_STRESS": {
+      "manifest_entries": 167,
+      "manifest_bad": [],
+      "normal_end": true,
+      "completion": "40000 32"
+    },
+    "L4_TRACTION": {
+      "manifest_entries": 167,
+      "manifest_bad": [],
+      "normal_end": true,
+      "completion": "40000 32"
+    },
+    "L0_CONTROL": {
+      "manifest_entries": 166,
+      "manifest_bad": [],
+      "normal_end": true,
+      "completion": "40000 32"
+    },
+    "L2_MASS": {
+      "manifest_entries": 167,
+      "manifest_bad": [],
+      "normal_end": true,
+      "completion": "40000 32"
+    }
+  },
+  "stage10l_independent_raw_checkpoint_recheck": {
+    "L0_CONTROL": {
+      "20000": {
+        "Un_abs_difference": 1.8481139687186177e-11,
+        "Ut_abs_difference": 1.9223523597608483e-12,
+        "compat_abs_difference": 7.958078640513122e-13,
+        "field_time": 0.4000000000001
+      },
+      "40000": {
+        "Un_abs_difference": 1.8515620568877733e-11,
+        "Ut_abs_difference": 1.9415488097460076e-12,
+        "compat_abs_difference": 5.115907697472721e-13,
+        "field_time": 0.8000000000005
+      }
+    },
+    "L1_SPATIAL": {
+      "20000": {
+        "Un_abs_difference": 2.2407758157663715e-11,
+        "Ut_abs_difference": 4.9936948022868966e-12,
+        "compat_abs_difference": 6.821210263296962e-13,
+        "field_time": 0.4000000000001
+      },
+      "40000": {
+        "Un_abs_difference": 2.2467674639162216e-11,
+        "Ut_abs_difference": 5.054266250317796e-12,
+        "compat_abs_difference": 7.958078640513122e-13,
+        "field_time": 0.8000000000005
+      }
+    },
+    "L2_MASS": {
+      "20000": {
+        "Un_abs_difference": 1.9311663596380257e-11,
+        "Ut_abs_difference": 5.786048831897539e-12,
+        "compat_abs_difference": 7.958078640513122e-13,
+        "field_time": 0.4000000000001
+      },
+      "40000": {
+        "Un_abs_difference": 1.9382616280212706e-11,
+        "Ut_abs_difference": 5.861312628828441e-12,
+        "compat_abs_difference": 6.821210263296962e-13,
+        "field_time": 0.8000000000005
+      }
+    },
+    "L3_STRESS": {
+      "20000": {
+        "Un_abs_difference": 1.7314606996429727e-11,
+        "Ut_abs_difference": 4.853656756023672e-12,
+        "compat_abs_difference": 7.958078640513122e-13,
+        "field_time": 0.4000000000001
+      },
+      "40000": {
+        "Un_abs_difference": 1.7370514098294376e-11,
+        "Ut_abs_difference": 4.921573673773161e-12,
+        "compat_abs_difference": 5.684341886080801e-13,
+        "field_time": 0.8000000000005
+      }
+    },
+    "L4_TRACTION": {
+      "20000": {
+        "Un_abs_difference": 1.7951112710017092e-11,
+        "Ut_abs_difference": 3.4613029673349893e-12,
+        "compat_abs_difference": 5.115907697472721e-13,
+        "field_time": 0.4000000000001
+      },
+      "40000": {
+        "Un_abs_difference": 1.8006009660717637e-11,
+        "Ut_abs_difference": 3.5069349767907765e-12,
+        "compat_abs_difference": 7.389644451905042e-13,
+        "field_time": 0.8000000000005
+      }
+    }
+  },
+  "object_compilation": {
+    "smx_operator": {
+      "returncode": 0,
+      "bytes": 43888,
+      "warnings": 0
+    },
+    "plan4": {
+      "returncode": 0,
+      "bytes": 53488,
+      "warnings": 10
+    },
+    "hmholtz": {
+      "returncode": 0,
+      "bytes": 107712,
+      "warnings": 64
+    },
+    "set_usr": {
+      "returncode": 0,
+      "bytes": 1146088,
+      "warnings": 1
+    }
+  },
+  "baseline_audit_valid": true,
+  "baseline_audit_checkpoints": [
+    "10000",
+    "20000",
+    "30000",
+    "40000"
+  ],
+  "input_preparation": {
+    "final_short": {
+      "M2_PAIRED_GRAD": 167,
+      "M4_HELMHOLTZ_PRED": 167,
+      "M3_IMPLICIT_VISC": 167,
+      "M0_CONTROL": 166,
+      "M5_ANALYTIC_DEFECT": 167
+    },
+    "final_full": {
+      "M2_PAIRED_GRAD": 167,
+      "M4_HELMHOLTZ_PRED": 167,
+      "M3_IMPLICIT_VISC": 167,
+      "M0_CONTROL": 166,
+      "M5_ANALYTIC_DEFECT": 167
+    }
+  },
+  "MPI_linked": false,
+  "actual_new_CFD_steps": 0,
+  "Q48_local_only": true,
+  "audit_fixes": "Corrected weak dual mass variable scope and used exact stored BF grid after 1e-12 equality tolerance; actual baseline audit passed.",
+  "notes": "Compilation warnings in legacy source; actual global collective and preconditioner behavior unverified."
+}

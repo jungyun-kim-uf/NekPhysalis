@@ -1,0 +1,341 @@
+{
+  "inputs": 166,
+  "coefficient_raw_final": 0.24559337973207554,
+  "coefficient_committed_final": 0.0,
+  "coefficient_committed_max": 0.0,
+  "replay": {
+    "active_samples": 31,
+    "live_replay_max": 1.33877644911723e-15,
+    "independent_quadrature_step": 1000,
+    "final_independent_quadrature_available": false,
+    "quad_relative": {
+      "8": 0.00629844732284194,
+      "16": 0.001063905994856446,
+      "32": 0.00013017314092149854,
+      "64": 0.0
+    }
+  },
+  "max_CFL": 0.15024315457288,
+  "fields": {
+    "500": {
+      "Un_rms": 0.009407031749373048,
+      "Ut_rms": 0.01132760097604938,
+      "vector_rms": 0.014724360434542054,
+      "mean_Un": 8.263269104300211e-05,
+      "div_rms": 64.03930769381837,
+      "pressure_mismatch_rms": 0.10206587567347515,
+      "shear_mismatch_rms": 0.004342629842329921,
+      "normal_traction_mismatch_rms": 0.10146794197749533,
+      "traction_vector_mismatch_rms": 0.10156082750300853,
+      "pressure_relative_RMS": 0.5186632827745028,
+      "shear_relative_RMS": 0.03992469003664128,
+      "traction_relative_RMS": 0.4516897681699111,
+      "net_flux_m3_s": 2.5959825512705055e-08,
+      "raw_Cd": {
+        "Cd_pressure": 0.4182040866827982,
+        "Cd_viscous": 0.5562365311971154,
+        "Cd": 0.9744406178799135
+      },
+      "Un_max_dense": 0.04629774552811021,
+      "Ut_max_dense": 0.04259269504768409,
+      "wall_compatibility_modes_0_12_Pa_m": 333.5077441304406,
+      "wall_compatibility_modes_0_40_Pa_m": 394.984034499865,
+      "spatial_NS_residual_RMS_Pa_m": 578.7203480232345,
+      "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+      "regions": {
+        "physical_1_1p14": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.03562388598571513,
+          "reference_velocity_RMS_m_s": 0.3467531179575232,
+          "relative_velocity_RMS": 0.10273558950399692,
+          "pressure_gauge_free_RMS_Pa": 0.09661145862088909,
+          "reference_pressure_RMS_Pa": 0.1861028260469908,
+          "relative_pressure_RMS": 0.519129454791271,
+          "pressure_offset_Pa": 0.020705667918351617,
+          "physical_divergence_RMS_s_inv": 147.1095942777352
+        },
+        "physical_1p14_1p45": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.1559112663043024,
+          "reference_velocity_RMS_m_s": 0.8283676042480667,
+          "relative_velocity_RMS": 0.18821506961975848,
+          "pressure_gauge_free_RMS_Pa": 0.08853074086944976,
+          "reference_pressure_RMS_Pa": 0.18228109421557467,
+          "relative_pressure_RMS": 0.4856825182580312,
+          "pressure_offset_Pa": 0.022097118904603048,
+          "physical_divergence_RMS_s_inv": 207.93681319863637
+        },
+        "manufactured_cutoff_1p45_2": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.20658444206602392,
+          "reference_velocity_RMS_m_s": 1.7338889806105862,
+          "relative_velocity_RMS": 0.11914513811217345,
+          "pressure_gauge_free_RMS_Pa": 0.17913964809215294,
+          "reference_pressure_RMS_Pa": 0.1323169002703919,
+          "relative_pressure_RMS": 1.3538682339601211,
+          "pressure_offset_Pa": -0.002513522108812085,
+          "physical_divergence_RMS_s_inv": 169.73937240748717
+        },
+        "uniform_2_3": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.06727426782892304,
+          "reference_velocity_RMS_m_s": 0.9999999999999994,
+          "relative_velocity_RMS": 0.06727426782892308,
+          "pressure_gauge_free_RMS_Pa": 0.047953626999637095,
+          "reference_pressure_RMS_Pa": 0.0,
+          "relative_pressure_RMS": null,
+          "pressure_offset_Pa": -0.002397883579854074,
+          "physical_divergence_RMS_s_inv": 159.56040940463447
+        }
+      },
+      "native": {
+        "D_all_original_free_RMS_s_inv": 40.23858754685175,
+        "D_newly_pinned_RMS_s_inv": 43.597378560275544,
+        "D_remaining_free_RMS_s_inv": 40.158298343704416,
+        "G_all_original_free_RMS_s_inv": 32.05190177628748,
+        "G_newly_pinned_RMS_s_inv": 43.23266698409941,
+        "G_remaining_free_RMS_s_inv": 31.749467847316048
+      }
+    },
+    "1000": {
+      "Un_rms": 0.007368348649894442,
+      "Ut_rms": 0.016802150281932906,
+      "vector_rms": 0.01834679306917313,
+      "mean_Un": 0.0006322862198625495,
+      "div_rms": 65.06314147294539,
+      "pressure_mismatch_rms": 0.12160363261368867,
+      "shear_mismatch_rms": 0.01001875012217146,
+      "normal_traction_mismatch_rms": 0.11987584143876343,
+      "traction_vector_mismatch_rms": 0.12029377670794969,
+      "pressure_relative_RMS": 0.6179473685259462,
+      "shear_relative_RMS": 0.0921090462933978,
+      "traction_relative_RMS": 0.53500418861679,
+      "net_flux_m3_s": 1.9863857432862467e-07,
+      "raw_Cd": {
+        "Cd_pressure": 0.42332668673853746,
+        "Cd_viscous": 0.5819656545087764,
+        "Cd": 1.0052923412473138
+      },
+      "Un_max_dense": 0.05649693931941672,
+      "Ut_max_dense": 0.06159988683532816,
+      "wall_compatibility_modes_0_12_Pa_m": 505.7604402624771,
+      "wall_compatibility_modes_0_40_Pa_m": 546.3143349749254,
+      "spatial_NS_residual_RMS_Pa_m": 706.1099205022291,
+      "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+      "regions": {
+        "physical_1_1p14": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.08723420242543921,
+          "reference_velocity_RMS_m_s": 0.3467531179575232,
+          "relative_velocity_RMS": 0.25157438508202623,
+          "pressure_gauge_free_RMS_Pa": 0.16745287264622852,
+          "reference_pressure_RMS_Pa": 0.1861028260469908,
+          "relative_pressure_RMS": 0.8997868339943791,
+          "pressure_offset_Pa": 0.05616719408498822,
+          "physical_divergence_RMS_s_inv": 151.12436182785603
+        },
+        "physical_1p14_1p45": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.28310539828799125,
+          "reference_velocity_RMS_m_s": 0.8283676042480667,
+          "relative_velocity_RMS": 0.3417630009142792,
+          "pressure_gauge_free_RMS_Pa": 0.16494365572523936,
+          "reference_pressure_RMS_Pa": 0.18228109421557467,
+          "relative_pressure_RMS": 0.9048862496412755,
+          "pressure_offset_Pa": 0.054920447542400004,
+          "physical_divergence_RMS_s_inv": 179.75033897474017
+        },
+        "manufactured_cutoff_1p45_2": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.26236333478020996,
+          "reference_velocity_RMS_m_s": 1.7338889806105862,
+          "relative_velocity_RMS": 0.15131495598283295,
+          "pressure_gauge_free_RMS_Pa": 0.17954695359884107,
+          "reference_pressure_RMS_Pa": 0.1323169002703919,
+          "relative_pressure_RMS": 1.3569464915814513,
+          "pressure_offset_Pa": 0.011126575288569272,
+          "physical_divergence_RMS_s_inv": 165.5567147469446
+        },
+        "uniform_2_3": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.0884948771265184,
+          "reference_velocity_RMS_m_s": 0.9999999999999994,
+          "relative_velocity_RMS": 0.08849487712651846,
+          "pressure_gauge_free_RMS_Pa": 0.051276063906176145,
+          "reference_pressure_RMS_Pa": 0.0,
+          "relative_pressure_RMS": null,
+          "pressure_offset_Pa": -0.001117339662712715,
+          "physical_divergence_RMS_s_inv": 162.0418421824179
+        }
+      },
+      "native": {
+        "D_all_original_free_RMS_s_inv": 41.58651401559573,
+        "D_newly_pinned_RMS_s_inv": 46.543833109161675,
+        "D_remaining_free_RMS_s_inv": 41.46592632552406,
+        "G_all_original_free_RMS_s_inv": 34.42050047702652,
+        "G_newly_pinned_RMS_s_inv": 45.414998115258705,
+        "G_remaining_free_RMS_s_inv": 34.12696333600889
+      }
+    },
+    "1500": {
+      "Un_rms": 0.014078007876552138,
+      "Ut_rms": 0.028386386840074464,
+      "vector_rms": 0.031685600256372244,
+      "mean_Un": 0.0007011256589502725,
+      "div_rms": 106.46397804321684,
+      "pressure_mismatch_rms": 0.12632967298728925,
+      "shear_mismatch_rms": 0.008566540961520661,
+      "normal_traction_mismatch_rms": 0.12531992965139735,
+      "traction_vector_mismatch_rms": 0.1256123815229876,
+      "pressure_relative_RMS": 0.6419634620393,
+      "shear_relative_RMS": 0.07875791973819339,
+      "traction_relative_RMS": 0.5586585781580792,
+      "net_flux_m3_s": 2.2026512194014792e-07,
+      "raw_Cd": {
+        "Cd_pressure": 0.3254665968142363,
+        "Cd_viscous": 0.5352359297170306,
+        "Cd": 0.8607025265312669
+      },
+      "Un_max_dense": 0.04751027656125758,
+      "Ut_max_dense": 0.10201047734945348,
+      "wall_compatibility_modes_0_12_Pa_m": 388.0944783755729,
+      "wall_compatibility_modes_0_40_Pa_m": 487.71832537197326,
+      "spatial_NS_residual_RMS_Pa_m": 704.9232766141971,
+      "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+      "regions": {
+        "physical_1_1p14": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.08384685578384647,
+          "reference_velocity_RMS_m_s": 0.3467531179575232,
+          "relative_velocity_RMS": 0.24180562896659402,
+          "pressure_gauge_free_RMS_Pa": 0.19008756482493191,
+          "reference_pressure_RMS_Pa": 0.1861028260469908,
+          "relative_pressure_RMS": 1.0214114898875044,
+          "pressure_offset_Pa": 0.004377207706156744,
+          "physical_divergence_RMS_s_inv": 188.2928249325347
+        },
+        "physical_1p14_1p45": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.2854277054479119,
+          "reference_velocity_RMS_m_s": 0.8283676042480667,
+          "relative_velocity_RMS": 0.34456647505789767,
+          "pressure_gauge_free_RMS_Pa": 0.2242324718089108,
+          "reference_pressure_RMS_Pa": 0.18228109421557467,
+          "relative_pressure_RMS": 1.23014661928528,
+          "pressure_offset_Pa": 0.02007759285498961,
+          "physical_divergence_RMS_s_inv": 284.2747800128939
+        },
+        "manufactured_cutoff_1p45_2": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.29107622015124734,
+          "reference_velocity_RMS_m_s": 1.7338889806105862,
+          "relative_velocity_RMS": 0.167874773648279,
+          "pressure_gauge_free_RMS_Pa": 0.19140634352702143,
+          "reference_pressure_RMS_Pa": 0.1323169002703919,
+          "relative_pressure_RMS": 1.4465751777428222,
+          "pressure_offset_Pa": 0.009696688357044451,
+          "physical_divergence_RMS_s_inv": 173.55981322681436
+        },
+        "uniform_2_3": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.1068498305507214,
+          "reference_velocity_RMS_m_s": 0.9999999999999994,
+          "relative_velocity_RMS": 0.10684983055072146,
+          "pressure_gauge_free_RMS_Pa": 0.05209796879361569,
+          "reference_pressure_RMS_Pa": 0.0,
+          "relative_pressure_RMS": null,
+          "pressure_offset_Pa": -0.007458219109410625,
+          "physical_divergence_RMS_s_inv": 157.21358151324924
+        }
+      },
+      "native": {
+        "D_all_original_free_RMS_s_inv": 41.91707629102775,
+        "D_newly_pinned_RMS_s_inv": 46.455715643896596,
+        "D_remaining_free_RMS_s_inv": 41.80725777596724,
+        "G_all_original_free_RMS_s_inv": 32.11168247941619,
+        "G_newly_pinned_RMS_s_inv": 45.10426142484998,
+        "G_remaining_free_RMS_s_inv": 31.751573199483605
+      }
+    },
+    "2000": {
+      "Un_rms": 0.007657991067034069,
+      "Ut_rms": 0.008751695090395903,
+      "vector_rms": 0.011629144170489648,
+      "mean_Un": 0.00036643658904970863,
+      "div_rms": 54.40855468315264,
+      "pressure_mismatch_rms": 0.09878440481663915,
+      "shear_mismatch_rms": 0.0059867404946950765,
+      "normal_traction_mismatch_rms": 0.09809973125719766,
+      "traction_vector_mismatch_rms": 0.09828223814344697,
+      "pressure_relative_RMS": 0.5019879891398279,
+      "shear_relative_RMS": 0.055040094886897,
+      "traction_relative_RMS": 0.4371083069495323,
+      "net_flux_m3_s": 1.1511944961650668e-07,
+      "raw_Cd": {
+        "Cd_pressure": 0.47675073826602915,
+        "Cd_viscous": 0.5702735261253922,
+        "Cd": 1.0470242643914214
+      },
+      "Un_max_dense": 0.053037011754121274,
+      "Ut_max_dense": 0.0324752572599863,
+      "wall_compatibility_modes_0_12_Pa_m": 435.1175759381973,
+      "wall_compatibility_modes_0_40_Pa_m": 472.6548516637721,
+      "spatial_NS_residual_RMS_Pa_m": 619.7046094965816,
+      "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+      "regions": {
+        "physical_1_1p14": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.054568123407457765,
+          "reference_velocity_RMS_m_s": 0.3467531179575232,
+          "relative_velocity_RMS": 0.15736880385929877,
+          "pressure_gauge_free_RMS_Pa": 0.10867478442674038,
+          "reference_pressure_RMS_Pa": 0.1861028260469908,
+          "relative_pressure_RMS": 0.5839502104030386,
+          "pressure_offset_Pa": 0.05246974639289546,
+          "physical_divergence_RMS_s_inv": 133.83637476015915
+        },
+        "physical_1p14_1p45": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.19488743600346928,
+          "reference_velocity_RMS_m_s": 0.8283676042480667,
+          "relative_velocity_RMS": 0.23526684892557365,
+          "pressure_gauge_free_RMS_Pa": 0.09756778658738609,
+          "reference_pressure_RMS_Pa": 0.18228109421557467,
+          "relative_pressure_RMS": 0.5352600444234638,
+          "pressure_offset_Pa": 0.05345659582915821,
+          "physical_divergence_RMS_s_inv": 179.7531167737536
+        },
+        "manufactured_cutoff_1p45_2": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.23961400275349534,
+          "reference_velocity_RMS_m_s": 1.7338889806105862,
+          "relative_velocity_RMS": 0.13819454730551184,
+          "pressure_gauge_free_RMS_Pa": 0.15488340779252424,
+          "reference_pressure_RMS_Pa": 0.1323169002703919,
+          "relative_pressure_RMS": 1.1705489433021579,
+          "pressure_offset_Pa": 0.019019799421134576,
+          "physical_divergence_RMS_s_inv": 178.24920882603922
+        },
+        "uniform_2_3": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.1220013091707381,
+          "reference_velocity_RMS_m_s": 0.9999999999999994,
+          "relative_velocity_RMS": 0.12200130917073818,
+          "pressure_gauge_free_RMS_Pa": 0.05220545356382851,
+          "reference_pressure_RMS_Pa": 0.0,
+          "relative_pressure_RMS": null,
+          "pressure_offset_Pa": -0.0036535454639268056,
+          "physical_divergence_RMS_s_inv": 164.04146502656334
+        }
+      },
+      "native": {
+        "D_all_original_free_RMS_s_inv": 42.346874151970304,
+        "D_newly_pinned_RMS_s_inv": 43.83326485654194,
+        "D_remaining_free_RMS_s_inv": 42.3121885102334,
+        "G_all_original_free_RMS_s_inv": 33.771037440506014,
+        "G_newly_pinned_RMS_s_inv": 43.418033422303466,
+        "G_remaining_free_RMS_s_inv": 33.51735478324343
+      }
+    }
+  }
+}

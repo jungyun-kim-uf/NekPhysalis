@@ -1,0 +1,450 @@
+{
+  "scope": "Local patch screen only; exterior BF velocity, global nonlinear time integration and p-convergence are not tested.",
+  "cases": {
+    "E5_LS": {
+      "local_screen": false,
+      "production_promotion": false,
+      "actual_capture": null,
+      "samples": {
+        "20000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "BF_pressure_relative": true,
+            "BF_traction_relative": false,
+            "BF_shear_relative": false,
+            "target_BF_pressure_relative": false,
+            "target_BF_traction_relative": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0005437813280171782,
+            "Ut_RMS": 0.0009811746190371716,
+            "max_Un": 0.0017247483265973784,
+            "max_Ut": 0.004473528599406763,
+            "wall_compat_0_12_Pa_m": 22.21389397278282,
+            "physical_div_RMS_s_inv": 5.390792264447021,
+            "physical_cut_div_RMS_s_inv": 12.682111056050903,
+            "OPDIV_RMS_s_inv": 4.53904904574535,
+            "CDTP_RMS_s_inv": 4.540604096235267,
+            "wall_divergence_RMS_s_inv": 5.16511116466231
+          },
+          "BF": {
+            "pressure_RMS_Pa": 0.026385468067910492,
+            "pressure_relative": 0.13265272066802283,
+            "shear_RMS_Pa": 0.014494678133535875,
+            "shear_relative": 0.1286728392261425,
+            "traction_RMS_Pa": 0.030354028034278654,
+            "traction_relative": 0.13278849707346535
+          },
+          "coefficient_relative": 2.2991689528996083e-16
+        },
+        "40000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0005453799563996136,
+            "Ut_RMS": 0.0009824446669640515,
+            "max_Un": 0.0017295866868757346,
+            "max_Ut": 0.004456931644529653,
+            "wall_compat_0_12_Pa_m": 22.424776371660084,
+            "physical_div_RMS_s_inv": 5.423912651751551,
+            "physical_cut_div_RMS_s_inv": 12.741823791461446,
+            "OPDIV_RMS_s_inv": 4.560747203050426,
+            "CDTP_RMS_s_inv": 4.562409373431103,
+            "wall_divergence_RMS_s_inv": 5.172926230759039
+          },
+          "BF": null,
+          "coefficient_relative": 3.0135129696071636e-16
+        }
+      }
+    },
+    "E5_RADIAL": {
+      "local_screen": false,
+      "production_promotion": false,
+      "actual_capture": null,
+      "samples": {
+        "20000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "BF_pressure_relative": true,
+            "BF_traction_relative": false,
+            "BF_shear_relative": false,
+            "target_BF_pressure_relative": false,
+            "target_BF_traction_relative": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.000512444838127253,
+            "Ut_RMS": 0.0009374160970578333,
+            "max_Un": 0.0015535938223065046,
+            "max_Ut": 0.004029516607285155,
+            "wall_compat_0_12_Pa_m": 23.26534986935909,
+            "physical_div_RMS_s_inv": 5.365801158550299,
+            "physical_cut_div_RMS_s_inv": 12.398323037584083,
+            "OPDIV_RMS_s_inv": 4.5083048067726414,
+            "CDTP_RMS_s_inv": 4.511307455003173,
+            "wall_divergence_RMS_s_inv": 5.080024369465898
+          },
+          "BF": {
+            "pressure_RMS_Pa": 0.026032697012528513,
+            "pressure_relative": 0.13087916712904804,
+            "shear_RMS_Pa": 0.014585214455016857,
+            "shear_relative": 0.1294765525222036,
+            "traction_RMS_Pa": 0.03010018554222871,
+            "traction_relative": 0.13167802293887507
+          },
+          "coefficient_relative": 2.947636183714225e-16
+        },
+        "40000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0005140417011884852,
+            "Ut_RMS": 0.0009387725542185697,
+            "max_Un": 0.0015583142833924992,
+            "max_Ut": 0.004012838335974505,
+            "wall_compat_0_12_Pa_m": 23.489387752788048,
+            "physical_div_RMS_s_inv": 5.398600802716517,
+            "physical_cut_div_RMS_s_inv": 12.45750029135465,
+            "OPDIV_RMS_s_inv": 4.529444391066864,
+            "CDTP_RMS_s_inv": 4.532562904698098,
+            "wall_divergence_RMS_s_inv": 5.089466921525907
+          },
+          "BF": null,
+          "coefficient_relative": 2.4955242609030703e-16
+        }
+      }
+    },
+    "E5_VELOCITY": {
+      "local_screen": false,
+      "production_promotion": false,
+      "actual_capture": null,
+      "samples": {
+        "20000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "BF_pressure_relative": false,
+            "BF_traction_relative": false,
+            "BF_shear_relative": false,
+            "target_BF_pressure_relative": false,
+            "target_BF_traction_relative": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0004922268491087195,
+            "Ut_RMS": 0.0008117258380974179,
+            "max_Un": 0.001578227267198242,
+            "max_Ut": 0.003690413388426073,
+            "wall_compat_0_12_Pa_m": 23.087122235759793,
+            "physical_div_RMS_s_inv": 5.37116658726009,
+            "physical_cut_div_RMS_s_inv": 12.560031229531019,
+            "OPDIV_RMS_s_inv": 4.527810126968271,
+            "CDTP_RMS_s_inv": 4.53046517063685,
+            "wall_divergence_RMS_s_inv": 4.786050989473686
+          },
+          "BF": {
+            "pressure_RMS_Pa": 0.027206787207062214,
+            "pressure_relative": 0.13678189579066155,
+            "shear_RMS_Pa": 0.015030102096823383,
+            "shear_relative": 0.13342593004411096,
+            "traction_RMS_Pa": 0.03134733487301145,
+            "traction_relative": 0.13713387496200025
+          },
+          "coefficient_relative": 2.5610454703960394e-16
+        },
+        "40000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0004939349936852541,
+            "Ut_RMS": 0.0008128517583631274,
+            "max_Un": 0.0015834635363238484,
+            "max_Ut": 0.003673979355054815,
+            "wall_compat_0_12_Pa_m": 23.319309744418177,
+            "physical_div_RMS_s_inv": 5.404264035689605,
+            "physical_cut_div_RMS_s_inv": 12.618140797502475,
+            "OPDIV_RMS_s_inv": 4.549148057349572,
+            "CDTP_RMS_s_inv": 4.551914917192867,
+            "wall_divergence_RMS_s_inv": 4.795914942778683
+          },
+          "BF": null,
+          "coefficient_relative": 2.0801040435915854e-16
+        }
+      }
+    },
+    "E5_VP": {
+      "local_screen": false,
+      "production_promotion": false,
+      "actual_capture": null,
+      "samples": {
+        "20000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "BF_pressure_relative": false,
+            "BF_traction_relative": false,
+            "BF_shear_relative": false,
+            "target_BF_pressure_relative": false,
+            "target_BF_traction_relative": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0004977200543418791,
+            "Ut_RMS": 0.0007982256428639418,
+            "max_Un": 0.0015984007200329719,
+            "max_Ut": 0.003576190701300678,
+            "wall_compat_0_12_Pa_m": 23.046337007388015,
+            "physical_div_RMS_s_inv": 5.330709964799089,
+            "physical_cut_div_RMS_s_inv": 12.343316605035035,
+            "OPDIV_RMS_s_inv": 4.502964944125584,
+            "CDTP_RMS_s_inv": 4.507033216981733,
+            "wall_divergence_RMS_s_inv": 4.675019994701613
+          },
+          "BF": {
+            "pressure_RMS_Pa": 0.02738014544343638,
+            "pressure_relative": 0.13765345287829994,
+            "shear_RMS_Pa": 0.014977237037511042,
+            "shear_relative": 0.1329566338503694,
+            "traction_RMS_Pa": 0.03146214829665748,
+            "traction_relative": 0.13763614444506844
+          },
+          "coefficient_relative": 2.4723123550406146e-16
+        },
+        "40000": {
+          "checks": {
+            "Un_RMS": true,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": false,
+            "CDTP_RMS_s_inv": false,
+            "wall_divergence_RMS_s_inv": true,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0004992885823014953,
+            "Ut_RMS": 0.0007992341976610324,
+            "max_Un": 0.0016033708833124575,
+            "max_Ut": 0.003560619438440651,
+            "wall_compat_0_12_Pa_m": 23.283084800134837,
+            "physical_div_RMS_s_inv": 5.3636804811754795,
+            "physical_cut_div_RMS_s_inv": 12.401183478793728,
+            "OPDIV_RMS_s_inv": 4.524534775880019,
+            "CDTP_RMS_s_inv": 4.528729689799608,
+            "wall_divergence_RMS_s_inv": 4.683054235151185
+          },
+          "BF": null,
+          "coefficient_relative": 1.918725006296457e-16
+        }
+      }
+    },
+    "E5_VP_DIV": {
+      "local_screen": false,
+      "production_promotion": false,
+      "actual_capture": null,
+      "samples": {
+        "20000": {
+          "checks": {
+            "Un_RMS": false,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": true,
+            "CDTP_RMS_s_inv": true,
+            "wall_divergence_RMS_s_inv": false,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "BF_pressure_relative": true,
+            "BF_traction_relative": true,
+            "BF_shear_relative": false,
+            "target_BF_pressure_relative": false,
+            "target_BF_traction_relative": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.000838145200683823,
+            "Ut_RMS": 0.0015641989989681197,
+            "max_Un": 0.0028047290036092728,
+            "max_Ut": 0.0058231738997073425,
+            "wall_compat_0_12_Pa_m": 45.943725058112925,
+            "physical_div_RMS_s_inv": 4.061106547200226,
+            "physical_cut_div_RMS_s_inv": 12.468754750050707,
+            "OPDIV_RMS_s_inv": 0.8050314940088933,
+            "CDTP_RMS_s_inv": 0.8306781470513972,
+            "wall_divergence_RMS_s_inv": 7.209277400691681
+          },
+          "BF": {
+            "pressure_RMS_Pa": 0.01838953907614666,
+            "pressure_relative": 0.09245325434452129,
+            "shear_RMS_Pa": 0.011043782223197733,
+            "shear_relative": 0.09803838356136034,
+            "traction_RMS_Pa": 0.02155587695648721,
+            "traction_relative": 0.09429959348130067
+          },
+          "coefficient_relative": 4.729619867186759e-16
+        },
+        "40000": {
+          "checks": {
+            "Un_RMS": false,
+            "Ut_RMS": false,
+            "max_Un": true,
+            "max_Ut": false,
+            "wall_compat_0_12_Pa_m": true,
+            "physical_div_RMS_s_inv": true,
+            "physical_cut_div_RMS_s_inv": true,
+            "OPDIV_RMS_s_inv": true,
+            "CDTP_RMS_s_inv": true,
+            "wall_divergence_RMS_s_inv": false,
+            "target_Un_RMS": false,
+            "target_Ut_RMS": false,
+            "target_max_Un": false,
+            "target_max_Ut": false,
+            "stationary": true,
+            "feedback": true,
+            "jacobian": true
+          },
+          "metrics": {
+            "Un_RMS": 0.0008424963657163737,
+            "Ut_RMS": 0.001570023051120619,
+            "max_Un": 0.0027946480330820053,
+            "max_Ut": 0.005842022305715469,
+            "wall_compat_0_12_Pa_m": 46.347944403187014,
+            "physical_div_RMS_s_inv": 4.0909617664434235,
+            "physical_cut_div_RMS_s_inv": 12.557156148696851,
+            "OPDIV_RMS_s_inv": 0.8064713391211928,
+            "CDTP_RMS_s_inv": 0.8326263122239257,
+            "wall_divergence_RMS_s_inv": 7.2321588251759685
+          },
+          "BF": null,
+          "coefficient_relative": 5.279497509787996e-16
+        }
+      }
+    }
+  }
+}

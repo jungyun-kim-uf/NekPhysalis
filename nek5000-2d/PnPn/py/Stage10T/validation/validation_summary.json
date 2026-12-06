@@ -1,0 +1,100 @@
+{
+  "source_archive": {
+    "bytes": 229311748,
+    "members": 7197,
+    "five_completed": true,
+    "runtime_BM1_warnings": 0,
+    "NEKUSE_warnings": 0
+  },
+  "BF_outer_shell_independent_T1": {
+    "pressure_relative": 0.019967205840043974,
+    "shear_relative": 0.01100724824883213,
+    "traction_relative": 0.018201735135122445
+  },
+  "local_scalar_Python_Fortran": [
+    {
+      "q": 1.14,
+      "type": "actual",
+      "relative_error": 1.1117021513995224e-15
+    },
+    {
+      "q": 1.14,
+      "type": "synthetic",
+      "relative_error": 2.745688648617395e-15
+    },
+    {
+      "q": 1.16,
+      "type": "actual",
+      "relative_error": 2.7427001712377164e-16
+    },
+    {
+      "q": 1.16,
+      "type": "synthetic",
+      "relative_error": 7.93681619694821e-15
+    },
+    {
+      "q": 1.18,
+      "type": "actual",
+      "relative_error": 5.999541797319515e-16
+    },
+    {
+      "q": 1.18,
+      "type": "synthetic",
+      "relative_error": 4.286494146896415e-15
+    },
+    {
+      "q": 1.2,
+      "type": "actual",
+      "relative_error": 5.902858484362248e-16
+    },
+    {
+      "q": 1.2,
+      "type": "synthetic",
+      "relative_error": 5.184692746496926e-15
+    }
+  ],
+  "scalar_max_relative": 7.93681619694821e-15,
+  "smoke_case_generation": {
+    "T1_TWO_SHELL": 166,
+    "T2_FOUR_SHELL": 166
+  },
+  "matched_case_generation": {
+    "T1_TWO_SHELL": 166,
+    "T2_FOUR_SHELL": 166
+  },
+  "usr_object_compilation": {
+    "T1_TWO_SHELL": true,
+    "T2_FOUR_SHELL": true
+  },
+  "private_PLAN4_unchanged": {
+    "T1_TWO_SHELL": true,
+    "T2_FOUR_SHELL": true
+  },
+  "synthetic_audit_parser_fixture": {
+    "T1_TWO_SHELL": {
+      "preactivation_matched": true,
+      "recurrence_relative": 7.164537528469832e-17,
+      "original_shell_replay_max_relative": 0.0,
+      "additional_shell_replay_max_relative": 0.0,
+      "combined_raw_replay_max_relative": 3.302056769123847e-17
+    },
+    "T2_FOUR_SHELL": {
+      "preactivation_matched": true,
+      "recurrence_relative": 7.164537528469832e-17,
+      "original_shell_replay_max_relative": 0.0,
+      "additional_shell_replay_max_relative": 0.0,
+      "combined_raw_replay_max_relative": 2.724198376192514e-16
+    }
+  },
+  "mock_submission_calls": [
+    "--parsable --chdir=/mnt/data/stage10t_match_test/T1_TWO_SHELL --nodes=1 --ntasks=32 --ntasks-per-node=32 --cpus-per-task=1 /mnt/data/stage10t_match_test/T1_TWO_SHELL/set.slurm",
+    "--parsable --chdir=/mnt/data/stage10t_match_test/T2_FOUR_SHELL --nodes=1 --ntasks=32 --ntasks-per-node=32 --cpus-per-task=1 /mnt/data/stage10t_match_test/T2_FOUR_SHELL/set.slurm"
+  ],
+  "MPI_runtime": "not executed locally",
+  "notes": [
+    "object compilation used a temporary PARALLEL include and legacy array-bound warning remains",
+    "synthetic parser fixture is not an actual CFD trajectory",
+    "preflight metrics are from actual archived 9R field sampled offline; BF reference is only for evaluation",
+    "no actual 10T CFD steps executed"
+  ]
+}

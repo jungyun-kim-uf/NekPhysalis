@@ -1,0 +1,18 @@
+{
+  "5": {
+    "radial_recovery_max": 4.130182307271468e-12,
+    "gradient_relative": 7.599544273086701e-11,
+    "divergence_dimensionless_max": 2.7755575615628914e-16,
+    "independent_Lamb_relative": 3.876501905060771e-16,
+    "wall_velocity_max": 4.741323775100984e-16,
+    "old_Z_replay_relative": 1.046232846378195e-16
+  },
+  "8": {
+    "radial_recovery_max": 1.586944464726514e-11,
+    "gradient_relative": 9.400608016731743e-11,
+    "divergence_dimensionless_max": 9.992007221626409e-16,
+    "independent_Lamb_relative": 4.574531447306997e-16,
+    "wall_velocity_max": 2.126473317643526e-15
+  },
+  "poly_continuum_force_FD_relative": 1.4421401980795137e-09
+}

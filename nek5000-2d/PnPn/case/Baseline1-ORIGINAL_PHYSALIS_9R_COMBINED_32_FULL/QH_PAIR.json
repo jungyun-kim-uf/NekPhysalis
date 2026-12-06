@@ -1,0 +1,42 @@
+{
+  "P8_HARMONIC_HN5_DIV_TARGET": {
+    "order": 8,
+    "dt": 2e-05,
+    "steps": 40000,
+    "ranks": 32,
+    "ccmt": false,
+    "quadrature": 16,
+    "beta": 0.01,
+    "write_interval": 10000,
+    "milestones": [
+      1,
+      2,
+      3,
+      10,
+      25,
+      100,
+      1000,
+      2500,
+      5000,
+      10000,
+      20000,
+      30000,
+      40000
+    ],
+    "walltime": "1-12:00:00",
+    "final_time": 0.8,
+    "source_case": "9Q HN5",
+    "formulation": "PNPN",
+    "pressure_order": 8,
+    "stage9m_mode": 2,
+    "pressure_treatment": "dynamic regular core continuation",
+    "exact_trace_constraint": false,
+    "status": "experimental_MPI_unvalidated",
+    "stage9n_variant": "P8_CORE_HARMONIC",
+    "active_hn": 5,
+    "stage9q_variant": "P8_HARMONIC_HN5",
+    "pressure_rhs": "unmodified 9N PLAN4",
+    "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+    "exterior_divergence_weight": 0.01
+  }
+}

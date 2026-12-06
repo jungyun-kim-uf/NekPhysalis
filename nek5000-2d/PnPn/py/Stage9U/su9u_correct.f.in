@@ -1,0 +1,292 @@
+c-----------------------------------------------------------------------
+      subroutine su9u_correct
+c     Stage9U experimental coupled pressure/momentum defect correction.
+c     The 9R predictor is unchanged. All corrections are homogeneous on
+c     the existing pressure and velocity masks. No new trace constraint.
+      use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+      include 'SIZE'
+      include 'TOTAL'
+      integer sun,sulocal,supasses
+      parameter(sun=lx1*ly1*lz1*lelv)
+      parameter(sulocal=LOCAL_MODE,supasses=N_PASSES)
+      real subase(sun),sumark(sun),susel(sun),sutar(sun)
+      real surhsold(sun),suwkold(sun)
+      common /sm_work/ subase,sumark,susel,sutar,surhsold,suwkold
+      integer sumi(lx1,ly1,lz1,lelv),sumc(lx1,ly1,lz1,lelv)
+      common /physalis_masks_u/ sumi,sumc
+      real supmask(sun),sucut(sun),suw(sun),sulw(sun)
+      real suph1(sun),suph2(sun),suuh1(sun),suuh2(sun)
+      real sur(sun),sud(sun),surr(sun),sudp(sun)
+      real sugz(sun),sugr(sun),sug3(sun)
+      real sudz(sun),sudr(sun),sud3(sun),sutmp(sun)
+      real sumz(sun),sumr(sun),sum3(sun)
+      save supmask,sucut,suw,sulw,suph1,suph2,suuh1,suuh2
+      save sur,sud,surr,sudp,sugz,sugr,sug3,sudz,sudr,sud3
+      save sutmp,sumz,sumr,sum3
+      integer snn,snx,sue,sui,suk,suf,sucnt,suacc
+      integer suaccepted
+      save suaccepted
+      data suaccepted /0/
+      real suvol,sulvol,sugb,sulb,suga,sula
+      real sudotg,sudotl,sudeng,sudenl,suag,sual,sualpha
+      real suprerr,suprnorm,sugerr,surerr,sugnorm,surnorm
+      real suptol,suvtol,sudpm,sudum,sufix
+      real sumomb,sumoma,suresp,supredg,supredl
+      logical suvc,suaudit
+      if (.not.ifsplit.or..not.ifaxis.or.if3d.or.ifstrs.or.
+     $    ifield.ne.1.or.lx2.ne.lx1.or.ly2.ne.ly1.or.
+     $    param(42).ne.0.0.or..not.iftran) call exitt
+      snx=lx1*ly1*lz1
+      snn=snx*nelv
+c     Reuse exact 9R pressure mask, including external Dirichlet data.
+      call copy(supmask,subase,snn)
+      do sui=1,snn
+         if (sumark(sui).gt.0.5) supmask(sui)=0.0
+      enddo
+      call copy(pmask,supmask,snn)
+      suvc=ifvcor
+      ifvcor=.false.
+c     All pressure nodes incident to the two cut elements (not a new BC).
+      call rzero(sucut,snn)
+      sucnt=0
+      do sue=1,nelv
+         if (any(sumi(:,:,:,sue).eq.1)) then
+            call rone(sucut(1+(sue-1)*snx),snx)
+            sucnt=sucnt+1
+         endif
+      enddo
+      sucnt=iglsum(sucnt,1)
+      if (sucnt.ne.2) call exitt
+      call dsop(sucut,'MAX',lx1,ly1,lz1)
+c     r is assembled mass-weighted divergence, so r^T M^-1 r
+c     counts a global row once via VMULT.
+      call col3(suw,vmult,binvm1,snn)
+      call col2(suw,supmask,snn)
+      call col3(sulw,suw,sucut,snn)
+      suvol=glsc2(supmask,bm1,snn)
+      sulvol=glsc3(supmask,sucut,bm1,snn)
+      if (suvol.le.0.0.or.sulvol.le.0.0) call exitt
+      call invers2(suph1,vtrans,snn)
+      call rzero(suph2,snn)
+      call sethlm(suuh1,suuh2,-1)
+      suptol=abs(param(21))
+      suvtol=abs(tolhv)
+      if (suptol.le.0.0.or.suvtol.le.0.0) call exitt
+      suaudit=istep.le.3.or.mod(istep,100).eq.0
+      do suk=1,supasses
+         sumomb=-1.0
+         sumoma=-1.0
+         if (suaudit) call su9u_mom(sumomb,sumz,sumr,sum3,
+     $       suuh1,suuh2,sutmp)
+         call su9u_div(sur,vx,vy,vz,supmask,.true.)
+         sugb=sqrt(max(0.0,glsc3(sur,sur,suw,snn)/suvol))
+         sulb=sqrt(max(0.0,glsc3(sur,sur,sulw,snn)/sulvol))
+c        Distribute assembled RHS over copies because HMHoltz DSSUMs.
+c        L dp = -(BD1/DT) r, with optional cut-row restriction.
+         call col3(surr,sur,vmult,snn)
+         if (sulocal.eq.1) call col2(surr,sucut,snn)
+         call cmult(surr,-bd(1)/dt,snn)
+         call hmholtz('PRES',sudp,surr,suph1,suph2,pmask,
+     $       vmult,1,suptol,nmxp,1)
+c        Pressure direction: true assembled free-row residual.
+         if (.not.all(ieee_is_finite(sudp(1:snn)))) call exitt
+         call axhelm(sutmp,sudp,suph1,suph2,1,1)
+         call dssum(sutmp,lx1,ly1,lz1)
+         call col2(sutmp,supmask,snn)
+         call sub2(sutmp,surr,snn)
+         suprerr=sqrt(max(0.0,glsc3(sutmp,sutmp,vmult,snn)
+     $       /volvm1))
+         suprnorm=sqrt(max(0.0,glsc3(surr,surr,vmult,snn)
+     $       /volvm1))
+         if (.not.ieee_is_finite(suprerr).or.
+     $       .not.ieee_is_finite(suprnorm).or.
+     $       suprerr.gt.max(10.0*suptol,1.d-8*suprnorm,
+     $                      1.d-10)) then
+            if (nid.eq.0) write(6,*) 'SU9U pressure direction',
+     $         istep,suk,suprerr,suprnorm
+            call exitt
+         endif
+c        Exact same gradient as CRESVSP; no BFX/BFY modification.
+         call rzero(sug3,snn)
+         call opgrad(sugz,sugr,sug3,sudp)
+         call col2(sugr,omask,snn)
+         call cmult(sugz,-1.0,snn)
+         call cmult(sugr,-1.0,snn)
+c        H du = -G dp using actual velocity Helmholtz and masks.
+         call rzero(sud3,snn)
+         call hmholtz('VELX',sudz,sugz,suuh1,suuh2,v1mask,
+     $       vmult,1,suvtol,nmxv,1)
+         call hmholtz('VELY',sudr,sugr,suuh1,suuh2,v2mask,
+     $       vmult,1,suvtol,nmxv,2)
+         if (.not.all(ieee_is_finite(sudz(1:snn))).or.
+     $       .not.all(ieee_is_finite(sudr(1:snn)))) call exitt
+c        Check response equation on assembled free momentum rows.
+         call su9u_response(sugerr,sugnorm,sudz,sugz,
+     $       suuh1,suuh2,v1mask,sutmp,1)
+         call su9u_response(surerr,surnorm,sudr,sugr,
+     $       suuh1,suuh2,v2mask,sutmp,2)
+         if (.not.ieee_is_finite(sugerr).or.
+     $       .not.ieee_is_finite(surerr).or.
+     $       .not.ieee_is_finite(sugnorm).or.
+     $       .not.ieee_is_finite(surnorm).or.
+     $       sugerr.gt.max(10.0*suvtol,1.d-8*sugnorm,1.d-10)
+     $       .or.surerr.gt.max(10.0*suvtol,1.d-8*surnorm,
+     $                        1.d-10)) then
+            if (nid.eq.0) write(6,*) 'SU9U momentum response',
+     $         istep,suk,sugerr,surerr,sugnorm,surnorm
+            call exitt
+         endif
+c        Explicitly verify zero increments on existing constraints.
+         sufix=0.0
+         call copy(sutmp,v1mask,snn)
+         do sui=1,snn
+            if (sutmp(sui).lt.0.5)
+     $          sufix=max(sufix,abs(sudz(sui)))
+         enddo
+         call copy(sutmp,v2mask,snn)
+         do sui=1,snn
+            if (sutmp(sui).lt.0.5)
+     $          sufix=max(sufix,abs(sudr(sui)))
+            if (supmask(sui).lt.0.5)
+     $          sufix=max(sufix,abs(sudp(sui)))
+         enddo
+         sufix=glmax(sufix,1)
+         if (.not.ieee_is_finite(sufix).or.sufix.gt.1.d-9)
+     $      call exitt
+         sudpm=glamax(sudp,snn)
+         sudum=max(glamax(sudz,snn),glamax(sudr,snn))
+c        Actual Schur response d = D du on free pressure rows.
+         call su9u_div(sud,sudz,sudr,sud3,supmask,.false.)
+         sudotg=glsc3(sur,sud,suw,snn)
+         sudotl=glsc3(sur,sud,sulw,snn)
+         sudeng=glsc3(sud,sud,suw,snn)
+         sudenl=glsc3(sud,sud,sulw,snn)
+         suag=0.0
+         sual=0.0
+         if (sudeng.gt.0.0) suag=max(0.0,-sudotg/sudeng)
+         if (sudenl.gt.0.0) sual=max(0.0,-sudotl/sudenl)
+         sualpha=min(1.0,suag)
+         if (sulocal.eq.1) sualpha=min(sualpha,sual)
+         if (.not.ieee_is_finite(sualpha).or.
+     $       .not.ieee_is_finite(sugb).or.
+     $       .not.ieee_is_finite(sulb).or.
+     $       .not.ieee_is_finite(sudpm).or.
+     $       .not.ieee_is_finite(sudum)) call exitt
+c        A non-descent direction is NOT applied. This is a coupled
+c        correction of the state, not a velocity-only projection.
+         if (sualpha.gt.0.0) then
+            call add2s2(pr,sudp,sualpha,snn)
+            call add2s2(vx,sudz,sualpha,snn)
+            call add2s2(vy,sudr,sualpha,snn)
+            suaccepted=suaccepted+1
+         endif
+c        Predict and measure post-correction divergence.
+         call copy(sutmp,sur,snn)
+         call add2s2(sutmp,sud,sualpha,snn)
+         supredg=sqrt(max(0.0,glsc3(sutmp,sutmp,suw,snn)
+     $       /suvol))
+         supredl=sqrt(max(0.0,glsc3(sutmp,sutmp,sulw,snn)
+     $       /sulvol))
+         call su9u_div(sur,vx,vy,vz,supmask,.true.)
+         suga=sqrt(max(0.0,glsc3(sur,sur,suw,snn)/suvol))
+         sula=sqrt(max(0.0,glsc3(sur,sur,sulw,snn)/sulvol))
+         if (.not.ieee_is_finite(suga).or.
+     $       .not.ieee_is_finite(sula).or.
+     $       suga.gt.sugb+max(1.d-10,1.d-9*sugb).or.
+     $       abs(suga-supredg).gt.max(1.d-10,1.d-8*sugb).or.
+     $       abs(sula-supredl).gt.max(1.d-9,1.d-8*sulb)) then
+            if (nid.eq.0) write(6,*) 'SU9U continuity response',
+     $         istep,suk,sugb,suga,sulb,sula,supredg,supredl
+            call exitt
+         endif
+         if (sulocal.eq.1.and.
+     $       sula.gt.sulb+max(1.d-9,1.d-9*sulb)) call exitt
+         if (suaudit) then
+            call su9u_mom(sumoma,sumz,sumr,sum3,
+     $          suuh1,suuh2,sutmp)
+            suresp=sualpha*sqrt(sugerr**2+surerr**2)
+c           Roundoff allowance; direct discrete momentum check.
+            if (.not.ieee_is_finite(sumomb).or.
+     $          .not.ieee_is_finite(sumoma).or.
+     $          sumoma.gt.sumomb+suresp+
+     $                    max(1.d-8,1.d-6*sumomb)) then
+               if (nid.eq.0) write(6,*) 'SU9U momentum balance',
+     $            istep,suk,sumomb,sumoma,suresp
+               call exitt
+            endif
+            if (nid.eq.0) then
+               open(newunit=suf,file='su9u_defect_history.dat',
+     $            status='unknown',position='append')
+               write(suf,'(5i10,1p16e24.15)') istep,
+     $           sulocal,suk,sucnt,suaccepted,time,sugb,suga,
+     $           sulb,sula,sualpha,suprerr,suprnorm,sugerr,
+     $           surerr,sufix,sudpm,sudum,sumomb,sumoma,suresp
+               close(suf)
+            endif
+         endif
+      enddo
+      call copy(pmask,subase,snn)
+      ifvcor=suvc
+      call ortho(pr)
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine su9u_div(rd,uz,ur,uz3,msk,subtract_qtl)
+      include 'SIZE'
+      include 'TOTAL'
+      integer sn
+      parameter(sn=lx1*ly1*lz1*lelv)
+      real rd(sn),uz(sn),ur(sn),uz3(sn),msk(sn)
+      logical subtract_qtl
+      integer n
+      n=lx1*ly1*lz1*nelv
+      call opdiv(rd,uz,ur,uz3)
+      if (subtract_qtl) call subcol3(rd,qtl,bm1,n)
+      call dssum(rd,lx1,ly1,lz1)
+      call col2(rd,msk,n)
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine su9u_response(err,rnorm,du,rhs,h1,h2,
+     $                         msk,tmp,isd)
+      include 'SIZE'
+      include 'TOTAL'
+      integer sn
+      parameter(sn=lx1*ly1*lz1*lelv)
+      real du(sn),rhs(sn),h1(sn),h2(sn),msk(sn),tmp(sn)
+      real err,rnorm,sunorm,vlsc32
+      integer isd,n
+      n=lx1*ly1*lz1*nelv
+c     Same assembled inverse-mass norm as velocity CG.
+      call col3(tmp,rhs,binvm1,n)
+      rnorm=sqrt(max(0.0,glsc3(tmp,rhs,vmult,n)/volvm1))
+      call axhelm(tmp,du,h1,h2,1,isd)
+      call dssum(tmp,lx1,ly1,lz1)
+      call col2(tmp,msk,n)
+      call sub2(tmp,rhs,n)
+c     Local sum then global reduction, exactly CG's inverse-mass norm.
+      sunorm=vlsc32(tmp,vmult,binvm1,n)
+      err=sqrt(max(0.0,glsum(sunorm,1)/volvm1))
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine su9u_mom(err,rz,rr,r3,h1,h2,tmp)
+c     Independent evaluation of the actual CRESVSP momentum equation.
+      include 'SIZE'
+      include 'TOTAL'
+      integer sn
+      parameter(sn=lx1*ly1*lz1*lelv)
+      real rz(sn),rr(sn),r3(sn),h1(sn),h2(sn),tmp(sn)
+      real err
+      integer n
+      n=lx1*ly1*lz1*nelv
+      call rzero(r3,n)
+      call cresvsp(rz,rr,r3,h1,h2)
+      call opdssum(rz,rr,r3)
+      call opmask(rz,rr,r3)
+      call col3(tmp,rz,binvm1,n)
+      err=glsc3(tmp,rz,vmult,n)
+      call col3(tmp,rr,binvm1,n)
+      err=sqrt(max(0.0,(err+glsc3(tmp,rr,vmult,n))/volvm1))
+      return
+      end

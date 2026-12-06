@@ -1,0 +1,20 @@
+{
+  "O1_synthetic_coefficient_recovery_relative": [
+    2.718930087715064e-15,
+    2.8875900647840336e-15,
+    2.302300536251349e-15,
+    3.025927968256082e-15
+  ],
+  "original_QE16_formula_relative": 0.0,
+  "O2a_actual_9R_checkpoint_analysis": "PASS",
+  "O3_generation": {
+    "O3_CONTROL": 166,
+    "O3_PLUS": 166,
+    "O3_MINUS": 166
+  },
+  "O3_PLUS_set_usr_object_compile": 0,
+  "compiler_warning": "/mnt/data/stage10o_test/cases/O3_PLUS/set.usr:4666:39:\n\n 4666 |          call stage12_lagrange_1d(rstn(3),\n      |                                       1\nWarning: Array reference at (1) is out of bounds (3 > 2) in dimension 1\n",
+  "MPI_link_and_runtime": "not executed",
+  "BF_original_binary": "not available locally",
+  "O4_O5": "not implemented"
+}

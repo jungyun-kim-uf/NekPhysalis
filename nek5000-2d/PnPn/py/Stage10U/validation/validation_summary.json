@@ -1,0 +1,21 @@
+{
+  "scope": "local verification only; no new CFD",
+  "synthetic": {
+    "forced_state_max_error": 7.397554790955496e-14,
+    "forced_coeff_relative": 8.648061289803795e-15,
+    "homogeneous_Lamb_max_error": 2.417399613818816e-12
+  },
+  "parallel_test": {
+    "workers": 4,
+    "maximum_relative_q114_coefficient_difference": 4.36e-16
+  },
+  "actual_fields": {
+    "9R_final": "a97a07c3d1d4edfec206658e455f558d9b3c77244b044b4b200353b21c50d387",
+    "T1_TWO_SHELL": "fe7a580dc4a319a55dc8863f2aa750dadc76a45a9a410d41f364717811015b88",
+    "T2_FOUR_SHELL": "ef9ae25bf503e08bd9ced013d7d2b92ae62b393826e8ff2bab31cc0886c7028b"
+  },
+  "BF_binary_runtime": "not executed locally",
+  "bash_syntax": "PASS",
+  "mpi_new_cfd": "not implemented",
+  "new_CFD_steps": 0
+}

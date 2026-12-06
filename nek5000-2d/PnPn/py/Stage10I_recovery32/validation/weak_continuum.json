@@ -1,0 +1,22 @@
+{
+  "24": {
+    "analytic_weak_stress_relative": 7.679466484357526e-13,
+    "constant_pressure_gauge_relative": 7.945960110448675e-13,
+    "scope": "exact analytical Stokes stress on physical cut domain and sphere flux; manufactured BDF mass cancels analytic load"
+  },
+  "32": {
+    "analytic_weak_stress_relative": 2.5251340032699347e-13,
+    "constant_pressure_gauge_relative": 3.2302395823602575e-13,
+    "scope": "exact analytical Stokes stress on physical cut domain and sphere flux; manufactured BDF mass cancels analytic load"
+  },
+  "48": {
+    "analytic_weak_stress_relative": 1.974402706484624e-12,
+    "constant_pressure_gauge_relative": 2.4279394092851015e-12,
+    "scope": "exact analytical Stokes stress on physical cut domain and sphere flux; manufactured BDF mass cancels analytic load"
+  },
+  "64": {
+    "analytic_weak_stress_relative": 5.916052209160626e-13,
+    "constant_pressure_gauge_relative": 7.379943250847976e-13,
+    "scope": "exact analytical Stokes stress on physical cut domain and sphere flux; manufactured BDF mass cancels analytic load"
+  }
+}

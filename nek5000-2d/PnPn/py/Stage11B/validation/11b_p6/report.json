@@ -1,0 +1,210 @@
+{
+  "scope": "11B: constrained strong-residual spectral-element interface comparator.\nNot Nek5000 MPI; no BF values in the equations. Common Lamb coefficient.\nPhysical stress is constitutive (not an independent stress variable).\n",
+  "pressure_order": 6,
+  "quad": 16,
+  "cases": {
+    "exact": {
+      "outer_coeff": [
+        -342.6091678160025,
+        526.0284584652492,
+        508.76701767618533,
+        -133.74213678555526,
+        -199.7777112469908,
+        21.734688745127084,
+        -5.689456492542145,
+        0.8938065419907424,
+        14.479010915225377,
+        -0.8298262396728997
+      ],
+      "inner_coeff": [
+        -342.6091678160025,
+        526.0284584652492,
+        508.76701767618533,
+        -133.74213678555526,
+        -199.7777112469908,
+        21.734688745127084,
+        -5.689456492542145,
+        0.8938065419907424,
+        14.479010915225377,
+        -0.8298262396728997
+      ],
+      "outer_extraction_relative": 4.588013375236547e-16,
+      "inner_vs_outer_extraction_relative": 4.588013375236546e-16,
+      "interface_velocity_RMS": 1.3667527760402442e-14,
+      "interface_total_traction_RMS_Pa": 8.40652668268019e-15,
+      "interface_normal_flux_dimensionless": -1.2508982565051507e-17,
+      "outer_divergence_RMS_s_inv": 4.9935746667424743e-11,
+      "extraction_continuation_normal_RMS": 1.4162635494296048e-14,
+      "extraction_continuation_velocity_RMS": 1.8226389020025084e-14,
+      "mortar_residual": 3.0211936239961355e-17,
+      "ls_residual": 1.3722366542353676e-11,
+      "constraint_relative": 1.010020005251322e-15,
+      "rank": 933,
+      "unknowns": 964,
+      "constraints": 31,
+      "history": [],
+      "max_abs_residual_nodal_velocity": 1.382893799473095e-12,
+      "max_abs_residual_nodal_pressure": 0.05539723346981391,
+      "face_jump_objective": 1.4508771117723199e-12,
+      "velocity_relative": 5.275882117004105e-15,
+      "coefficient_relative": 7.199350874975346e-15,
+      "pressure_RMS": 3.290048120615084e-14
+    },
+    "nonzero": {
+      "outer_coeff": [
+        -342.6126598903259,
+        526.0329715325495,
+        508.76701767618624,
+        -133.74213678555756,
+        -199.77748054552592,
+        21.73461001323538,
+        -5.689456492540813,
+        0.8938065419903591,
+        14.479086289228544,
+        -0.829850634653954
+      ],
+      "inner_coeff": [
+        -342.6126598903259,
+        526.0329715325495,
+        508.76701767618624,
+        -133.74213678555756,
+        -199.77748054552592,
+        21.73461001323538,
+        -5.689456492540813,
+        0.8938065419903591,
+        14.479086289228544,
+        -0.829850634653954
+      ],
+      "outer_extraction_relative": 7.777759150181427e-16,
+      "inner_vs_outer_extraction_relative": 7.777759150181424e-16,
+      "interface_velocity_RMS": 1.056686788205359e-06,
+      "interface_total_traction_RMS_Pa": 4.37047893910536e-07,
+      "interface_normal_flux_dimensionless": 1.4501204056993622e-17,
+      "outer_divergence_RMS_s_inv": 0.0034937268413032605,
+      "extraction_continuation_normal_RMS": 1.1475263257377654e-06,
+      "extraction_continuation_velocity_RMS": 1.4462433774589478e-06,
+      "mortar_residual": 4.173226125672099e-17,
+      "ls_residual": 0.00013754443091578645,
+      "constraint_relative": 1.0893133869910501e-15,
+      "rank": 933,
+      "unknowns": 964,
+      "constraints": 31,
+      "history": [],
+      "max_abs_residual_nodal_velocity": 0.11135256378504721,
+      "max_abs_residual_nodal_pressure": 0.06449942094958308,
+      "face_jump_objective": 1.6218414669220632e-05,
+      "velocity_relative": 5.481577553118454e-07,
+      "coefficient_relative": 6.772125411555952e-06,
+      "pressure_RMS": 1.5498105667028656e-06,
+      "velocity_error_relative_to_correction": 0.0003052229115211265
+    },
+    "actual_00": {
+      "outer_coeff": [
+        587.2502381777191,
+        -285.2354422232186,
+        114.89437423311588,
+        -29.613864799019364,
+        -54.63863524888779,
+        2.0110728799352997,
+        1.3503996466213593,
+        0.793559881224121,
+        -2.7978941872811705,
+        0.7210152036977809
+      ],
+      "inner_coeff": [
+        587.2502381777191,
+        -285.2354422232186,
+        114.89437423311588,
+        -29.613864799019364,
+        -54.63863524888779,
+        2.0110728799352997,
+        1.3503996466213593,
+        0.793559881224121,
+        -2.7978941872811705,
+        0.7210152036977809
+      ],
+      "outer_extraction_relative": 6.683797352619607e-15,
+      "inner_vs_outer_extraction_relative": 6.6837973526196224e-15,
+      "interface_velocity_RMS": 0.09597426150476629,
+      "interface_total_traction_RMS_Pa": 0.04216545357556052,
+      "interface_normal_flux_dimensionless": 1.9381198035350877e-15,
+      "outer_divergence_RMS_s_inv": 141.28894284929873,
+      "extraction_continuation_normal_RMS": 0.059647795122101194,
+      "extraction_continuation_velocity_RMS": 0.11851868636218629,
+      "mortar_residual": 2.0958666721544916e-15,
+      "ls_residual": 4.228940300882453,
+      "constraint_relative": 6.969889397162969e-14,
+      "rank": 933,
+      "unknowns": 964,
+      "constraints": 31,
+      "history": [
+        {
+          "residual": 86.27766848922153,
+          "relative_step": 3.6084739196211637,
+          "rank": 933
+        },
+        {
+          "residual": 20.45068677571939,
+          "relative_step": 0.8628860059744607,
+          "rank": 933
+        },
+        {
+          "residual": 5.220429468053126,
+          "relative_step": 0.3186230260498477,
+          "rank": 933
+        },
+        {
+          "residual": 4.591321198332208,
+          "relative_step": 0.21538256498550964,
+          "rank": 933
+        },
+        {
+          "residual": 4.2849566593972925,
+          "relative_step": 0.2625804735748901,
+          "rank": 933
+        },
+        {
+          "residual": 4.255480312101403,
+          "relative_step": 0.21076655536845668,
+          "rank": 933
+        },
+        {
+          "residual": 4.241588256604219,
+          "relative_step": 0.17155660929729338,
+          "rank": 933
+        },
+        {
+          "residual": 4.230355860858401,
+          "relative_step": 0.08574232281664552,
+          "rank": 933
+        }
+      ],
+      "max_abs_residual_nodal_velocity": 6.832110688276231,
+      "max_abs_residual_nodal_pressure": 0.8842953145700634,
+      "face_jump_objective": 1.4980816986849983,
+      "wall_pressure_BF_relative": 1.2472885473791062,
+      "wall_traction_BF_relative": 1.1771462860776605,
+      "hybrid_near_wall_BF_relative": 0.8940916381498822,
+      "source_relative": 1.005659454433535
+    }
+  },
+  "flux": {
+    "before": 0.005275372713251521,
+    "after": 4.510281037539698e-16,
+    "max_boundary_change": 0.003956529534938641,
+    "profile_amplitude": 0.003956529534938641,
+    "physical_volume_flux_before_m3_s": 8.286536080449517e-07
+  },
+  "production_ready": false,
+  "gate": {
+    "source": false,
+    "pressure": false,
+    "traction": false,
+    "near_wall": false,
+    "velocity_jump": false,
+    "traction_jump": false,
+    "divergence_nonworse": false,
+    "constraints": true
+  },
+  "decision": "LOCAL_COMPARATOR_ONLY"
+}

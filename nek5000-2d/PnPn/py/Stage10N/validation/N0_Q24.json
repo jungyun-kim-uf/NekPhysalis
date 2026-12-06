@@ -1,0 +1,125 @@
+{
+  "scope": "Frozen-history physical mixed patch; enrichment is part of the trial/test space.\nNo global CFD, no wall velocity constraint, no BF fitting, coefficients frozen.",
+  "case": "N0_CONTROL",
+  "order": 24,
+  "threads": 1,
+  "CFD_steps": 0,
+  "bubble_scalar_dofs": 0,
+  "free_velocity": 740,
+  "free_pressure": 400,
+  "node_error": 0.0,
+  "face_error": 0.0,
+  "energy_dropped": 0,
+  "stiffness_dropped": 0,
+  "schur_dropped": 0,
+  "inf_sup_rank": 400,
+  "inf_sup_min_retained": 0.12927262017488275,
+  "inf_sup_min_all": 0.12927262017488275,
+  "samples": {
+    "manufactured": {
+      "baseline": {
+        "Un_RMS": 7.410708743389721e-05,
+        "Ut_RMS": 0.00023271137741879996,
+        "max_Un": 0.00025667971361763645,
+        "max_Ut": 0.0010873079520080685,
+        "physical_div_RMS_s_inv": 1.937975766385177,
+        "pressure_gauge_free_RMS_Pa": 0.0015616289477795333,
+        "traction_mismatch_RMS_Pa": 0.0020035477146482985
+      },
+      "enriched": {
+        "Un_RMS": 0.00024284031801892128,
+        "Ut_RMS": 0.0002475347129045548,
+        "max_Un": 0.002429190174956999,
+        "max_Ut": 0.0016031785656936226,
+        "physical_div_RMS_s_inv": 3.128708037241269,
+        "pressure_gauge_free_RMS_Pa": 0.02420016251452744,
+        "traction_mismatch_RMS_Pa": 0.02392702443592816
+      },
+      "P8_nodal_only": {
+        "Un_RMS": 0.00024284031801892128,
+        "Ut_RMS": 0.0002475347129045548,
+        "max_Un": 0.002429190174956999,
+        "max_Ut": 0.0016031785656936226,
+        "physical_div_RMS_s_inv": 3.128708037241269,
+        "pressure_gauge_free_RMS_Pa": 0.02420016251452744,
+        "traction_mismatch_RMS_Pa": 0.02392702443592816
+      },
+      "momentum_relative": 8.646543232066961e-14,
+      "weak_continuity_absolute": 1.64239460601367e-15,
+      "independent_stokes_identity_relative": 4.121242607454931e-14,
+      "fixed_velocity_error": 0.0,
+      "fixed_pressure_error": 0.0,
+      "promotion": false
+    },
+    "20000": {
+      "baseline": {
+        "Un_RMS": 0.0007520550094995902,
+        "Ut_RMS": 0.000769592660259784,
+        "max_Un": 0.0048236212204344625,
+        "max_Ut": 0.0022560232493830353,
+        "physical_div_RMS_s_inv": 5.942391914708178,
+        "pressure_gauge_free_RMS_Pa": 0.027380524254839802,
+        "traction_mismatch_RMS_Pa": 0.027877537451142586
+      },
+      "enriched": {
+        "Un_RMS": 0.0012280064782040864,
+        "Ut_RMS": 0.0010682945143261106,
+        "max_Un": 0.0037055683288877888,
+        "max_Ut": 0.003970207047782488,
+        "physical_div_RMS_s_inv": 7.503492568903059,
+        "pressure_gauge_free_RMS_Pa": 0.7955526245952766,
+        "traction_mismatch_RMS_Pa": 0.7961266085918841
+      },
+      "P8_nodal_only": {
+        "Un_RMS": 0.0012280064782040864,
+        "Ut_RMS": 0.0010682945143261106,
+        "max_Un": 0.0037055683288877888,
+        "max_Ut": 0.003970207047782488,
+        "physical_div_RMS_s_inv": 7.503492568903059,
+        "pressure_gauge_free_RMS_Pa": 0.7955526245952766,
+        "traction_mismatch_RMS_Pa": 0.7961266085918841
+      },
+      "momentum_relative": 5.5699904893872223e-14,
+      "weak_continuity_absolute": 1.2156272038310976e-15,
+      "independent_stokes_identity_relative": 3.9036868354503204e-14,
+      "fixed_velocity_error": 0.0,
+      "fixed_pressure_error": 0.0,
+      "promotion": false
+    },
+    "40000": {
+      "baseline": {
+        "Un_RMS": 0.0007565524761699795,
+        "Ut_RMS": 0.0007715317533359867,
+        "max_Un": 0.0048393379932017274,
+        "max_Ut": 0.0022596825147191734,
+        "physical_div_RMS_s_inv": 5.9566758696204625,
+        "pressure_gauge_free_RMS_Pa": 0.027577638288891926,
+        "traction_mismatch_RMS_Pa": 0.028076461713194934
+      },
+      "enriched": {
+        "Un_RMS": 0.0012367871899648304,
+        "Ut_RMS": 0.0010716692312691689,
+        "max_Un": 0.003724558690198578,
+        "max_Ut": 0.003980805075550598,
+        "physical_div_RMS_s_inv": 7.547483584300827,
+        "pressure_gauge_free_RMS_Pa": 0.8016322482542442,
+        "traction_mismatch_RMS_Pa": 0.8022105467356199
+      },
+      "P8_nodal_only": {
+        "Un_RMS": 0.0012367871899648304,
+        "Ut_RMS": 0.0010716692312691689,
+        "max_Un": 0.003724558690198578,
+        "max_Ut": 0.003980805075550598,
+        "physical_div_RMS_s_inv": 7.547483584300827,
+        "pressure_gauge_free_RMS_Pa": 0.8016322482542442,
+        "traction_mismatch_RMS_Pa": 0.8022105467356199
+      },
+      "momentum_relative": 5.570868904522844e-14,
+      "weak_continuity_absolute": 1.2505532098529948e-15,
+      "independent_stokes_identity_relative": 3.9004006037426707e-14,
+      "fixed_velocity_error": 0.0,
+      "fixed_pressure_error": 0.0,
+      "promotion": false
+    }
+  }
+}

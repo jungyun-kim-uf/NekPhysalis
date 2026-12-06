@@ -1,0 +1,17 @@
+{
+  "manufactured": {
+    "max_velocity_m_s": 0.000168298055172076,
+    "max_pressure_Pa": 0.0002745379362172895,
+    "max_coefficient_difference": 0.0
+  },
+  "20000": {
+    "max_velocity_m_s": 0.00033810779368604466,
+    "max_pressure_Pa": 0.0006825199514565172,
+    "max_coefficient_difference": 0.002402896384410269
+  },
+  "40000": {
+    "max_velocity_m_s": 0.0003379934351145329,
+    "max_pressure_Pa": 0.0006825670289688501,
+    "max_coefficient_difference": 0.002404705874823776
+  }
+}

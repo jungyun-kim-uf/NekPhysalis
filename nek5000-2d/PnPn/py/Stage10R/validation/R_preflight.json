@@ -1,0 +1,229 @@
+{
+  "scope": "Analytical/Fortran and ideal-interpolant tests; no MPI or actual R CFD",
+  "analytical": {
+    "HN5": {
+      "python_fortran_points": 4000,
+      "python_fortran_max_abs": [
+        2.928768338961163e-13,
+        2.4452488645021475e-13,
+        1.1474471123576699e-14,
+        4.667413122660946e-10,
+        4.777120921062306e-10
+      ],
+      "fd_points": 2492,
+      "forcing_relative_fd_error": 1.911741206383892e-08,
+      "divergence_max_fd": 2.7131351540421456e-07,
+      "shell_coefficient_relative": 9.88256403572567e-16,
+      "near_Lamb_max_abs": 2.7929047963226594e-15,
+      "wall_max_abs": 1.1263232968921718e-15
+    },
+    "HN1": {
+      "python_fortran_points": 4000,
+      "python_fortran_max_abs": [
+        7.349676423018536e-14,
+        3.718900187799079e-14,
+        2.610032500592824e-15,
+        5.2224891078367364e-11,
+        4.3726799958676565e-11
+      ],
+      "fd_points": 2492,
+      "forcing_relative_fd_error": 1.0365125219774407e-08,
+      "divergence_max_fd": 8.075324689537158e-08,
+      "shell_coefficient_relative": 1.0562794328141972e-15,
+      "near_Lamb_max_abs": 1.9984014443252818e-15,
+      "wall_max_abs": 5.015189677875345e-16
+    },
+    "dynamic_inner": {
+      "different_committed_vector_max_abs_error": [
+        3.552713678800501e-15,
+        1.4814538484841933e-15,
+        2.220446049250313e-16,
+        9.094947017729282e-12,
+        3.183231456205249e-12
+      ],
+      "points": 1000
+    }
+  },
+  "ideal_nodal_interpolant": {
+    "HN1": {
+      "Un_rms": 0.00042894257261152886,
+      "Ut_rms": 0.0017861558720666504,
+      "vector_rms": 0.001836938902064185,
+      "mean_Un": 4.470119185412595e-19,
+      "div_rms": 5.181285239401766,
+      "pressure_mismatch_rms": 3.917962001893144e-05,
+      "shear_mismatch_rms": 0.0006581158343942472,
+      "normal_traction_mismatch_rms": 0.0003436943497567032,
+      "traction_vector_mismatch_rms": 0.0007424569061804996,
+      "pressure_relative_RMS": 0.0003319507521744537,
+      "shear_relative_RMS": 0.007750872705958969,
+      "traction_relative_RMS": 0.005106424673922452,
+      "net_flux_m3_s": 1.4043293593563e-22,
+      "raw_Cd": {
+        "Cd_pressure": 0.5452497047168232,
+        "Cd_viscous": 0.5554085760811431,
+        "Cd": 1.1006582807979663
+      },
+      "Un_max_dense": 0.0009732919808188301,
+      "Ut_max_dense": 0.004729881959784053,
+      "wall_compatibility_modes_0_12_Pa_m": 0.7076533100067203,
+      "wall_compatibility_modes_0_40_Pa_m": 2.365596301850231,
+      "spatial_NS_residual_RMS_Pa_m": 17.230318756192705,
+      "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+      "regions": {
+        "physical_1_1p14": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.015444494514096331,
+          "reference_velocity_RMS_m_s": 0.29035273457777566,
+          "relative_velocity_RMS": 0.05319217859806061,
+          "pressure_gauge_free_RMS_Pa": 6.615211007628588e-05,
+          "reference_pressure_RMS_Pa": 0.11076990564095342,
+          "relative_pressure_RMS": 0.000597202910786162,
+          "pressure_offset_Pa": -3.951339685503678e-19,
+          "physical_divergence_RMS_s_inv": 21.336062311788396
+        },
+        "physical_1p14_1p45": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.04026688858796341,
+          "reference_velocity_RMS_m_s": 0.7353698068540322,
+          "relative_velocity_RMS": 0.05475733190655217,
+          "pressure_gauge_free_RMS_Pa": 0.0004182857353758396,
+          "reference_pressure_RMS_Pa": 0.09769302010959931,
+          "relative_pressure_RMS": 0.004281633784139087,
+          "pressure_offset_Pa": 3.1175232268143363e-20,
+          "physical_divergence_RMS_s_inv": 45.269543937605796
+        },
+        "manufactured_cutoff_1p45_2": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.03359534270429607,
+          "reference_velocity_RMS_m_s": 1.5207228452507395,
+          "relative_velocity_RMS": 0.022091693308360087,
+          "pressure_gauge_free_RMS_Pa": 0.0006916572274540309,
+          "reference_pressure_RMS_Pa": 0.05663240383725783,
+          "relative_pressure_RMS": 0.012213100285158606,
+          "pressure_offset_Pa": 2.1410510677295904e-20,
+          "physical_divergence_RMS_s_inv": 59.781691417585925
+        },
+        "uniform_2_3": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.009106428806769267,
+          "reference_velocity_RMS_m_s": 0.9999999999999994,
+          "relative_velocity_RMS": 0.009106428806769273,
+          "pressure_gauge_free_RMS_Pa": 0.00016565708501140407,
+          "reference_pressure_RMS_Pa": 0.0,
+          "relative_pressure_RMS": null,
+          "pressure_offset_Pa": -3.265186628498793e-22,
+          "physical_divergence_RMS_s_inv": 27.097626681616457
+        }
+      }
+    },
+    "HN5": {
+      "Un_rms": 0.0011856291616669733,
+      "Ut_rms": 0.005201509273914607,
+      "vector_rms": 0.005334924107765245,
+      "mean_Un": 7.836347479617481e-05,
+      "div_rms": 14.024126031485693,
+      "pressure_mismatch_rms": 0.00017182768971413072,
+      "shear_mismatch_rms": 0.0016153204050098641,
+      "normal_traction_mismatch_rms": 0.0008967887242903199,
+      "traction_vector_mismatch_rms": 0.001847563267348507,
+      "pressure_relative_RMS": 0.0008731685593312395,
+      "shear_relative_RMS": 0.014850716920712654,
+      "traction_relative_RMS": 0.008217001027125045,
+      "net_flux_m3_s": 2.4618611672943174e-08,
+      "raw_Cd": {
+        "Cd_pressure": 0.5452545158590241,
+        "Cd_viscous": 0.5543965133777975,
+        "Cd": 1.0996510292368216
+      },
+      "Un_max_dense": 0.00394486641030638,
+      "Ut_max_dense": 0.017220871320348913,
+      "wall_compatibility_modes_0_12_Pa_m": 1.6963084489641165,
+      "wall_compatibility_modes_0_40_Pa_m": 5.611676496522992,
+      "spatial_NS_residual_RMS_Pa_m": 45.24733186769034,
+      "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+      "regions": {
+        "physical_1_1p14": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.023215454170077008,
+          "reference_velocity_RMS_m_s": 0.3467531179575232,
+          "relative_velocity_RMS": 0.06695096011485863,
+          "pressure_gauge_free_RMS_Pa": 0.00042191703934065503,
+          "reference_pressure_RMS_Pa": 0.1861028260469908,
+          "relative_pressure_RMS": 0.002267117852547394,
+          "pressure_offset_Pa": 5.26145455613917e-05,
+          "physical_divergence_RMS_s_inv": 25.14726779194429
+        },
+        "physical_1p14_1p45": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.05335639354978874,
+          "reference_velocity_RMS_m_s": 0.8283676042480667,
+          "relative_velocity_RMS": 0.06441149228454182,
+          "pressure_gauge_free_RMS_Pa": 0.0012978167079575138,
+          "reference_pressure_RMS_Pa": 0.18228109421557467,
+          "relative_pressure_RMS": 0.007119864589043181,
+          "pressure_offset_Pa": -2.5985130445768685e-05,
+          "physical_divergence_RMS_s_inv": 105.0708169212675
+        },
+        "manufactured_cutoff_1p45_2": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.1364281155054324,
+          "reference_velocity_RMS_m_s": 1.7338889806105862,
+          "relative_velocity_RMS": 0.07868330500456233,
+          "pressure_gauge_free_RMS_Pa": 0.0022859419479551307,
+          "reference_pressure_RMS_Pa": 0.1323169002703919,
+          "relative_pressure_RMS": 0.017276265868409618,
+          "pressure_offset_Pa": 1.3118847535411346e-05,
+          "physical_divergence_RMS_s_inv": 284.9719041815027
+        },
+        "uniform_2_3": {
+          "points": 4096,
+          "velocity_RMS_m_s": 0.03733332145198843,
+          "reference_velocity_RMS_m_s": 0.9999999999999994,
+          "relative_velocity_RMS": 0.03733332145198845,
+          "pressure_gauge_free_RMS_Pa": 0.00042393432718804087,
+          "reference_pressure_RMS_Pa": 0.0,
+          "relative_pressure_RMS": null,
+          "pressure_offset_Pa": 7.617435218401133e-07,
+          "physical_divergence_RMS_s_inv": 112.54841410707573
+        }
+      }
+    }
+  },
+  "case_generation_manifest_count_each": 166,
+  "object_compile": {
+    "R0_HN1_FIXED": {
+      "returncode": 0,
+      "stderr": "/mnt/data/stage10r_final_mock/R0_HN1_FIXED/set.usr:4642:39:\n\n 4642 |          call stage12_lagrange_1d(rstn(3),\n      |                                       1\nWarning: Array reference at (1) is out of bounds (3 > 2) in dimension 1\n"
+    },
+    "R1_HN5_FIXED": {
+      "returncode": 0,
+      "stderr": "/mnt/data/stage10r_final_mock/R1_HN5_FIXED/set.usr:4642:39:\n\n 4642 |          call stage12_lagrange_1d(rstn(3),\n      |                                       1\nWarning: Array reference at (1) is out of bounds (3 > 2) in dimension 1\n"
+    },
+    "R2_HN5_LIVE": {
+      "returncode": 0,
+      "stderr": "/mnt/data/stage10r_final_mock/R2_HN5_LIVE/set.usr:4642:39:\n\n 4642 |          call stage12_lagrange_1d(rstn(3),\n      |                                       1\nWarning: Array reference at (1) is out of bounds (3 > 2) in dimension 1\n"
+    },
+    "R3_HN5_FIXED_INNER": {
+      "returncode": 0,
+      "stderr": "/mnt/data/stage10r_final_mock/R3_HN5_FIXED_INNER/set.usr:4642:39:\n\n 4642 |          call stage12_lagrange_1d(rstn(3),\n      |                                       1\nWarning: Array reference at (1) is out of bounds (3 > 2) in dimension 1\n"
+    },
+    "R4_HN5_LIVE_INNER": {
+      "returncode": 0,
+      "stderr": "/mnt/data/stage10r_final_mock/R4_HN5_LIVE_INNER/set.usr:4642:39:\n\n 4642 |          call stage12_lagrange_1d(rstn(3),\n      |                                       1\nWarning: Array reference at (1) is out of bounds (3 > 2) in dimension 1\n"
+    }
+  },
+  "mock_submission_jobs": "job_id case\n90001 R0_HN1_FIXED\n90002 R1_HN5_FIXED\n90003 R2_HN5_LIVE\n90004 R3_HN5_FIXED_INNER\n90005 R4_HN5_LIVE_INNER\n",
+  "reference_coeff": [
+    -342.60916781599985,
+    526.0284584652469,
+    508.7670176761816,
+    -133.74213678555483,
+    -199.77771124699055,
+    21.73468874512708,
+    -5.689456492544475,
+    0.893806541991006,
+    14.479010915227548,
+    -0.8298262396730782
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "short_preparation": {
+    "cases": [
+      "L0_CONTROL",
+      "L1_SPATIAL",
+      "L2_MASS",
+      "L3_STRESS",
+      "L4_TRACTION"
+    ],
+    "steps": 1000,
+    "ranks": 32
+  },
+  "compiled_objects": {
+    "plan4.o": 52312,
+    "sl_cut.o": 24352
+  },
+  "baseline_raw_wall_audit": {
+    "step": 20000,
+    "Un_rms": 0.0007520550279807084,
+    "Ut_rms": 0.0007695926621821556,
+    "physical_wall_compat_Pa_m": 286.20594640517936
+  },
+  "actual_MPI_steps": 0,
+  "MPI_link_test": false,
+  "production_promotion": false
+}

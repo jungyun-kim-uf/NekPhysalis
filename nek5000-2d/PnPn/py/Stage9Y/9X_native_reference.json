@@ -1,0 +1,267 @@
+{
+  "X1_classical_9R": {
+    "unique_cut_nodes": 153,
+    "momentum_z_all_free": {
+      "mass_RMS": 0.9487101995152405,
+      "max": 6.383172252965834,
+      "unique_nodes": 34
+    },
+    "momentum_z_strict_exterior_free": {
+      "mass_RMS": 0.9487101995152405,
+      "max": 6.383172252965834,
+      "unique_nodes": 34
+    },
+    "momentum_r_all_free": {
+      "mass_RMS": 0.5299304310173492,
+      "max": 1.7949359380059438,
+      "unique_nodes": 34
+    },
+    "momentum_r_strict_exterior_free": {
+      "mass_RMS": 0.5299304310173492,
+      "max": 1.7949359380059438,
+      "unique_nodes": 34
+    },
+    "continuity_all_free": {
+      "mass_RMS": 2.5263459855739914,
+      "max": 5.471883580317435,
+      "unique_nodes": 57
+    },
+    "continuity_strict_exterior_free": {
+      "mass_RMS": 2.528981142713233,
+      "max": 5.471883580317435,
+      "unique_nodes": 54
+    },
+    "pressure_poisson_all_free": {
+      "mass_RMS": 3339.8682795733157,
+      "max": 19567.503206663863,
+      "unique_nodes": 57
+    },
+    "pressure_poisson_strict_exterior_free": {
+      "mass_RMS": 3340.6450680961266,
+      "max": 17686.95154981636,
+      "unique_nodes": 54
+    },
+    "PLAN4_steady_volume_all_free": {
+      "mass_RMS": 7818.93471272271,
+      "max": 65373.82753830977,
+      "unique_nodes": 57
+    },
+    "PLAN4_steady_volume_strict_exterior_free": {
+      "mass_RMS": 7813.88574273984,
+      "max": 25259.929108633063,
+      "unique_nodes": 54
+    }
+  },
+  "X2_classical_divI": {
+    "unique_cut_nodes": 153,
+    "momentum_z_all_free": {
+      "mass_RMS": 0.9735843094028753,
+      "max": 6.683095840764586,
+      "unique_nodes": 34
+    },
+    "momentum_z_strict_exterior_free": {
+      "mass_RMS": 0.9735843094028753,
+      "max": 6.683095840764586,
+      "unique_nodes": 34
+    },
+    "momentum_r_all_free": {
+      "mass_RMS": 0.5038789887907716,
+      "max": 1.576139238899873,
+      "unique_nodes": 34
+    },
+    "momentum_r_strict_exterior_free": {
+      "mass_RMS": 0.5038789887907716,
+      "max": 1.576139238899873,
+      "unique_nodes": 34
+    },
+    "continuity_all_free": {
+      "mass_RMS": 2.4790559850379417,
+      "max": 5.202202901954676,
+      "unique_nodes": 57
+    },
+    "continuity_strict_exterior_free": {
+      "mass_RMS": 2.481693104429951,
+      "max": 5.202202901954676,
+      "unique_nodes": 54
+    },
+    "pressure_poisson_all_free": {
+      "mass_RMS": 3339.8682795733157,
+      "max": 19567.503206663863,
+      "unique_nodes": 57
+    },
+    "pressure_poisson_strict_exterior_free": {
+      "mass_RMS": 3340.6450680961266,
+      "max": 17686.95154981636,
+      "unique_nodes": 54
+    },
+    "PLAN4_steady_volume_all_free": {
+      "mass_RMS": 7673.7035462208205,
+      "max": 61635.88273275396,
+      "unique_nodes": 57
+    },
+    "PLAN4_steady_volume_strict_exterior_free": {
+      "mass_RMS": 7669.769985503012,
+      "max": 24235.7856881958,
+      "unique_nodes": 54
+    }
+  },
+  "X3_classical_regular_forced": {
+    "unique_cut_nodes": 153,
+    "momentum_z_all_free": {
+      "mass_RMS": 0.26004712535884383,
+      "max": 1.0072534154138653,
+      "unique_nodes": 34
+    },
+    "momentum_z_strict_exterior_free": {
+      "mass_RMS": 0.26004712535884383,
+      "max": 1.0072534154138653,
+      "unique_nodes": 34
+    },
+    "momentum_r_all_free": {
+      "mass_RMS": 0.15554772086310478,
+      "max": 0.7327492535919614,
+      "unique_nodes": 34
+    },
+    "momentum_r_strict_exterior_free": {
+      "mass_RMS": 0.15554772086310478,
+      "max": 0.7327492535919614,
+      "unique_nodes": 34
+    },
+    "continuity_all_free": {
+      "mass_RMS": 1.4316834722469842,
+      "max": 2.7918945107689463,
+      "unique_nodes": 57
+    },
+    "continuity_strict_exterior_free": {
+      "mass_RMS": 1.4332284531801491,
+      "max": 2.7918945107689463,
+      "unique_nodes": 54
+    },
+    "pressure_poisson_all_free": {
+      "mass_RMS": 82.21620622114509,
+      "max": 462.7792596810524,
+      "unique_nodes": 57
+    },
+    "pressure_poisson_strict_exterior_free": {
+      "mass_RMS": 82.30470384985543,
+      "max": 462.7792596810524,
+      "unique_nodes": 54
+    },
+    "PLAN4_steady_volume_all_free": {
+      "mass_RMS": 4930.194302098563,
+      "max": 48617.8350022033,
+      "unique_nodes": 57
+    },
+    "PLAN4_steady_volume_strict_exterior_free": {
+      "mass_RMS": 4923.680941083519,
+      "max": 16632.477679092775,
+      "unique_nodes": 54
+    }
+  },
+  "X1_HN5_9R": {
+    "unique_cut_nodes": 153,
+    "momentum_z_all_free": {
+      "mass_RMS": 11.244891179554735,
+      "max": 111.48732461039515,
+      "unique_nodes": 34
+    },
+    "momentum_z_strict_exterior_free": {
+      "mass_RMS": 11.244891179554735,
+      "max": 111.48732461039515,
+      "unique_nodes": 34
+    },
+    "momentum_r_all_free": {
+      "mass_RMS": 7.205352702757917,
+      "max": 31.824172625863646,
+      "unique_nodes": 34
+    },
+    "momentum_r_strict_exterior_free": {
+      "mass_RMS": 7.205352702757917,
+      "max": 31.824172625863646,
+      "unique_nodes": 34
+    },
+    "continuity_all_free": {
+      "mass_RMS": 17.221103604141152,
+      "max": 52.86395456452579,
+      "unique_nodes": 57
+    },
+    "continuity_strict_exterior_free": {
+      "mass_RMS": 17.23756057457106,
+      "max": 52.86395456452579,
+      "unique_nodes": 54
+    },
+    "pressure_poisson_all_free": {
+      "mass_RMS": 42588.85762912908,
+      "max": 401836.94935847115,
+      "unique_nodes": 57
+    },
+    "pressure_poisson_strict_exterior_free": {
+      "mass_RMS": 42309.332816826005,
+      "max": 360739.3075536445,
+      "unique_nodes": 54
+    },
+    "PLAN4_steady_volume_all_free": {
+      "mass_RMS": 64666.81883662342,
+      "max": 1186821.911936701,
+      "unique_nodes": 57
+    },
+    "PLAN4_steady_volume_strict_exterior_free": {
+      "mass_RMS": 63047.62660374681,
+      "max": 359429.78726384515,
+      "unique_nodes": 54
+    }
+  },
+  "X2_HN5_divI": {
+    "unique_cut_nodes": 153,
+    "momentum_z_all_free": {
+      "mass_RMS": 11.58680319943689,
+      "max": 114.70806841145837,
+      "unique_nodes": 34
+    },
+    "momentum_z_strict_exterior_free": {
+      "mass_RMS": 11.58680319943689,
+      "max": 114.70806841145837,
+      "unique_nodes": 34
+    },
+    "momentum_r_all_free": {
+      "mass_RMS": 7.635376075342927,
+      "max": 34.98907666393341,
+      "unique_nodes": 34
+    },
+    "momentum_r_strict_exterior_free": {
+      "mass_RMS": 7.635376075342927,
+      "max": 34.98907666393341,
+      "unique_nodes": 34
+    },
+    "continuity_all_free": {
+      "mass_RMS": 17.910661484201103,
+      "max": 55.97413096115966,
+      "unique_nodes": 57
+    },
+    "continuity_strict_exterior_free": {
+      "mass_RMS": 17.927657886568127,
+      "max": 55.97413096115966,
+      "unique_nodes": 54
+    },
+    "pressure_poisson_all_free": {
+      "mass_RMS": 42588.85762912908,
+      "max": 401836.94935847115,
+      "unique_nodes": 57
+    },
+    "pressure_poisson_strict_exterior_free": {
+      "mass_RMS": 42309.332816826005,
+      "max": 360739.3075536445,
+      "unique_nodes": 54
+    },
+    "PLAN4_steady_volume_all_free": {
+      "mass_RMS": 62212.16461084344,
+      "max": 1107608.0722798018,
+      "unique_nodes": 57
+    },
+    "PLAN4_steady_volume_strict_exterior_free": {
+      "mass_RMS": 60613.3146218048,
+      "max": 342476.5322670698,
+      "unique_nodes": 54
+    }
+  }
+}

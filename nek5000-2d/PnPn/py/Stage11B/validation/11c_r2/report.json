@@ -1,0 +1,119 @@
+{
+  "scope": "11C: independent axisymmetric spherical annulus Navier\u2013Stokes BVP.\nDirichlet velocity at outer sphere; no-slip at particle; modal radial PDE.\nBF boundary mode is a diagnostic oracle only. Not a background SEM solver.\n",
+  "cases": {
+    "9R_R2.000000_N12": {
+      "wall_pressure_BF_relative": 0.01601356522152878,
+      "wall_traction_BF_relative": 0.014948733962137556,
+      "wall_shear_BF_relative": 0.01099131830141049,
+      "near_wall_BF_relative": 0.01070194659974602,
+      "wall_velocity_RMS": 2.536788835554037e-12,
+      "wall_velocity_max": 3.723874841953992e-12,
+      "near_wall_divergence_RMS_s_inv": 2.5091190561584505e-12,
+      "inner_wall_coeff": [
+        -275.66934188195535,
+        501.63518279685695,
+        523.7034124057228,
+        -137.4602758643734,
+        -232.0273948993348,
+        25.07210496284526,
+        11.407507913098916,
+        -0.27389097035240434,
+        16.60318535150415,
+        -1.001119251681474,
+        1.4275252266842209,
+        -0.1293126213083152,
+        -0.6686632473128861,
+        0.00268933007066881,
+        -0.004484575635134276,
+        -0.004406932184135269,
+        0.3607701181234089,
+        -0.013744331345832812,
+        0.07723583289393164,
+        -0.002487883839045115,
+        0.0566295233025292,
+        -0.0017414139358071306,
+        -0.010452622217256813,
+        0.00032388360942484367
+      ],
+      "outer_corrected_coeff": [
+        -275.67012783505834,
+        501.6354586023364,
+        523.7035682245395,
+        -137.46027543977962,
+        -232.0271242552109,
+        25.072070134396302,
+        11.407266457838372,
+        -0.273872031734004,
+        16.60323432744279,
+        -1.0011218766496213
+      ],
+      "inner_outer_matching_relative": 1.1239860179217499e-06,
+      "wall_coeff_change_vs_9R": 0.09677004871025324,
+      "ode": {
+        "relative_all": 1.6429953242492925e-13,
+        "max_all": 1.261923898709938e-11,
+        "max_interior": 1.261923898709938e-11
+      },
+      "homotopy_history": [
+        {
+          "eta": 0.125,
+          "relative": 4.580949364150862e-12,
+          "success": true,
+          "nfev": 62
+        },
+        {
+          "eta": 0.3125,
+          "relative": 3.313803005337913e-11,
+          "success": true,
+          "nfev": 88
+        },
+        {
+          "eta": 0.5625,
+          "relative": 7.630409041068709e-11,
+          "success": true,
+          "nfev": 104
+        },
+        {
+          "eta": 0.8125,
+          "relative": 2.8901559439167077e-10,
+          "success": true,
+          "nfev": 114
+        },
+        {
+          "eta": 1.0,
+          "relative": 1.255405838508395e-10,
+          "success": true,
+          "nfev": 117
+        }
+      ],
+      "homotopy_final_eta": 1.0,
+      "independent_full_PDE": {
+        "momentum_acceleration_RMS_m_s2": 0.47658797667474456,
+        "convection_acceleration_RMS_m_s2": 42.57659925511164,
+        "physical_divergence_RMS_s_inv": 3.8805230918094075e-11
+      },
+      "boundary": {
+        "removed_mean_radial_velocity": 0.0008031086220890438,
+        "boundary_velocity_truncation_RMS": 0.001301705555282249,
+        "boundary_velocity_RMS": 0.9475146374976888
+      },
+      "source_iterations": 1,
+      "source_residual": 1.2554058384678763e-10,
+      "history": [
+        1.2554058384678763e-10
+      ],
+      "test": {
+        "lamb_state_relative": 1.4351975196718546e-12,
+        "ode": {
+          "relative_all": 1.8379553922277226e-13,
+          "max_all": 2.927080799963733e-11,
+          "max_interior": 2.927080799963733e-11
+        }
+      },
+      "R": 2.0,
+      "N": 12,
+      "nr": 49
+    }
+  },
+  "production_ready": false
+}

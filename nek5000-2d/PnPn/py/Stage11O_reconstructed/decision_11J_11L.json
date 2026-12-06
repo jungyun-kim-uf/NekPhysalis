@@ -1,0 +1,164 @@
+{
+  "scope": "Local actual numerical studies, not global native Nek5000 CFD",
+  "source": "Stage11B_11E(2).zip archived E2 state; previous 11F-I files absent",
+  "selected_development_candidate": "J7_P10_L2_q16",
+  "comparison_high_order": "J8_P12_L2_q16",
+  "p8_all_overlap_gate": "FAIL",
+  "independent_HN16_closure_at_R": 1.028605793306394e-10,
+  "dense_overlap_max_velocity": 5.5567242753190296e-05,
+  "wall_pressure_traction_bounds": "triangle inequality from E2 reported BF errors; not direct BF comparison",
+  "patch_exterior_target": "not established; same-valid-mask conditional lower bound above target",
+  "transient_rates": {
+    "outer_velocity_relative": [
+      1.9141692900551215,
+      1.9681675741649423
+    ],
+    "outer_pressure_RMS": [
+      1.69943486448957,
+      1.8739364980391908
+    ],
+    "inner_velocity_RMS": [
+      1.9135183115286185,
+      1.9679892723154233
+    ],
+    "inner_pressure_RMS": [
+      1.681542549561105,
+      1.86701666251153
+    ]
+  },
+  "cold_start_local_overlap_gate": "FAIL at final sampled shells; short ramp is diagnostic only",
+  "native_mpi_link": "NOT performed; MPI compiler and actual native baseline source absent",
+  "native_outer_response": "NOT implemented or verified",
+  "production_ready": false,
+  "full_run_requested": false,
+  "attempts": {
+    "J0": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J1": {
+      "exit_code": 1,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "J2": {
+      "exit_code": -15,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "J3": {
+      "exit_code": 1,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "J4": {
+      "exit_code": -15,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "J5_P8_L2_q15": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J6_P8P7_L2_q15": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J7_P10_L2_q16": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J8_P12_L2_q16": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J9_P8P7_L2_q16": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J10_P8P6_GD_L2_q16": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "J11_P8P7_GD_L2_q16": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K1_dt01": {
+      "exit_code": 1,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "K2_dt005": {
+      "exit_code": 1,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "K3_dt0025": {
+      "exit_code": 1,
+      "completed_report": false,
+      "fortran_replay": false
+    },
+    "K4_mature_J7": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K5_Stokes_dt01": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K6_Stokes_dt005": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K7_Stokes_dt0025": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K8_NS_dt0004": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K9_perturb_J7": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "K10_cold_J7": {
+      "exit_code": 0,
+      "completed_report": true,
+      "fortran_replay": false
+    },
+    "L1_fortran": {
+      "exit_code": 0,
+      "completed_report": false,
+      "fortran_replay": true
+    },
+    "L2_fortran": {
+      "exit_code": 0,
+      "completed_report": false,
+      "fortran_replay": true
+    }
+  },
+  "failures": {
+    "J1,J3": "hybr fallback coordinate variable shadowing; fixed in new script; do not interpret as physics failure",
+    "J2,J4": "terminated intentionally to replace fallback with condensed tangent",
+    "K1,K2,K3": "explicit convection large step instability; K1 also had postprocessor weight variable error; v1 source preserved",
+    "K5,K6,K7": "unsteady Stokes controls, successful",
+    "K8": "unsteady manufactured NS at physical dt=2e-5; short run only",
+    "K10": "true BDF1 startup followed by BDF2, local ramped boundary; no blowup over 100 steps, but physical overlap still fails"
+  }
+}

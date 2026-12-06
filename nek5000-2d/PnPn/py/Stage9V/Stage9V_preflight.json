@@ -1,0 +1,593 @@
+{
+  "source_manifest_sha256": "e71a9b6017ee63c7661e4d9bc1aff822b48af03c757aebe168f6adcddc10a86d",
+  "source_inputs_verified": 166,
+  "baseline_binary_sha256": {
+    "20000": "a97a07c3d1d4edfec206658e455f558d9b3c77244b044b4b200353b21c50d387",
+    "40000": "7ee46adeaa3055c0e9fa103416cd04604f0794b1cd3976039b817ffadc99bd2a"
+  },
+  "fortran_compile": "gfortran -c, fixed form, default real/double 8, archived includes, PARALLEL.default; no MPI link",
+  "cases": {
+    "P8_R_DT10": {
+      "input_checksums": 167,
+      "unchanged_private_core_files": 151,
+      "configuration": {
+        "order": 8,
+        "dt": 1e-05,
+        "steps": 80000,
+        "ranks": 32,
+        "ccmt": false,
+        "quadrature": 16,
+        "beta": 0.005012562893380045,
+        "write_interval": 20000,
+        "milestones": [
+          1,
+          2,
+          3,
+          10,
+          25,
+          100,
+          2000,
+          5000,
+          10000,
+          20000,
+          40000,
+          60000,
+          80000
+        ],
+        "walltime": "1-12:00:00",
+        "final_time": 0.8,
+        "source_case": "exact archived 9R",
+        "formulation": "PNPN",
+        "pressure_order": 8,
+        "stage9m_mode": 2,
+        "pressure_treatment": "dynamic regular core continuation",
+        "exact_trace_constraint": false,
+        "status": "experimental_MPI_unvalidated",
+        "stage9n_variant": "P8_CORE_HARMONIC",
+        "active_hn": 5,
+        "stage9q_variant": "P8_HARMONIC_HN5",
+        "pressure_rhs": "unchanged 9R PLAN4",
+        "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+        "exterior_divergence_weight": 0.01,
+        "extraction_radius": 1.14,
+        "stage9v_variant": "P8_R_DT10",
+        "corrector": "none",
+        "relaxation_time_s": 0.001989983249468444,
+        "geometry_preflight": {
+          "unique_patch_velocity_cage_nodes": 23,
+          "unique_patch_pressure_cage_nodes": 21,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.0985226545872775
+          ],
+          "pressure_radius_min_max_a": [
+            0.9112782188918205,
+            0.9971406799396363
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "primary_convergence_eligible": true
+      },
+      "preflight": {
+        "geometry": {
+          "unique_patch_velocity_cage_nodes": 23,
+          "unique_patch_pressure_cage_nodes": 21,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.0985226545872775
+          ],
+          "pressure_radius_min_max_a": [
+            0.9112782188918205,
+            0.9971406799396363
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "fixed_coefficient_target": {
+          "Un_rms": 0.00011138929135051621,
+          "Ut_rms": 0.00035446993941375544,
+          "wall_strong_div_rms": 3.7453714980073736,
+          "exterior_cut_strong_div_rms": 14.838519061792748,
+          "max_abs_ghost": 0.7734195554211236,
+          "scope": "fixed-coefficient analytical target polynomial, not coupled CFD",
+          "Un_sample_max": 0.00043003666022037925,
+          "Ut_sample_max": 0.0016065747344512665
+        },
+        "scope": "9R frozen coefficients; not predicted coupled accuracy"
+      },
+      "usr_object_compile": {
+        "returncode": 0,
+        "bytes": 1316448
+      }
+    },
+    "P8_R_DT05": {
+      "input_checksums": 167,
+      "unchanged_private_core_files": 151,
+      "configuration": {
+        "order": 8,
+        "dt": 5e-06,
+        "steps": 160000,
+        "ranks": 32,
+        "ccmt": false,
+        "quadrature": 16,
+        "beta": 0.0025094300663188952,
+        "write_interval": 40000,
+        "milestones": [
+          1,
+          2,
+          3,
+          10,
+          25,
+          100,
+          4000,
+          10000,
+          20000,
+          40000,
+          80000,
+          120000,
+          160000
+        ],
+        "walltime": "1-12:00:00",
+        "final_time": 0.8,
+        "source_case": "exact archived 9R",
+        "formulation": "PNPN",
+        "pressure_order": 8,
+        "stage9m_mode": 2,
+        "pressure_treatment": "dynamic regular core continuation",
+        "exact_trace_constraint": false,
+        "status": "experimental_MPI_unvalidated",
+        "stage9n_variant": "P8_CORE_HARMONIC",
+        "active_hn": 5,
+        "stage9q_variant": "P8_HARMONIC_HN5",
+        "pressure_rhs": "unchanged 9R PLAN4",
+        "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+        "exterior_divergence_weight": 0.01,
+        "extraction_radius": 1.14,
+        "stage9v_variant": "P8_R_DT05",
+        "corrector": "none",
+        "relaxation_time_s": 0.0019899832494684436,
+        "geometry_preflight": {
+          "unique_patch_velocity_cage_nodes": 23,
+          "unique_patch_pressure_cage_nodes": 21,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.0985226545872775
+          ],
+          "pressure_radius_min_max_a": [
+            0.9112782188918205,
+            0.9971406799396363
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "primary_convergence_eligible": true
+      },
+      "preflight": {
+        "geometry": {
+          "unique_patch_velocity_cage_nodes": 23,
+          "unique_patch_pressure_cage_nodes": 21,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.0985226545872775
+          ],
+          "pressure_radius_min_max_a": [
+            0.9112782188918205,
+            0.9971406799396363
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "fixed_coefficient_target": {
+          "Un_rms": 0.0001113892913505145,
+          "Ut_rms": 0.00035446993941375447,
+          "wall_strong_div_rms": 3.745371498007359,
+          "exterior_cut_strong_div_rms": 14.838519061792743,
+          "max_abs_ghost": 0.7734195554211236,
+          "scope": "fixed-coefficient analytical target polynomial, not coupled CFD",
+          "Un_sample_max": 0.00043003666022038245,
+          "Ut_sample_max": 0.0016065747344512474
+        },
+        "scope": "9R frozen coefficients; not predicted coupled accuracy"
+      },
+      "usr_object_compile": {
+        "returncode": 0,
+        "bytes": 1316448
+      }
+    },
+    "P10_R_DT05": {
+      "input_checksums": 167,
+      "unchanged_private_core_files": 151,
+      "configuration": {
+        "order": 10,
+        "dt": 5e-06,
+        "steps": 160000,
+        "ranks": 32,
+        "ccmt": false,
+        "quadrature": 16,
+        "beta": 0.0025094300663188952,
+        "write_interval": 40000,
+        "milestones": [
+          1,
+          2,
+          3,
+          10,
+          25,
+          100,
+          4000,
+          10000,
+          20000,
+          40000,
+          80000,
+          120000,
+          160000
+        ],
+        "walltime": "1-12:00:00",
+        "final_time": 0.8,
+        "source_case": "exact archived 9R",
+        "formulation": "PNPN",
+        "pressure_order": 10,
+        "stage9m_mode": 2,
+        "pressure_treatment": "dynamic regular core continuation",
+        "exact_trace_constraint": false,
+        "status": "experimental_MPI_unvalidated",
+        "stage9n_variant": "P8_CORE_HARMONIC",
+        "active_hn": 5,
+        "stage9q_variant": "P8_HARMONIC_HN5",
+        "pressure_rhs": "unchanged 9R PLAN4",
+        "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+        "exterior_divergence_weight": 0.01,
+        "extraction_radius": 1.14,
+        "stage9v_variant": "P10_R_DT05",
+        "corrector": "none",
+        "relaxation_time_s": 0.0019899832494684436,
+        "geometry_preflight": {
+          "unique_patch_velocity_cage_nodes": 27,
+          "unique_patch_pressure_cage_nodes": 25,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.042528801195539
+          ],
+          "pressure_radius_min_max_a": [
+            0.9279596339355373,
+            0.9937873743974316
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "primary_convergence_eligible": true
+      },
+      "preflight": {
+        "geometry": {
+          "unique_patch_velocity_cage_nodes": 27,
+          "unique_patch_pressure_cage_nodes": 25,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.042528801195539
+          ],
+          "pressure_radius_min_max_a": [
+            0.9279596339355373,
+            0.9937873743974316
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "fixed_coefficient_target": {
+          "Un_rms": 6.085905095578182e-05,
+          "Ut_rms": 0.00046995261516770995,
+          "wall_strong_div_rms": 3.223094125134935,
+          "exterior_cut_strong_div_rms": 3.96410780373817,
+          "max_abs_ghost": 0.5879914273516202,
+          "scope": "fixed-coefficient analytical target polynomial, not coupled CFD",
+          "Un_sample_max": 0.00019587180058288587,
+          "Ut_sample_max": 0.001400732161989475
+        },
+        "scope": "9R frozen coefficients; not predicted coupled accuracy"
+      },
+      "usr_object_compile": {
+        "returncode": 0,
+        "bytes": 1330552
+      }
+    },
+    "P12_R_DT05": {
+      "input_checksums": 167,
+      "unchanged_private_core_files": 151,
+      "configuration": {
+        "order": 12,
+        "dt": 5e-06,
+        "steps": 160000,
+        "ranks": 32,
+        "ccmt": false,
+        "quadrature": 16,
+        "beta": 0.0025094300663188952,
+        "write_interval": 40000,
+        "milestones": [
+          1,
+          2,
+          3,
+          10,
+          25,
+          100,
+          4000,
+          10000,
+          20000,
+          40000,
+          80000,
+          120000,
+          160000
+        ],
+        "walltime": "1-12:00:00",
+        "final_time": 0.8,
+        "source_case": "exact archived 9R",
+        "formulation": "PNPN",
+        "pressure_order": 12,
+        "stage9m_mode": 2,
+        "pressure_treatment": "dynamic regular core continuation",
+        "exact_trace_constraint": false,
+        "status": "experimental_MPI_unvalidated",
+        "stage9n_variant": "P8_CORE_HARMONIC",
+        "active_hn": 5,
+        "stage9q_variant": "P8_HARMONIC_HN5",
+        "pressure_rhs": "unchanged 9R PLAN4",
+        "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+        "exterior_divergence_weight": 0.01,
+        "extraction_radius": 1.14,
+        "stage9v_variant": "P12_R_DT05",
+        "corrector": "none",
+        "relaxation_time_s": 0.0019899832494684436,
+        "geometry_preflight": {
+          "unique_patch_velocity_cage_nodes": 33,
+          "unique_patch_pressure_cage_nodes": 31,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.063578414410483
+          ],
+          "pressure_radius_min_max_a": [
+            0.9325628155060317,
+            0.9948653675457861
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "primary_convergence_eligible": true
+      },
+      "preflight": {
+        "geometry": {
+          "unique_patch_velocity_cage_nodes": 33,
+          "unique_patch_pressure_cage_nodes": 31,
+          "velocity_radius_min_max_a": [
+            1.0,
+            1.063578414410483
+          ],
+          "pressure_radius_min_max_a": [
+            0.9325628155060317,
+            0.9948653675457861
+          ],
+          "extraction_outside_cage": true,
+          "scope": "two cut elements, exact geometric classification; runtime masks remain authoritative"
+        },
+        "fixed_coefficient_target": {
+          "Un_rms": 6.366789386157781e-05,
+          "Ut_rms": 0.0002190187274409463,
+          "wall_strong_div_rms": 2.1420148286255563,
+          "exterior_cut_strong_div_rms": 10.621965195104547,
+          "max_abs_ghost": 0.4549471392110975,
+          "scope": "fixed-coefficient analytical target polynomial, not coupled CFD",
+          "Un_sample_max": 0.00019668117354868804,
+          "Ut_sample_max": 0.0009000694123806226
+        },
+        "scope": "9R frozen coefficients; not predicted coupled accuracy"
+      },
+      "usr_object_compile": {
+        "returncode": 0,
+        "bytes": 1352272
+      }
+    }
+  },
+  "baseline_pressure_harmonics": {
+    "SEM_minus_BF": {
+      "rms_Pa": 0.027050779871070137,
+      "relative_to_BF_pressure_rms": 0.1359975702099952,
+      "modes_1_to_12_Pa": [
+        -0.00657813223502548,
+        0.011218932118071583,
+        0.003511777350453703,
+        -0.020506206699448186,
+        6.675980175954895e-05,
+        0.0005057140748610175,
+        -0.0013905694439151177,
+        0.000254412670325332,
+        0.002223501911261417,
+        -0.0033711176138182695,
+        0.0010425496782609112,
+        0.0025377942755448477
+      ],
+      "n2_n4_energy_fraction": 0.7466660944967246
+    },
+    "SEM_minus_Lamb": {
+      "rms_Pa": 0.027380517572175175,
+      "relative_to_BF_pressure_rms": 0.1376553237524309,
+      "modes_1_to_12_Pa": [
+        0.0006077187761276371,
+        0.017217862478020818,
+        -0.003191465109216867,
+        -0.017595436432182674,
+        0.0009049223883694718,
+        0.0017258528567044053,
+        -0.0011875728695656613,
+        0.0004050886339808655,
+        0.0023450910423243833,
+        -0.003317037933285603,
+        0.0010531186052732775,
+        0.002534801190933707
+      ],
+      "n2_n4_energy_fraction": 0.8084034127283739
+    },
+    "Lamb_minus_BF": {
+      "rms_Pa": 0.01197090989839406,
+      "relative_to_BF_pressure_rms": 0.06018364968196268,
+      "modes_1_to_12_Pa": [
+        -0.007185851011153116,
+        -0.005998930359949238,
+        0.006703242459670569,
+        -0.0029107702672655153,
+        -0.0008381625866099238,
+        -0.0012201387818433895,
+        -0.00020299657434945644,
+        -0.00015067596365553348,
+        -0.00012158913106296627,
+        -5.407968053266777e-05,
+        -1.0568927012365712e-05,
+        2.9930846111406748e-06
+      ],
+      "n2_n4_energy_fraction": 0.31025063756498494
+    }
+  },
+  "baseline_trace": {
+    "20000": {
+      "scope": "frozen committed coefficient reference; geometric exterior includes cage; gauge-free pressure",
+      "pressure_core_s0": 0.91127821889182,
+      "native_unique_nodes": 153,
+      "interior_nodes": 96,
+      "shared_node_max_error": 0.0,
+      "velocity_model_RMS": {
+        "Un": 0.00011138097938259696,
+        "Ut": 0.00035443640031800966
+      },
+      "velocity_interior_discrepancy_RMS": {
+        "Un": 1.6221835086224725e-10,
+        "Ut": 1.8223638651102316e-09
+      },
+      "velocity_exterior_discrepancy_RMS": {
+        "Un": 0.0007379756689850708,
+        "Ut": 0.0007202212900241533
+      },
+      "actual_velocity_RMS": {
+        "Un": 0.0007520550279807082,
+        "Ut": 0.0007695926621821401
+      },
+      "velocity_trace_closure_max": 1.3633300217918976e-15,
+      "pressure_representation_RMS": 0.0032222551311364665,
+      "pressure_interior_discrepancy_RMS": 7.160618224329213e-09,
+      "pressure_exterior_discrepancy_RMS": 0.026839652215465915,
+      "actual_pressure_minus_Lamb_RMS": 0.027380517572175175,
+      "pressure_trace_closure_max": 1.016547956922409e-15,
+      "pressure_mode_SEM_minus_Lamb": [
+        0.0006077187761276449,
+        0.017217862478020884,
+        -0.0031914651092168527,
+        -0.01759543643218258,
+        0.0009049223883694935,
+        0.0017258528567044844,
+        -0.0011875728695656378,
+        0.0004050886339809828,
+        0.0023450910423244136,
+        -0.003317037933285498,
+        0.0010531186052733124,
+        0.0025348011909338574
+      ],
+      "pressure_mode_model_minus_Lamb": [
+        -0.0006352197987728352,
+        0.001259503540864449,
+        -0.0007607437612945574,
+        0.00048188279345218643,
+        9.1658406881788e-05,
+        -0.0008470645891352878,
+        0.000561691061564722,
+        -0.00035428494026564,
+        0.0005114166344410963,
+        -0.0007823151770944942,
+        0.0003936526100407834,
+        -0.00026014333479071225
+      ],
+      "pressure_mode_exterior_discrepancy": [
+        0.0012429334250155365,
+        0.015958362658220135,
+        -0.0024307200396360596,
+        -0.01807731893878548,
+        0.0008132653020630556,
+        0.002572915981818583,
+        -0.0017492644284260173,
+        0.0007593735084204679,
+        0.0018336744700891494,
+        -0.002534722117215976,
+        0.0006594657493313478,
+        0.0027949448705065875
+      ],
+      "note": "RMS terms are not additive; use signed field decomposition."
+    },
+    "40000": {
+      "scope": "frozen committed coefficient reference; geometric exterior includes cage; gauge-free pressure",
+      "pressure_core_s0": 0.91127821889182,
+      "native_unique_nodes": 153,
+      "interior_nodes": 96,
+      "shared_node_max_error": 0.0,
+      "velocity_model_RMS": {
+        "Un": 0.00011138929135051508,
+        "Ut": 0.00035446993941374894
+      },
+      "velocity_interior_discrepancy_RMS": {
+        "Un": 1.6749988166487456e-11,
+        "Ut": 1.6879239359841177e-10
+      },
+      "velocity_exterior_discrepancy_RMS": {
+        "Un": 0.0007424700869446056,
+        "Ut": 0.000722711251194345
+      },
+      "actual_velocity_RMS": {
+        "Un": 0.0007565524946855945,
+        "Ut": 0.0007715317552775417
+      },
+      "velocity_trace_closure_max": 1.2140895927492679e-15,
+      "pressure_representation_RMS": 0.0032222793034157875,
+      "pressure_interior_discrepancy_RMS": 2.2884497020721836e-09,
+      "pressure_exterior_discrepancy_RMS": 0.02703901858452139,
+      "actual_pressure_minus_Lamb_RMS": 0.02757763771469024,
+      "pressure_trace_closure_max": 6.83481049534862e-16,
+      "pressure_mode_SEM_minus_Lamb": [
+        0.0006072602019151722,
+        0.017321154184852167,
+        -0.003187436693646422,
+        -0.01775684429228586,
+        0.0009021441261662811,
+        0.001731125783342349,
+        -0.0011848450487721022,
+        0.0004081700754058502,
+        0.0023440428965161315,
+        -0.0033167798062680603,
+        0.0010521978554789905,
+        0.0025557320141614227
+      ],
+      "pressure_mode_model_minus_Lamb": [
+        -0.0006352786030682639,
+        0.0012595585341582986,
+        -0.000760667119649265,
+        0.0004817544328317672,
+        9.15397458962075e-05,
+        -0.0008471383710257109,
+        0.0005616965331537861,
+        -0.00035414817394783176,
+        0.0005115575830021953,
+        -0.0007823058217952221,
+        0.0003935272170939001,
+        -0.00026021833038291183
+      ],
+      "pressure_mode_exterior_discrepancy": [
+        0.0012425368563851362,
+        0.016061595813572048,
+        -0.002426769291041471,
+        -0.018238598343285704,
+        0.0008106053876640162,
+        0.002578264080398278,
+        -0.001746541585996575,
+        0.0007623181775147569,
+        0.0018324851798935463,
+        -0.002534473914030461,
+        0.0006586704798462637,
+        0.002815950319795355
+      ],
+      "note": "RMS terms are not additive; use signed field decomposition."
+    }
+  },
+  "runtime": "not tested"
+}

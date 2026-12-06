@@ -1,0 +1,11 @@
+{
+  "GL24_GL32_actual_coeff_relative_difference": 5.3564431625141235e-14,
+  "poly_force_FD_relative": 1.4990092652291927e-08,
+  "poly_FD_divergence_max_dimensionless": 4.047291390918417e-10,
+  "local_full_suite_exit": 0,
+  "local_audit": "pass (physical gate fails)",
+  "global_MPI": "not implemented",
+  "threads_local": 8,
+  "syntax": "PASS",
+  "mock_submission": "PASS one independent 32-core job"
+}

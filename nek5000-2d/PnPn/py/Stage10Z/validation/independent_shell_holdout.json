@@ -1,0 +1,14 @@
+{
+  "trace": {
+    "normal_RMS": 0.004987173267992931,
+    "tangential_RMS": 0.003958541677696002
+  },
+  "mortar": {
+    "normal_RMS": 0.007203904271883902,
+    "tangential_RMS": 0.011166457398621144
+  },
+  "traction": {
+    "normal_RMS": 0.006550304513140389,
+    "tangential_RMS": 0.008755392126520494
+  }
+}

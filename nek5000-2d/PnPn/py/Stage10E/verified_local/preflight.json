@@ -1,0 +1,208 @@
+{
+  "scope": "Stage10E: coefficient-linear interior target map design, not a CFD solver.\nFive independent designs, identical P8 masks, exact exterior Lamb values.\nTrain on 10 unit modes only; evaluate independent mixtures and actual frozen fields.\nNever modify original fields, source files, or production equations.\n",
+  "audit": {
+    "checked_manifest_files": [
+      "ACTIVE_CORE_BK/core/plan4.f",
+      "QH_CORE_PROVENANCE.json",
+      "QH_N13_REFERENCE.dat",
+      "QH_READY",
+      "QH_RULE.dat",
+      "SIZE",
+      "set.par",
+      "set.slurm",
+      "set.usr",
+      "td_manufactured.dat"
+    ],
+    "raw_rows": [
+      18144,
+      22
+    ],
+    "rank_files": 32,
+    "max_raw_vs_npz": 0.0,
+    "assembly_max_absolute_inner": 0.0,
+    "mass_relative_inner": 7.425574320745812e-15,
+    "max_native_action_relative": 1.151394920762333e-10,
+    "linear_control_relative": [
+      1.0703670333607256e-15,
+      6.188940537291386e-16
+    ],
+    "basis_superposition_relative": [
+      2.5664286583077007e-16,
+      2.567038434806448e-16
+    ],
+    "probe_action_relative": [
+      [
+        1.426181050949757e-13,
+        3.906454499092172e-12
+      ],
+      [
+        2.8434106807822166e-14,
+        1.3919258032788455e-12
+      ],
+      [
+        2.73791732663759e-13,
+        5.808639319120731e-12
+      ],
+      [
+        2.3169488199503205e-14,
+        1.4226132700088594e-12
+      ],
+      [
+        5.241894654257135e-13,
+        7.22809425110865e-12
+      ],
+      [
+        4.4463850484192595e-14,
+        1.554286228367485e-12
+      ],
+      [
+        6.874461521870565e-13,
+        6.397692876640056e-12
+      ],
+      [
+        8.655946656321976e-14,
+        1.5376515176747342e-12
+      ],
+      [
+        1.1946597946898306e-12,
+        1.122923273424866e-11
+      ],
+      [
+        1.434992802372637e-13,
+        2.2267633552470793e-12
+      ],
+      [
+        2.947262944252397e-14,
+        1.3909001389002788e-12
+      ],
+      [
+        5.091929283084398e-13,
+        6.75874477072079e-12
+      ],
+      [
+        4.2186048106568394e-12,
+        1.151394920762333e-10
+      ],
+      [
+        7.374879914158437e-13,
+        3.2798928664715685e-11
+      ],
+      [
+        3.6483003740018534e-12,
+        7.741533719461288e-11
+      ],
+      [
+        2.6377970482170545e-13,
+        1.6834377567418866e-11
+      ],
+      [
+        5.299507752697034e-12,
+        7.30758092416513e-11
+      ],
+      [
+        4.193539827044049e-13,
+        1.4566172585617373e-11
+      ],
+      [
+        5.586999163056813e-12,
+        5.200246602586194e-11
+      ],
+      [
+        6.684621539053382e-13,
+        1.1941021925335965e-11
+      ],
+      [
+        9.837602707517399e-12,
+        9.247255201298586e-11
+      ],
+      [
+        1.1457684872906633e-12,
+        1.7780075245579374e-11
+      ],
+      [
+        7.601812103175105e-13,
+        3.2775997287902104e-11
+      ],
+      [
+        6.011552882124876e-12,
+        7.979400762071361e-11
+      ],
+      [
+        1.784108858350957e-14,
+        4.907029954805439e-13
+      ],
+      [
+        1.7750584268473744e-14,
+        4.907055943750535e-13
+      ],
+      [
+        7.712320384506458e-15,
+        1.4497861873701064e-13
+      ],
+      [
+        7.82685403948044e-15,
+        1.0700808448681501e-13
+      ]
+    ],
+    "source_npz_sha256": "80e8bab280a08730388cb6a52f26f2d81eb8f010c23465260a4daf532e2789a9",
+    "source_audit_sha256": "0d23858d19230d0cf3d01f4b42ba3ce8a6e697e4232c138e7525e32a6ebb842e"
+  },
+  "steps": 0,
+  "cores_per_case": 32,
+  "cases": [
+    "E1_U_ONLY",
+    "E2_P_CORE",
+    "E3_UP_CORE",
+    "E4_UP_ALL",
+    "E5_UP_SOLVED"
+  ],
+  "ghost_components": 128,
+  "pressure_core_nodes": 75,
+  "pressure_cage_nodes": 21,
+  "independent_pressure_cage_directions": 20,
+  "free_p": 400,
+  "free_u": 740,
+  "velocity_budget": 0.25,
+  "pressure_budget": 1.0,
+  "cap_relative_slack": 1e-06,
+  "training_metrics": [
+    "Un",
+    "Ut",
+    "wall_p",
+    "wall_pn",
+    "shear",
+    "normal_traction",
+    "wall_div",
+    "extract",
+    "OPDIV",
+    "CDTP",
+    "physical_div",
+    "volume_velocity"
+  ],
+  "primary_objective": [
+    "OPDIV",
+    "CDTP",
+    "physical_div",
+    "wall_pn",
+    "Un",
+    "Ut",
+    "extract"
+  ],
+  "response_closures": {
+    "steady_baseline": {
+      "pressure_closure": 3.7563091047224575e-16,
+      "momentum_closure": 4.654185054496066e-16
+    },
+    "steady_increments": {
+      "pressure_closure": 5.656381311102028e-16,
+      "momentum_closure": 2.632035964446643e-15
+    },
+    "BDF2_increments": {
+      "pressure_closure": 5.656381311102028e-16,
+      "momentum_closure": 2.3996503194253965e-16
+    }
+  },
+  "training": "100 times each independent coefficient; no mature snapshots or BF in fit",
+  "evaluation": "10 unit probes, classical, actual HN5 combination, 18 deterministic synthetic mixed coefficients, 2 actual mature snapshots",
+  "bf_sha256": "f3933c8b72049911f363d11503294f50b21b5ea7ef419cfc9f1e7be976fd1350"
+}

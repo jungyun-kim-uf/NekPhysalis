@@ -1,0 +1,323 @@
+{
+  "scope": "Actual raw global SEM fields; BF comparison only t=0.4; compare against matched M0; no automatic production promotion.",
+  "cases": {
+    "M0_CONTROL": {
+      "case": "M0_CONTROL",
+      "complete": true,
+      "checkpoints": {
+        "10000": {
+          "Un_rms": 0.0007293730945844975,
+          "Ut_rms": 0.0007463059919271692,
+          "vector_rms": 0.0010435313817466927,
+          "mean_Un": -0.0002347760275193342,
+          "div_rms": 6.638211889170278,
+          "pressure_mismatch_rms": 0.0265134782218,
+          "shear_mismatch_rms": 0.0012869849559910846,
+          "normal_traction_mismatch_rms": 0.02696617380654897,
+          "traction_vector_mismatch_rms": 0.026996867596851954,
+          "pressure_relative_RMS": 0.13776584332384056,
+          "shear_relative_RMS": 0.012041358554033852,
+          "traction_relative_RMS": 0.12263495342703223,
+          "net_flux_m3_s": -7.375706432937356e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5306350623355678,
+            "Cd_viscous": 0.5437708619801471,
+            "Cd": 1.074405924315715
+          },
+          "Un_sample_max": 0.004743736068086011,
+          "Ut_sample_max": 0.002176382648091912,
+          "Un_peak_theta_deg": 178.325,
+          "Ut_peak_theta_deg": 127.4375,
+          "legacy_exterior_div_rms": 0.2773103631602599,
+          "near_wall_div_rms": 14.92669656917884,
+          "extraction_shell_div_rms": 13.963266479113942,
+          "physical_wall_compat_Pa_m": 276.5533425149372,
+          "mean_normal_pressure_gradient_Pa_m": -212.4856105941783,
+          "physical_patch_divergence_RMS_s_inv": 5.820611489631566,
+          "physical_weak_projected_native_mass_RMS_s_inv": 1.9639495805739586,
+          "physical_zero_wall_flux_test_RMS_s_inv": 1.9311680623823841,
+          "hybrid_zero_wall_flux_test_RMS_s_inv": 1.8802841069009615,
+          "native_CDTP_patch_test_RMS_s_inv": 2.3027561508272965,
+          "step": 10000,
+          "time": 0.2,
+          "file_sha256": "d4214a64ab24445c89d5718237a42a6413ffcb6cda94416053b96cc624f955b1"
+        },
+        "20000": {
+          "Un_rms": 0.0007520550279807125,
+          "Ut_rms": 0.000769592662182146,
+          "vector_rms": 0.0010760388611921379,
+          "mean_Un": -0.00024214517653926837,
+          "div_rms": 6.816648809573275,
+          "pressure_mismatch_rms": 0.027380517572175175,
+          "shear_mismatch_rms": 0.00130882172487588,
+          "normal_traction_mismatch_rms": 0.027846789464744254,
+          "traction_vector_mismatch_rms": 0.027877530338989834,
+          "pressure_relative_RMS": 0.13913826765648332,
+          "shear_relative_RMS": 0.012032870305808015,
+          "traction_relative_RMS": 0.12398476386565509,
+          "net_flux_m3_s": -7.607215077179692e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5423429490264499,
+            "Cd_viscous": 0.5532346351928809,
+            "Cd": 1.0955775842193307
+          },
+          "Un_sample_max": 0.0048445077134365066,
+          "Ut_sample_max": 0.002279892401460504,
+          "Un_peak_theta_deg": 178.325,
+          "Ut_peak_theta_deg": 127.4375,
+          "legacy_exterior_div_rms": 0.2859536580106182,
+          "near_wall_div_rms": 15.29914252384241,
+          "extraction_shell_div_rms": 14.192052775469062,
+          "physical_wall_compat_Pa_m": 286.2059464051794,
+          "mean_normal_pressure_gradient_Pa_m": -220.0149859926823,
+          "physical_patch_divergence_RMS_s_inv": 5.942384553311307,
+          "physical_weak_projected_native_mass_RMS_s_inv": 2.023545979455788,
+          "physical_zero_wall_flux_test_RMS_s_inv": 1.9892216243717449,
+          "hybrid_zero_wall_flux_test_RMS_s_inv": 1.9380426388454934,
+          "native_CDTP_patch_test_RMS_s_inv": 2.364388972906575,
+          "step": 20000,
+          "time": 0.4000000000001,
+          "file_sha256": "a97a07c3d1d4edfec206658e455f558d9b3c77244b044b4b200353b21c50d387",
+          "BF": {
+            "volume_velocity": {
+              "legacy_exterior": {
+                "count": 4634,
+                "requested": 4634,
+                "complete": true,
+                "axial_rms": 0.0025463298549210566,
+                "radial_rms": 0.0008550370615786167,
+                "vector_rms": 0.0026860536306513474,
+                "reference_vector_rms": 0.9839988415506722,
+                "relative_vector_rms": 0.002729732513118031
+              },
+              "near_wall_1p001_1p14": {
+                "count": 3072,
+                "requested": 3072,
+                "complete": true,
+                "axial_rms": 0.009501916664692347,
+                "radial_rms": 0.004662598537694295,
+                "vector_rms": 0.010584245151472405,
+                "reference_vector_rms": 0.3588705154111737,
+                "relative_vector_rms": 0.029493214674784777
+              },
+              "extraction_shell_1p14_1p3": {
+                "count": 3072,
+                "requested": 3072,
+                "complete": true,
+                "axial_rms": 0.011591084286222941,
+                "radial_rms": 0.00506152669587239,
+                "vector_rms": 0.012648015157460606,
+                "reference_vector_rms": 0.6942380159666018,
+                "relative_vector_rms": 0.0182185574206139
+              },
+              "near_field_1p3_3": {
+                "count": 736,
+                "requested": 736,
+                "complete": true,
+                "axial_rms": 0.005076277377655218,
+                "radial_rms": 0.002460757251405627,
+                "vector_rms": 0.00564126920694621,
+                "reference_vector_rms": 0.9573155690575951,
+                "relative_vector_rms": 0.005892800022566868
+              },
+              "wake": {
+                "count": 927,
+                "requested": 927,
+                "complete": true,
+                "axial_rms": 0.007151084154120308,
+                "radial_rms": 0.0005842265168939954,
+                "vector_rms": 0.007174909421194991,
+                "reference_vector_rms": 0.8193806392770389,
+                "relative_vector_rms": 0.008756503482344424
+              },
+              "far_field": {
+                "count": 2971,
+                "requested": 2971,
+                "complete": true,
+                "axial_rms": 0.0004243902984816463,
+                "radial_rms": 0.00044896409371681935,
+                "vector_rms": 0.0006177992253898557,
+                "reference_vector_rms": 1.0010145291614758,
+                "relative_vector_rms": 0.0006171730852971437
+              }
+            },
+            "wall_pressure_RMS": 0.027050779871070137,
+            "wall_shear_RMS": 0.0046755580464241855,
+            "wall_normal_traction_RMS": 0.02751801192460357,
+            "wall_traction_vector_RMS": 0.027912395513966664,
+            "BF_wall_Un_RMS": 0.0,
+            "BF_wall_Ut_RMS": 0.0,
+            "pressure_relative_RMS": 0.1359975702099952,
+            "shear_relative_RMS": 0.04150608404391496,
+            "normal_traction_relative_RMS": 0.1383468188548551,
+            "traction_vector_relative_RMS": 0.12210718939292345
+          }
+        },
+        "30000": {
+          "Un_rms": 0.0007549818808128921,
+          "Ut_rms": 0.0007708674583144496,
+          "vector_rms": 0.0010789968853726834,
+          "mean_Un": -0.00024322070256289788,
+          "div_rms": 6.831750197326052,
+          "pressure_mismatch_rms": 0.027509036443017262,
+          "shear_mismatch_rms": 0.0013093291181290128,
+          "normal_traction_mismatch_rms": 0.02797661177904206,
+          "traction_vector_mismatch_rms": 0.02800723387581886,
+          "pressure_relative_RMS": 0.13976857014077199,
+          "shear_relative_RMS": 0.012036542013808634,
+          "traction_relative_RMS": 0.12454366075584429,
+          "net_flux_m3_s": -7.641003723725482e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5424743131107275,
+            "Cd_viscous": 0.5532863354996798,
+            "Cd": 1.0957606486104072
+          },
+          "Un_sample_max": 0.00485469564363941,
+          "Ut_sample_max": 0.002282788074593158,
+          "Un_peak_theta_deg": 178.325,
+          "Ut_peak_theta_deg": 127.4375,
+          "legacy_exterior_div_rms": 0.2870146946997834,
+          "near_wall_div_rms": 15.34138397439134,
+          "extraction_shell_div_rms": 14.197374180139015,
+          "physical_wall_compat_Pa_m": 287.76929312970327,
+          "mean_normal_pressure_gradient_Pa_m": -221.25059578770185,
+          "physical_patch_divergence_RMS_s_inv": 5.951738943522156,
+          "physical_weak_projected_native_mass_RMS_s_inv": 2.031962623187653,
+          "physical_zero_wall_flux_test_RMS_s_inv": 1.9974452558399431,
+          "hybrid_zero_wall_flux_test_RMS_s_inv": 1.9464254369579714,
+          "native_CDTP_patch_test_RMS_s_inv": 2.372036911608248,
+          "step": 30000,
+          "time": 0.6000000000003,
+          "file_sha256": "c1f6debe756f17e441ebeaaabd9a769677e566d932667f4640ba859a85efc156"
+        },
+        "40000": {
+          "Un_rms": 0.0007565524946856006,
+          "Ut_rms": 0.0007715317552775286,
+          "vector_rms": 0.0010805706486003725,
+          "mean_Un": -0.0002438003892710934,
+          "div_rms": 6.839650388167541,
+          "pressure_mismatch_rms": 0.027577637714690236,
+          "shear_mismatch_rms": 0.0013095587876122607,
+          "normal_traction_mismatch_rms": 0.028045903475302166,
+          "traction_vector_mismatch_rms": 0.028076460709358982,
+          "pressure_relative_RMS": 0.14011687524070487,
+          "shear_relative_RMS": 0.012038948585611161,
+          "traction_relative_RMS": 0.12485204994755418,
+          "net_flux_m3_s": -7.65921511876399e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5424890478777726,
+            "Cd_viscous": 0.5532633732043573,
+            "Cd": 1.09575242108213
+          },
+          "Un_sample_max": 0.004860228975708507,
+          "Ut_sample_max": 0.002283886603041204,
+          "Un_peak_theta_deg": 178.325,
+          "Ut_peak_theta_deg": 127.4375,
+          "legacy_exterior_div_rms": 0.28758257345756144,
+          "near_wall_div_rms": 15.363925658082382,
+          "extraction_shell_div_rms": 14.199897920675665,
+          "physical_wall_compat_Pa_m": 288.60580906095396,
+          "mean_normal_pressure_gradient_Pa_m": -221.9122838383465,
+          "physical_patch_divergence_RMS_s_inv": 5.956668532656721,
+          "physical_weak_projected_native_mass_RMS_s_inv": 2.036482479156683,
+          "physical_zero_wall_flux_test_RMS_s_inv": 2.001862799307906,
+          "hybrid_zero_wall_flux_test_RMS_s_inv": 1.950930759398186,
+          "native_CDTP_patch_test_RMS_s_inv": 2.3761377632876313,
+          "step": 40000,
+          "time": 0.8000000000005,
+          "file_sha256": "7ee46adeaa3055c0e9fa103416cd04604f0794b1cd3976039b817ffadc99bd2a"
+        }
+      },
+      "input_manifest_verified": true,
+      "rank32": true,
+      "normal_termination": true,
+      "coefficient_steps": 40000,
+      "coefficient_recurrence_rel": 8.749095163266216e-17,
+      "original_beta_max_error": 0.0,
+      "final_extraction_rel": 1.973985583310951e-06,
+      "sm_pressure_history.dat": {
+        "rows": 40000,
+        "all_finite": true,
+        "expected_columns": true,
+        "max_abs": [
+          40000.0,
+          2.0,
+          0.8000000000005185,
+          9.999979146318006e-07,
+          26.6975141858345,
+          0.0,
+          9.999999999999999e-06
+        ],
+        "residual_gate": true
+      },
+      "sm_pressure_cage_history.dat": {
+        "rows": 40000,
+        "all_finite": true,
+        "expected_columns": true,
+        "max_abs": [
+          40000.0,
+          2.0,
+          0.8000000000005185,
+          1.606541813031317e-17,
+          6.591949208711867e-17,
+          0.03312757462386178,
+          1.0
+        ]
+      },
+      "sm_velocity_history.dat": {
+        "rows": 40000,
+        "all_finite": true,
+        "expected_columns": true,
+        "max_abs": [
+          40000.0,
+          0.8000000000005185,
+          0.0
+        ]
+      },
+      "sm_core_history.dat": {
+        "rows": 40000,
+        "all_finite": true,
+        "expected_columns": true,
+        "max_abs": [
+          40000.0,
+          0.8000000000005185,
+          6.591949208711867e-17,
+          82.0,
+          980.0912381742789
+        ]
+      },
+      "CFL_max": 0.15551883942289,
+      "valid_completed_run": true
+    },
+    "M2_PAIRED_GRAD": {
+      "case": "M2_PAIRED_GRAD",
+      "complete": false,
+      "checkpoints": {},
+      "error": "case missing"
+    },
+    "M3_IMPLICIT_VISC": {
+      "case": "M3_IMPLICIT_VISC",
+      "complete": false,
+      "checkpoints": {},
+      "error": "case missing"
+    },
+    "M4_HELMHOLTZ_PRED": {
+      "case": "M4_HELMHOLTZ_PRED",
+      "complete": false,
+      "checkpoints": {},
+      "error": "case missing"
+    },
+    "M5_ANALYTIC_DEFECT": {
+      "case": "M5_ANALYTIC_DEFECT",
+      "complete": false,
+      "checkpoints": {},
+      "error": "case missing"
+    }
+  },
+  "matched_control": {
+    "M2_PAIRED_GRAD": {},
+    "M3_IMPLICIT_VISC": {},
+    "M4_HELMHOLTZ_PRED": {},
+    "M5_ANALYTIC_DEFECT": {}
+  }
+}

@@ -1,0 +1,1 @@
+a673dc1df4f3fe7759d7e869df4b0f9faa8b18b84f26853e906b5995cfae63ad  candidate_map.npz

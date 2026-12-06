@@ -1,0 +1,180 @@
+{
+  "scope": "actual archived 9R/9S audit and source review; no new MPI run",
+  "baseline_manifest_sha256": "e71a9b6017ee63c7661e4d9bc1aff822b48af03c757aebe168f6adcddc10a86d",
+  "manifest_inputs_verified": 166,
+  "geometry_native_local_interior_nodes": 104,
+  "geometry_cut_elements": 2,
+  "interior_s_over_a_range": [
+    0.0,
+    0.9763393129669458
+  ],
+  "smooth_weight_range": [
+    0.0,
+    0.9983470075028191
+  ],
+  "baseline_sample_reproduction_max_abs": {
+    "20000": {
+      "data": 1.978150976356119e-11,
+      "wall": 1.9895196601282805e-12
+    },
+    "40000": {
+      "data": 1.9738877199415583e-11,
+      "wall": 2.0463630789890885e-12
+    }
+  },
+  "baseline_BF_comparison_recomputed": {
+    "volume_velocity": {
+      "legacy_exterior": {
+        "count": 4634,
+        "requested": 4634,
+        "complete": true,
+        "axial_rms": 0.0025463298549210575,
+        "radial_rms": 0.0008550370615786168,
+        "vector_rms": 0.0026860536306513483,
+        "reference_vector_rms": 0.9839988415506722,
+        "relative_vector_rms": 0.002729732513118032
+      },
+      "near_wall_1p001_1p14": {
+        "count": 3072,
+        "requested": 3072,
+        "complete": true,
+        "axial_rms": 0.009501916664692349,
+        "radial_rms": 0.004662598537694292,
+        "vector_rms": 0.010584245151472407,
+        "reference_vector_rms": 0.3588705154111737,
+        "relative_vector_rms": 0.02949321467478478
+      },
+      "extraction_shell_1p14_1p3": {
+        "count": 3072,
+        "requested": 3072,
+        "complete": true,
+        "axial_rms": 0.011591084286222946,
+        "radial_rms": 0.005061526695872392,
+        "vector_rms": 0.012648015157460614,
+        "reference_vector_rms": 0.6942380159666018,
+        "relative_vector_rms": 0.01821855742061391
+      },
+      "near_field_1p3_3": {
+        "count": 736,
+        "requested": 736,
+        "complete": true,
+        "axial_rms": 0.005076277377655214,
+        "radial_rms": 0.002460757251405627,
+        "vector_rms": 0.005641269206946206,
+        "reference_vector_rms": 0.9573155690575951,
+        "relative_vector_rms": 0.005892800022566863
+      },
+      "wake": {
+        "count": 927,
+        "requested": 927,
+        "complete": true,
+        "axial_rms": 0.00715108415412031,
+        "radial_rms": 0.0005842265168939964,
+        "vector_rms": 0.007174909421194994,
+        "reference_vector_rms": 0.8193806392770389,
+        "relative_vector_rms": 0.008756503482344427
+      },
+      "far_field": {
+        "count": 2971,
+        "requested": 2971,
+        "complete": true,
+        "axial_rms": 0.00042439029848165396,
+        "radial_rms": 0.00044896409371681945,
+        "vector_rms": 0.0006177992253898611,
+        "reference_vector_rms": 1.0010145291614758,
+        "relative_vector_rms": 0.0006171730852971492
+      }
+    },
+    "BF_wall_Un_RMS": 0.0,
+    "BF_wall_Ut_RMS": 0.0,
+    "wall_pressure_RMS": 0.027050779871070137,
+    "pressure_relative_RMS": 0.1359975702099952,
+    "wall_shear_RMS": 0.004675558046424189,
+    "shear_relative_RMS": 0.041506084043914995,
+    "wall_normal_traction_RMS": 0.027518011924603566,
+    "normal_traction_relative_RMS": 0.13834681885485509,
+    "wall_traction_vector_RMS": 0.02791239551396666,
+    "traction_vector_relative_RMS": 0.12210718939292343,
+    "raw_Cd": {
+      "Cd_pressure": 0.5423429490264497,
+      "Cd_viscous": 0.553234635192881,
+      "Cd": 1.0955775842193307
+    },
+    "raw_Cd_relative_error_vs_stored_BF": {
+      "Cd_pressure": 0.059351083051369005,
+      "Cd_viscous": -0.040547845456000035,
+      "Cd": 0.0064347947515360085
+    }
+  },
+  "9R_final": {
+    "Un_rms": 0.0007565524946856002,
+    "Ut_rms": 0.0007715317552775392,
+    "vector_rms": 0.0010805706486003799,
+    "Un_sample_max": 0.004860228975708518,
+    "Ut_sample_max": 0.0022838866030414104,
+    "net_flux_m3_s": -7.659215118763947e-08,
+    "div_rms": 6.839650388167531,
+    "legacy_exterior_div_rms": 0.287582573457563
+  },
+  "9S_final": {
+    "Un_rms": 0.0007582764115282919,
+    "Ut_rms": 0.0008433218205484105,
+    "vector_rms": 0.0011340964726571144,
+    "Un_sample_max": 0.004975477731616326,
+    "Ut_sample_max": 0.002160886206844028,
+    "net_flux_m3_s": -8.080480603371241e-08,
+    "div_rms": 6.983598989187273,
+    "legacy_exterior_div_rms": 0.2870994291037911
+  },
+  "9R_BF_summary": {
+    "pressure_relative_RMS": 0.13599757020999523,
+    "shear_relative_RMS": 0.04150608404391504,
+    "normal_traction_relative_RMS": 0.1383468188548551,
+    "traction_vector_relative_RMS": 0.12210718939292345,
+    "raw_Cd": {
+      "Cd_pressure": 0.5423429490264499,
+      "Cd_viscous": 0.5532346351928807,
+      "Cd": 1.0955775842193307
+    }
+  },
+  "9S_BF_summary": {
+    "pressure_relative_RMS": 0.1411897321440398,
+    "shear_relative_RMS": 0.04083551463323865,
+    "normal_traction_relative_RMS": 0.14379578003667318,
+    "traction_vector_relative_RMS": 0.12673118270073438,
+    "raw_Cd": {
+      "Cd_pressure": 0.5372894257084118,
+      "Cd_viscous": 0.5526384111422554,
+      "Cd": 1.0899278368506673
+    }
+  },
+  "compile_results": {
+    "P8_T_BDF_EXPLICIT": {
+      "usr_returncode": 0,
+      "usr_errors": ""
+    },
+    "P8_T_BOTH_HARD": {
+      "usr_returncode": 0,
+      "usr_errors": ""
+    },
+    "P8_T_BOTH_SMOOTH": {
+      "usr_returncode": 0,
+      "usr_errors": ""
+    },
+    "P8_T_VISCOUS": {
+      "usr_returncode": 0,
+      "usr_errors": ""
+    }
+  },
+  "plan4_object_returncode": 0,
+  "compile_scope": "gfortran object compilation with archived SIZE and PARALLEL.default; no MPI link",
+  "changed_input_files": [
+    "ACTIVE_CORE_BK/core/plan4.f",
+    "QH_CORE_PROVENANCE.json",
+    "QH_READY",
+    "set.slurm",
+    "set.usr",
+    "sf_config.json"
+  ],
+  "new_MPI_run_performed": false
+}

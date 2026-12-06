@@ -1,0 +1,28 @@
+{
+  "scope": "local Bash prefixes, before modules or MPI; mock sbatch only",
+  "tests": {
+    "old_wrong_dir": {
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "FATAL QH: paired prepare incomplete\n"
+    },
+    "new_correct_dir": {
+      "returncode": 0,
+      "stdout": "capture cwd=/tmp/nek10i_0n4q6c94/fixed10/P8_G_VECTOR_10 submit_dir=/tmp/nek10i_0n4q6c94\n../QH_PAIR.json: OK\n",
+      "stderr": ""
+    },
+    "new_wrong_dir": {
+      "returncode": 2,
+      "stdout": "capture cwd=/tmp/nek10i_0n4q6c94 submit_dir=/tmp/nek10i_0n4q6c94\n",
+      "stderr": "FATAL QH: wrong case working directory\n"
+    }
+  },
+  "prepared_inputs_per_case": 166,
+  "mock_sbatch": [
+    "101|/tmp/nek10i_0n4q6c94/mock_both/smoke/P8_G_VECTOR_10|--parsable --export=ALL --kill-on-invalid-dep=yes --chdir=/tmp/nek10i_0n4q6c94/mock_both/smoke/P8_G_VECTOR_10 /tmp/nek10i_0n4q6c94/mock_both/smoke/P8_G_VECTOR_10/set.slurm",
+    "102|/tmp/nek10i_0n4q6c94/mock_both/full/P8_G_VECTOR_40000|--parsable --export=ALL --kill-on-invalid-dep=yes --chdir=/tmp/nek10i_0n4q6c94/mock_both/full/P8_G_VECTOR_40000 /tmp/nek10i_0n4q6c94/mock_both/full/P8_G_VECTOR_40000/set.slurm",
+    "103|/home/oai|--parsable --export=ALL --kill-on-invalid-dep=yes --chdir=/tmp/nek10i_0n4q6c94/mock_both --dependency=afterok:101 /mnt/data/Stage10I_recovery32/audit_capture.slurm",
+    "104|/home/oai|--parsable --export=ALL --kill-on-invalid-dep=yes --chdir=/tmp/nek10i_0n4q6c94/mock_both --dependency=afterok:102 /mnt/data/Stage10I_recovery32/audit_capture.slurm",
+    "105|/home/oai|--parsable --export=ALL --kill-on-invalid-dep=yes --chdir=/tmp/nek10i_0n4q6c94/mock_both --array=0-4%4 --dependency=afterok:104 /mnt/data/Stage10I_recovery32/Stage10J.slurm"
+  ]
+}

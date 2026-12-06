@@ -1,0 +1,945 @@
+{
+  "scope": "Audit actual raw SEM fields and all original-shell radial feedback records.",
+  "cases": {
+    "T1_TWO_SHELL": {
+      "valid_completed_run": true,
+      "config": {
+        "order": 8,
+        "dt": 2e-05,
+        "steps": 20000,
+        "ranks": 32,
+        "ccmt": false,
+        "quadrature": 16,
+        "beta": 0.01,
+        "write_interval": 5000,
+        "milestones": [
+          1,
+          2,
+          3,
+          10,
+          25,
+          100,
+          1000,
+          2500,
+          5000,
+          10000,
+          20000
+        ],
+        "walltime": "1-12:00:00",
+        "final_time": 0.4,
+        "source_case": "9Q HN5",
+        "formulation": "PNPN",
+        "pressure_order": 8,
+        "stage9m_mode": 2,
+        "pressure_treatment": "dynamic regular core continuation",
+        "exact_trace_constraint": false,
+        "status": "experimental_radial_bias_MPL_runtime_unvalidated",
+        "stage9n_variant": "P8_CORE_HARMONIC",
+        "active_hn": 5,
+        "stage9q_variant": "P8_HARMONIC_HN5",
+        "pressure_rhs": "unmodified 9N PLAN4",
+        "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+        "exterior_divergence_weight": 0.01,
+        "stage10t": "T1_TWO_SHELL",
+        "extraction_radius": 1.14,
+        "extra_radii": [
+          1.2
+        ],
+        "shell_radii": [
+          1.14,
+          1.2
+        ],
+        "radial_weights": [
+          1.9607843137254877,
+          -0.960784313725488
+        ],
+        "activation_step": 18000
+      },
+      "runtime_geometry": {
+        "q": 1.14,
+        "velocity_cage_count_local_copies": 36,
+        "pressure_cage_count_local_copies": 22,
+        "velocity_radius_min_max_a": [
+          1.0,
+          1.09852265458728
+        ],
+        "pressure_radius_min_max_a": [
+          0.91127821889182,
+          0.997140679939636
+        ],
+        "gap_over_a": 0.0414773454127222,
+        "hmean_over_a": 0.127677823954834,
+        "gap_over_hmean": 0.32485943234272857
+      },
+      "feedback": {
+        "recurrence_relative": 9.576849929989497e-17,
+        "preactivation_raw_max_relative": 0.0,
+        "preactivation_committed_max_relative": 0.0,
+        "preactivation_matched": true,
+        "original_shell_replay_max_relative": 1.887740402104374e-15,
+        "additional_shell_replay_max_relative": 7.94577370088228e-16,
+        "combined_raw_replay_max_relative": 0.0,
+        "additional_shell_sample_blocks": 21,
+        "max_correction_relative_to_original_q114": 0.07721739668333555,
+        "final_correction_relative_to_original_q114": 0.07721717316869278,
+        "final_committed_vs_baseline": 0.07136862143208172,
+        "final_raw_committed_relative": 0.001374295014957031,
+        "final_shell_coefficients": [
+          [
+            -357.3412002974442,
+            525.2345174242005,
+            487.1296327888363,
+            -130.10252149757088,
+            -211.47034377255198,
+            22.591024146859418,
+            4.152080114551562,
+            0.0668768876460355,
+            17.298117937838036,
+            -0.9685044047032478
+          ],
+          [
+            -384.27740299277104,
+            541.9515232309212,
+            446.99680157942464,
+            -122.22386780148486,
+            -168.73415492961993,
+            18.450842378487668,
+            5.074204527373831,
+            -0.23576259109692935,
+            12.748025061047024,
+            -0.7688040164207044
+          ]
+        ],
+        "final_committed": [
+          -330.8879020058686,
+          509.33339844430594,
+          526.5018629978043,
+          -137.79723987599908,
+          -251.99258801598396,
+          26.528469518704622,
+          3.145808011199138,
+          0.37216305347548156,
+          21.467508014171987,
+          -1.148731950801496
+        ]
+      },
+      "fields": {
+        "5000": {
+          "Un_rms": 0.0006439712871068157,
+          "Ut_rms": 0.0006645690973291369,
+          "vector_rms": 0.000925392405276201,
+          "mean_Un": -0.00020612997913749322,
+          "div_rms": 5.9961462508241015,
+          "pressure_mismatch_rms": 0.023185158478564907,
+          "shear_mismatch_rms": 0.0012221145481498368,
+          "normal_traction_mismatch_rms": 0.02358718470462724,
+          "traction_vector_mismatch_rms": 0.023618823981286632,
+          "pressure_relative_RMS": 0.13026466852336946,
+          "shear_relative_RMS": 0.012167775210856015,
+          "traction_relative_RMS": 0.11556965298795814,
+          "net_flux_m3_s": -6.475764281429661e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.49044573376368844,
+            "Cd_viscous": 0.5103243445384313,
+            "Cd": 1.0007700783021198
+          },
+          "Un_max_dense": 0.004406859650127437,
+          "Ut_max_dense": 0.0017648695413644785,
+          "wall_compatibility_modes_0_12_Pa_m": 238.63751539884316,
+          "wall_compatibility_modes_0_40_Pa_m": 241.41106526327815,
+          "spatial_NS_residual_RMS_Pa_m": 315.57615406629526,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 13.587044665184,
+          "physical_exterior_divergence_RMS_s_inv": 0.24527963530511543,
+          "time": 0.1,
+          "step": 5000,
+          "sha256": "7ebdd9deea456dfb47d623f9a77be03627e92946e0373aa238e470d6193ecaf5",
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.1493138051219787,
+            "D_newly_pinned_RMS_s_inv": 9.246892176473075,
+            "D_remaining_free_RMS_s_inv": 1.6629380458373224,
+            "G_all_original_free_RMS_s_inv": 2.0784903485215738,
+            "G_newly_pinned_RMS_s_inv": 9.87269771254847,
+            "G_remaining_free_RMS_s_inv": 1.4781024826962084
+          }
+        },
+        "10000": {
+          "Un_rms": 0.0007293730945844975,
+          "Ut_rms": 0.0007463059919271492,
+          "vector_rms": 0.0010435313817466786,
+          "mean_Un": -0.00023477602751933348,
+          "div_rms": 6.638211889170265,
+          "pressure_mismatch_rms": 0.026513478221799995,
+          "shear_mismatch_rms": 0.0012869849560112811,
+          "normal_traction_mismatch_rms": 0.026966173806647103,
+          "traction_vector_mismatch_rms": 0.02699686759695094,
+          "pressure_relative_RMS": 0.13776584332384054,
+          "shear_relative_RMS": 0.012041358554211247,
+          "traction_relative_RMS": 0.1226349534275074,
+          "net_flux_m3_s": -7.375706432937332e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5306350623355679,
+            "Cd_viscous": 0.5437708619801471,
+            "Cd": 1.0744059243157151
+          },
+          "Un_max_dense": 0.004743736068086007,
+          "Ut_max_dense": 0.0021763826480918876,
+          "wall_compatibility_modes_0_12_Pa_m": 276.55333463704414,
+          "wall_compatibility_modes_0_40_Pa_m": 279.57139373818666,
+          "spatial_NS_residual_RMS_Pa_m": 355.2698091517796,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 14.926696569178844,
+          "physical_exterior_divergence_RMS_s_inv": 0.2773103631602547,
+          "time": 0.2,
+          "step": 10000,
+          "sha256": "d4214a64ab24445c89d5718237a42a6413ffcb6cda94416053b96cc624f955b1",
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.370805534497981,
+            "D_newly_pinned_RMS_s_inv": 10.577932331477603,
+            "D_remaining_free_RMS_s_inv": 1.784539851612278,
+            "G_all_original_free_RMS_s_inv": 2.3027561508272885,
+            "G_newly_pinned_RMS_s_inv": 11.306917008341975,
+            "G_remaining_free_RMS_s_inv": 1.579095363713702
+          }
+        },
+        "15000": {
+          "Un_rms": 0.0007475264537908076,
+          "Ut_rms": 0.0007638004032780429,
+          "vector_rms": 0.0010687314233074469,
+          "mean_Un": -0.0002407264601956299,
+          "div_rms": 6.777125509386808,
+          "pressure_mismatch_rms": 0.027218187564064234,
+          "shear_mismatch_rms": 0.0013040264952889663,
+          "normal_traction_mismatch_rms": 0.027681505967926463,
+          "traction_vector_mismatch_rms": 0.027712204130179975,
+          "pressure_relative_RMS": 0.13905406956645566,
+          "shear_relative_RMS": 0.012040248637849409,
+          "traction_relative_RMS": 0.12387882878568876,
+          "net_flux_m3_s": -7.562644788752668e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5395648371490538,
+            "Cd_viscous": 0.5509199486923042,
+            "Cd": 1.090484785841358
+          },
+          "Un_max_dense": 0.004825203491378125,
+          "Ut_max_dense": 0.0022515895419194147,
+          "wall_compatibility_modes_0_12_Pa_m": 284.4356138367793,
+          "wall_compatibility_modes_0_40_Pa_m": 287.5120372295952,
+          "spatial_NS_residual_RMS_Pa_m": 363.5916945501516,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 15.225061659557765,
+          "physical_exterior_divergence_RMS_s_inv": 0.28423684962387863,
+          "time": 0.3,
+          "step": 15000,
+          "sha256": "7eb00ec6feef34ad4cb858afdb991195e90c8ac66a9fb69e0b9c16a503bbfca8",
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.4202965842542508,
+            "D_newly_pinned_RMS_s_inv": 10.857567028824327,
+            "D_remaining_free_RMS_s_inv": 1.8137607608383617,
+            "G_all_original_free_RMS_s_inv": 2.3524042544811676,
+            "G_newly_pinned_RMS_s_inv": 11.608072239183317,
+            "G_remaining_free_RMS_s_inv": 1.603672358795449
+          }
+        },
+        "20000": {
+          "Un_rms": 0.0008567917742242665,
+          "Ut_rms": 0.0017668208786647658,
+          "vector_rms": 0.001963605907931656,
+          "mean_Un": -0.00030071232964378174,
+          "div_rms": 8.592605780984803,
+          "pressure_mismatch_rms": 0.02405398753364409,
+          "shear_mismatch_rms": 0.0019064639049261786,
+          "normal_traction_mismatch_rms": 0.02462926402536507,
+          "traction_vector_mismatch_rms": 0.02470294012970781,
+          "pressure_relative_RMS": 0.12007842040844502,
+          "shear_relative_RMS": 0.017705131811403697,
+          "traction_relative_RMS": 0.10861990063856403,
+          "net_flux_m3_s": -9.44715645652777e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5298477452752614,
+            "Cd_viscous": 0.5327222288213213,
+            "Cd": 1.0625699740965826
+          },
+          "Un_max_dense": 0.006787296125386121,
+          "Ut_max_dense": 0.00484931129386088,
+          "wall_compatibility_modes_0_12_Pa_m": 261.87116502934254,
+          "wall_compatibility_modes_0_40_Pa_m": 264.5346386735888,
+          "spatial_NS_residual_RMS_Pa_m": 343.8317560762676,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 16.770109658114798,
+          "physical_exterior_divergence_RMS_s_inv": 0.3028696451472236,
+          "time": 0.4000000000001,
+          "step": 20000,
+          "sha256": "fe7a580dc4a319a55dc8863f2aa750dadc76a45a9a410d41f364717811015b88",
+          "BF_matched_t0p4": {
+            "volume_velocity": {
+              "legacy_exterior": {
+                "count": 4634,
+                "requested": 4634,
+                "complete": true,
+                "axial_rms": 0.0031052262665446665,
+                "radial_rms": 0.0012873676717357148,
+                "vector_rms": 0.003361509436052376,
+                "reference_vector_rms": 0.9839988415506722,
+                "relative_vector_rms": 0.0034161721478807973
+              },
+              "near_wall_1p001_1p14": {
+                "count": 3072,
+                "requested": 3072,
+                "complete": true,
+                "axial_rms": 0.017830669439167383,
+                "radial_rms": 0.012677350462926012,
+                "vector_rms": 0.021878025217297564,
+                "reference_vector_rms": 0.3588705154111737,
+                "relative_vector_rms": 0.06096356283890013
+              },
+              "extraction_shell_1p14_1p3": {
+                "count": 3072,
+                "requested": 3072,
+                "complete": true,
+                "axial_rms": 0.020299417073105005,
+                "radial_rms": 0.012085519591011834,
+                "vector_rms": 0.023624692956578246,
+                "reference_vector_rms": 0.6942380159666018,
+                "relative_vector_rms": 0.034029673416378824
+              },
+              "near_field_1p3_3": {
+                "count": 736,
+                "requested": 736,
+                "complete": true,
+                "axial_rms": 0.007803462029660818,
+                "radial_rms": 0.0037546685409287016,
+                "vector_rms": 0.008659766480719778,
+                "reference_vector_rms": 0.9573155690575951,
+                "relative_vector_rms": 0.009045884931386486
+              },
+              "wake": {
+                "count": 927,
+                "requested": 927,
+                "complete": true,
+                "axial_rms": 0.007116094637236192,
+                "radial_rms": 0.001360705583935739,
+                "vector_rms": 0.007245020536358443,
+                "reference_vector_rms": 0.8193806392770389,
+                "relative_vector_rms": 0.008842069471828034
+              },
+              "far_field": {
+                "count": 2971,
+                "requested": 2971,
+                "complete": true,
+                "axial_rms": 0.0005338049511639518,
+                "radial_rms": 0.0005611471411275075,
+                "vector_rms": 0.0007744894059202644,
+                "reference_vector_rms": 1.0010145291614758,
+                "relative_vector_rms": 0.0007737044601830447
+              }
+            },
+            "wall_pressure_RMS": 0.02508041610261413,
+            "wall_shear_RMS": 0.0077432126719797845,
+            "wall_normal_traction_RMS": 0.025677868762265167,
+            "wall_traction_vector_RMS": 0.026819960601306286,
+            "BF_wall_Un_RMS": 0.0,
+            "BF_wall_Ut_RMS": 0.0,
+            "pressure_relative_RMS": 0.12609158279606464,
+            "shear_relative_RMS": 0.06873841213005495,
+            "normal_traction_relative_RMS": 0.12909549817643737,
+            "traction_vector_relative_RMS": 0.1173281600647916
+          },
+          "target_gates": {
+            "Un_RMS": false,
+            "Ut_RMS": false,
+            "Un_max": false,
+            "Ut_max": false,
+            "BF_exterior": false,
+            "BF_near_wall": false,
+            "BF_pressure": false,
+            "BF_traction": false
+          },
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.567785759762692,
+            "D_newly_pinned_RMS_s_inv": 10.359197060857547,
+            "D_remaining_free_RMS_s_inv": 2.0699445657098536,
+            "G_all_original_free_RMS_s_inv": 2.464360872042189,
+            "G_newly_pinned_RMS_s_inv": 10.984725483214534,
+            "G_remaining_free_RMS_s_inv": 1.8564030625587733
+          },
+          "Lamb_vs_BF": {
+            "pressure_relative": 0.02434222435878353,
+            "shear_relative": 0.056892552782675396,
+            "traction_relative": 0.03513794217766201,
+            "near_wall": {
+              "velocity_relative": 0.06546966223464223,
+              "velocity_RMS": 0.023495131429941515,
+              "pressure_relative": 0.040576483152416375
+            }
+          },
+          "relative_to_archived_9R": {
+            "Un_rms": 1.1392673971275404,
+            "Ut_rms": 2.295787064360804,
+            "Un_max_dense": 1.4010290677340007,
+            "Ut_max_dense": 2.1269912960604933,
+            "div_rms": 1.2605322675443411,
+            "wall_compatibility_modes_0_12_Pa_m": 0.914974604641687,
+            "physical_near_wall_divergence_RMS_s_inv": 1.0961470312457058,
+            "pressure_relative_RMS": 0.9271605558935014,
+            "traction_vector_relative_RMS": 0.9608620151533126,
+            "legacy_exterior": 1.251467728601251,
+            "near_wall_1p001_1p14": 2.0670368934391177
+          },
+          "checkpoint_radial_estimator_QE16_vs_QE64": 4.343939734937155e-06,
+          "checkpoint_coeff_vs_logged_raw": 1.5540823469598616e-15,
+          "checkpoint_coeff_note": "checkpoint phase may differ from coefficient sampling phase; do not force equality"
+        }
+      },
+      "max_CFL": 0.15551883942289
+    },
+    "T2_FOUR_SHELL": {
+      "valid_completed_run": true,
+      "config": {
+        "order": 8,
+        "dt": 2e-05,
+        "steps": 20000,
+        "ranks": 32,
+        "ccmt": false,
+        "quadrature": 16,
+        "beta": 0.01,
+        "write_interval": 5000,
+        "milestones": [
+          1,
+          2,
+          3,
+          10,
+          25,
+          100,
+          1000,
+          2500,
+          5000,
+          10000,
+          20000
+        ],
+        "walltime": "1-12:00:00",
+        "final_time": 0.4,
+        "source_case": "9Q HN5",
+        "formulation": "PNPN",
+        "pressure_order": 8,
+        "stage9m_mode": 2,
+        "pressure_treatment": "dynamic regular core continuation",
+        "exact_trace_constraint": false,
+        "status": "experimental_radial_bias_MPL_runtime_unvalidated",
+        "stage9n_variant": "P8_CORE_HARMONIC",
+        "active_hn": 5,
+        "stage9q_variant": "P8_HARMONIC_HN5",
+        "pressure_rhs": "unmodified 9N PLAN4",
+        "stage9r_variant": "P8_HARMONIC_HN5_DIV_TARGET",
+        "exterior_divergence_weight": 0.01,
+        "stage10t": "T2_FOUR_SHELL",
+        "extraction_radius": 1.14,
+        "extra_radii": [
+          1.16,
+          1.18,
+          1.2
+        ],
+        "shell_radii": [
+          1.14,
+          1.16,
+          1.18,
+          1.2
+        ],
+        "radial_weights": [
+          1.4927536231884044,
+          0.7318840579710136,
+          -0.1304347826086955,
+          -1.0942028985507228
+        ],
+        "activation_step": 18000
+      },
+      "runtime_geometry": {
+        "q": 1.14,
+        "velocity_cage_count_local_copies": 36,
+        "pressure_cage_count_local_copies": 22,
+        "velocity_radius_min_max_a": [
+          1.0,
+          1.09852265458728
+        ],
+        "pressure_radius_min_max_a": [
+          0.91127821889182,
+          0.997140679939636
+        ],
+        "gap_over_a": 0.0414773454127222,
+        "hmean_over_a": 0.127677823954834,
+        "gap_over_hmean": 0.32485943234272857
+      },
+      "feedback": {
+        "recurrence_relative": 9.468877650333399e-17,
+        "preactivation_raw_max_relative": 0.0,
+        "preactivation_committed_max_relative": 0.0,
+        "preactivation_matched": true,
+        "original_shell_replay_max_relative": 1.887740402104374e-15,
+        "additional_shell_replay_max_relative": 1.118643995659349e-15,
+        "combined_raw_replay_max_relative": 0.0,
+        "additional_shell_sample_blocks": 63,
+        "max_correction_relative_to_original_q114": 0.07498944377404997,
+        "final_correction_relative_to_original_q114": 0.07498944377404997,
+        "final_committed_vs_baseline": 0.06934504805855136,
+        "final_raw_committed_relative": 0.0010243005571164052,
+        "final_shell_coefficients": [
+          [
+            -354.99591900045147,
+            525.3657437833273,
+            489.88257068123266,
+            -130.59685988291426,
+            -209.73989285124773,
+            22.46351865959223,
+            2.6332681374689795,
+            0.1948430985917957,
+            16.767590364701032,
+            -0.9422510831069626
+          ],
+          [
+            -364.8573513763568,
+            531.2800814613338,
+            475.6764607387088,
+            -127.80896736796525,
+            -196.5539158820761,
+            21.208649164152238,
+            7.154944137820164,
+            -0.2592758372759484,
+            15.413280302136252,
+            -0.8851850369243452
+          ],
+          [
+            -374.17013107329683,
+            536.8410803981465,
+            462.2718491989121,
+            -125.18945776752302,
+            -182.12037465368837,
+            19.79391294165896,
+            6.882070113085279,
+            -0.3130060365755462,
+            13.9054305200047,
+            -0.8178819223744711
+          ],
+          [
+            -382.4733770514386,
+            541.6752904407992,
+            449.452130629986,
+            -122.67508097486655,
+            -167.66481119704304,
+            18.342822333122594,
+            3.773967013912469,
+            -0.11109591229953744,
+            12.411315713556192,
+            -0.7471749112344725
+          ]
+        ],
+        "final_committed": [
+          -329.2397951198593,
+          510.4692791894171,
+          527.9595465449828,
+          -138.0251083752027,
+          -249.34457932018412,
+          26.372666227552454,
+          4.065228381087549,
+          0.27319607923617034,
+          20.773103493840928,
+          -1.1216406923382547
+        ]
+      },
+      "fields": {
+        "5000": {
+          "Un_rms": 0.0006439712871068151,
+          "Ut_rms": 0.0006645690973291314,
+          "vector_rms": 0.0009253924052761966,
+          "mean_Un": -0.00020612997913749373,
+          "div_rms": 5.996146250824103,
+          "pressure_mismatch_rms": 0.023185158478564907,
+          "shear_mismatch_rms": 0.0012221145481498324,
+          "normal_traction_mismatch_rms": 0.02358718470462724,
+          "traction_vector_mismatch_rms": 0.023618823981286636,
+          "pressure_relative_RMS": 0.13026466852336946,
+          "shear_relative_RMS": 0.012167775210855972,
+          "traction_relative_RMS": 0.11556965298795817,
+          "net_flux_m3_s": -6.475764281429678e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.49044573376368844,
+            "Cd_viscous": 0.5103243445384313,
+            "Cd": 1.0007700783021198
+          },
+          "Un_max_dense": 0.004406859650127435,
+          "Ut_max_dense": 0.001764869541364357,
+          "wall_compatibility_modes_0_12_Pa_m": 238.63751539884322,
+          "wall_compatibility_modes_0_40_Pa_m": 241.41106526327818,
+          "spatial_NS_residual_RMS_Pa_m": 315.5761540662952,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 13.587044665184006,
+          "physical_exterior_divergence_RMS_s_inv": 0.24527963530511784,
+          "time": 0.1,
+          "step": 5000,
+          "sha256": "7ebdd9deea456dfb47d623f9a77be03627e92946e0373aa238e470d6193ecaf5",
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.149313805121978,
+            "D_newly_pinned_RMS_s_inv": 9.246892176473064,
+            "D_remaining_free_RMS_s_inv": 1.6629380458373226,
+            "G_all_original_free_RMS_s_inv": 2.0784903485215755,
+            "G_newly_pinned_RMS_s_inv": 9.872697712548458,
+            "G_remaining_free_RMS_s_inv": 1.478102482696212
+          }
+        },
+        "10000": {
+          "Un_rms": 0.0007293730945844972,
+          "Ut_rms": 0.0007463059919271773,
+          "vector_rms": 0.0010435313817466986,
+          "mean_Un": -0.0002347760275193339,
+          "div_rms": 6.638211889170274,
+          "pressure_mismatch_rms": 0.026513478221799995,
+          "shear_mismatch_rms": 0.0012869849560112813,
+          "normal_traction_mismatch_rms": 0.0269661738066471,
+          "traction_vector_mismatch_rms": 0.026996867596950934,
+          "pressure_relative_RMS": 0.13776584332384054,
+          "shear_relative_RMS": 0.012041358554211248,
+          "traction_relative_RMS": 0.12263495342750735,
+          "net_flux_m3_s": -7.375706432937346e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5306350623355679,
+            "Cd_viscous": 0.5437708619801471,
+            "Cd": 1.0744059243157151
+          },
+          "Un_max_dense": 0.0047437360680860205,
+          "Ut_max_dense": 0.0021763826480921344,
+          "wall_compatibility_modes_0_12_Pa_m": 276.553334637044,
+          "wall_compatibility_modes_0_40_Pa_m": 279.57139373818654,
+          "spatial_NS_residual_RMS_Pa_m": 355.2698091517795,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 14.926696569178805,
+          "physical_exterior_divergence_RMS_s_inv": 0.2773103631602623,
+          "time": 0.2,
+          "step": 10000,
+          "sha256": "d4214a64ab24445c89d5718237a42a6413ffcb6cda94416053b96cc624f955b1",
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.370805534497967,
+            "D_newly_pinned_RMS_s_inv": 10.577932331477573,
+            "D_remaining_free_RMS_s_inv": 1.7845398516122633,
+            "G_all_original_free_RMS_s_inv": 2.3027561508272796,
+            "G_newly_pinned_RMS_s_inv": 11.306917008341935,
+            "G_remaining_free_RMS_s_inv": 1.5790953637136953
+          }
+        },
+        "15000": {
+          "Un_rms": 0.0007475264537908065,
+          "Ut_rms": 0.0007638004032780455,
+          "vector_rms": 0.0010687314233074482,
+          "mean_Un": -0.00024072646019562973,
+          "div_rms": 6.777125509386836,
+          "pressure_mismatch_rms": 0.02721818756406423,
+          "shear_mismatch_rms": 0.001304026495288961,
+          "normal_traction_mismatch_rms": 0.027681505967926463,
+          "traction_vector_mismatch_rms": 0.02771220413017997,
+          "pressure_relative_RMS": 0.13905406956645563,
+          "shear_relative_RMS": 0.012040248637849358,
+          "traction_relative_RMS": 0.12387882878568875,
+          "net_flux_m3_s": -7.562644788752663e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5395648371490538,
+            "Cd_viscous": 0.5509199486923042,
+            "Cd": 1.090484785841358
+          },
+          "Un_max_dense": 0.004825203491378121,
+          "Ut_max_dense": 0.002251589541919375,
+          "wall_compatibility_modes_0_12_Pa_m": 284.4356138367794,
+          "wall_compatibility_modes_0_40_Pa_m": 287.51203722959525,
+          "spatial_NS_residual_RMS_Pa_m": 363.5916945501518,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 15.225061659557765,
+          "physical_exterior_divergence_RMS_s_inv": 0.284236849623878,
+          "time": 0.3,
+          "step": 15000,
+          "sha256": "7eb00ec6feef34ad4cb858afdb991195e90c8ac66a9fb69e0b9c16a503bbfca8",
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.420296584254245,
+            "D_newly_pinned_RMS_s_inv": 10.857567028824318,
+            "D_remaining_free_RMS_s_inv": 1.813760760838356,
+            "G_all_original_free_RMS_s_inv": 2.3524042544811588,
+            "G_newly_pinned_RMS_s_inv": 11.608072239183342,
+            "G_remaining_free_RMS_s_inv": 1.603672358795431
+          }
+        },
+        "20000": {
+          "Un_rms": 0.0008439726985991112,
+          "Ut_rms": 0.0016042481487274847,
+          "vector_rms": 0.001812705723132199,
+          "mean_Un": -0.00029353174193113337,
+          "div_rms": 8.291441214103502,
+          "pressure_mismatch_rms": 0.02434192480201882,
+          "shear_mismatch_rms": 0.0018177409080921767,
+          "normal_traction_mismatch_rms": 0.024900910219594147,
+          "traction_vector_mismatch_rms": 0.024967168677550125,
+          "pressure_relative_RMS": 0.12141235989126065,
+          "shear_relative_RMS": 0.016825792229741485,
+          "traction_relative_RMS": 0.10962831083146057,
+          "net_flux_m3_s": -9.221571640462638e-08,
+          "raw_Cd": {
+            "Cd_pressure": 0.5295840065135675,
+            "Cd_viscous": 0.5362787728681933,
+            "Cd": 1.0658627793817608
+          },
+          "Un_max_dense": 0.0066230126612970746,
+          "Ut_max_dense": 0.004368939393136165,
+          "wall_compatibility_modes_0_12_Pa_m": 264.9425172298257,
+          "wall_compatibility_modes_0_40_Pa_m": 267.61514010729366,
+          "spatial_NS_residual_RMS_Pa_m": 346.42298552939934,
+          "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+          "physical_near_wall_divergence_RMS_s_inv": 16.498816934595684,
+          "physical_exterior_divergence_RMS_s_inv": 0.29956972219829925,
+          "time": 0.4000000000001,
+          "step": 20000,
+          "sha256": "ef9ae25bf503e08bd9ced013d7d2b92ae62b393826e8ff2bab31cc0886c7028b",
+          "BF_matched_t0p4": {
+            "volume_velocity": {
+              "legacy_exterior": {
+                "count": 4634,
+                "requested": 4634,
+                "complete": true,
+                "axial_rms": 0.003030225259041469,
+                "radial_rms": 0.001228563364061882,
+                "vector_rms": 0.0032698062725562177,
+                "reference_vector_rms": 0.9839988415506722,
+                "relative_vector_rms": 0.0033229777663186764
+              },
+              "near_wall_1p001_1p14": {
+                "count": 3072,
+                "requested": 3072,
+                "complete": true,
+                "axial_rms": 0.01628181267775433,
+                "radial_rms": 0.011310224139381292,
+                "vector_rms": 0.01982469657161302,
+                "reference_vector_rms": 0.3588705154111737,
+                "relative_vector_rms": 0.055241920749323735
+              },
+              "extraction_shell_1p14_1p3": {
+                "count": 3072,
+                "requested": 3072,
+                "complete": true,
+                "axial_rms": 0.018897426286693306,
+                "radial_rms": 0.01106323655762079,
+                "vector_rms": 0.021897669359794536,
+                "reference_vector_rms": 0.6942380159666018,
+                "relative_vector_rms": 0.031542019964588025
+              },
+              "near_field_1p3_3": {
+                "count": 736,
+                "requested": 736,
+                "complete": true,
+                "axial_rms": 0.007465124127439831,
+                "radial_rms": 0.003580311269142399,
+                "vector_rms": 0.00827929387218695,
+                "reference_vector_rms": 0.9573155690575951,
+                "relative_vector_rms": 0.00864844795153315
+              },
+              "wake": {
+                "count": 927,
+                "requested": 927,
+                "complete": true,
+                "axial_rms": 0.007124162009801265,
+                "radial_rms": 0.0012694424146205753,
+                "vector_rms": 0.0072363781262405925,
+                "reference_vector_rms": 0.8193806392770389,
+                "relative_vector_rms": 0.008831521980584555
+              },
+              "far_field": {
+                "count": 2971,
+                "requested": 2971,
+                "complete": true,
+                "axial_rms": 0.0005204262825940304,
+                "radial_rms": 0.0005441206057393364,
+                "vector_rms": 0.0007529347576017354,
+                "reference_vector_rms": 1.0010145291614758,
+                "relative_vector_rms": 0.000752171657520745
+              }
+            },
+            "wall_pressure_RMS": 0.025174930934481362,
+            "wall_shear_RMS": 0.007062879134856234,
+            "wall_normal_traction_RMS": 0.025762163985272726,
+            "wall_traction_vector_RMS": 0.0267127938426079,
+            "BF_wall_Un_RMS": 0.0,
+            "BF_wall_Ut_RMS": 0.0,
+            "pressure_relative_RMS": 0.1265667553250643,
+            "shear_relative_RMS": 0.06269892321998996,
+            "normal_traction_relative_RMS": 0.12951929245269936,
+            "traction_vector_relative_RMS": 0.11685934212709571
+          },
+          "target_gates": {
+            "Un_RMS": false,
+            "Ut_RMS": false,
+            "Un_max": false,
+            "Ut_max": false,
+            "BF_exterior": false,
+            "BF_near_wall": false,
+            "BF_pressure": false,
+            "BF_traction": false
+          },
+          "native_patch_common_rows_reconstructed": {
+            "D_all_original_free_RMS_s_inv": 2.541646640237082,
+            "D_newly_pinned_RMS_s_inv": 10.428573328066781,
+            "D_remaining_free_RMS_s_inv": 2.0285445346630575,
+            "G_all_original_free_RMS_s_inv": 2.4427126368487393,
+            "G_newly_pinned_RMS_s_inv": 11.066347181067492,
+            "G_remaining_free_RMS_s_inv": 1.8155739361814853
+          },
+          "Lamb_vs_BF": {
+            "pressure_relative": 0.023081152681962355,
+            "shear_relative": 0.05196606911448076,
+            "traction_relative": 0.03254479674457116,
+            "near_wall": {
+              "velocity_relative": 0.05878026249096456,
+              "velocity_RMS": 0.021094503096136533,
+              "pressure_relative": 0.03926864369318055
+            }
+          },
+          "relative_to_archived_9R": {
+            "Un_rms": 1.122222001314451,
+            "Ut_rms": 2.084541898020063,
+            "Un_max_dense": 1.3671177863806039,
+            "Ut_max_dense": 1.9162919225212003,
+            "div_rms": 1.216351530749107,
+            "wall_compatibility_modes_0_12_Pa_m": 0.9257058711598528,
+            "physical_near_wall_divergence_RMS_s_inv": 1.078414486882757,
+            "pressure_relative_RMS": 0.930654533971683,
+            "traction_vector_relative_RMS": 0.9570226184721942,
+            "legacy_exterior": 1.2173272473950283,
+            "near_wall_1p001_1p14": 1.873038302486328
+          },
+          "checkpoint_radial_estimator_QE16_vs_QE64": 3.9248095612175625e-06,
+          "checkpoint_coeff_vs_logged_raw": 1.481399314402839e-15,
+          "checkpoint_coeff_note": "checkpoint phase may differ from coefficient sampling phase; do not force equality"
+        }
+      },
+      "max_CFL": 0.15551883942289
+    }
+  },
+  "BF_time": 0.4,
+  "archived_raw_9R_reference": {
+    "Un_rms": 0.000752055027980713,
+    "Ut_rms": 0.0007695926621821464,
+    "vector_rms": 0.0010760388611921385,
+    "mean_Un": -0.00024214517653926897,
+    "div_rms": 6.81664880957325,
+    "pressure_mismatch_rms": 0.027380517572175175,
+    "shear_mismatch_rms": 0.001308821724879252,
+    "normal_traction_mismatch_rms": 0.02784678946482734,
+    "traction_vector_mismatch_rms": 0.027877530339072986,
+    "pressure_relative_RMS": 0.13913826765648332,
+    "shear_relative_RMS": 0.012032870305839995,
+    "traction_relative_RMS": 0.12398476386609324,
+    "net_flux_m3_s": -7.607215077179711e-08,
+    "raw_Cd": {
+      "Cd_pressure": 0.5423429490264497,
+      "Cd_viscous": 0.5532346351928809,
+      "Cd": 1.0955775842193307
+    },
+    "Un_max_dense": 0.004844507713436504,
+    "Ut_max_dense": 0.0022798924014604724,
+    "wall_compatibility_modes_0_12_Pa_m": 286.2059380674219,
+    "wall_compatibility_modes_0_40_Pa_m": 289.2980008862784,
+    "spatial_NS_residual_RMS_Pa_m": 365.6350473818919,
+    "spatial_residual_note": "rho=1; no temporal derivative in this snapshot metric",
+    "physical_near_wall_divergence_RMS_s_inv": 15.299142523842415,
+    "physical_exterior_divergence_RMS_s_inv": 0.2859536580106132,
+    "time": 0.4000000000001,
+    "step": 20000,
+    "sha256": "a97a07c3d1d4edfec206658e455f558d9b3c77244b044b4b200353b21c50d387",
+    "BF_matched_t0p4": {
+      "volume_velocity": {
+        "legacy_exterior": {
+          "count": 4634,
+          "requested": 4634,
+          "complete": true,
+          "axial_rms": 0.0025463298549210484,
+          "radial_rms": 0.0008550370615786182,
+          "vector_rms": 0.00268605363065134,
+          "reference_vector_rms": 0.9839988415506722,
+          "relative_vector_rms": 0.0027297325131180232
+        },
+        "near_wall_1p001_1p14": {
+          "count": 3072,
+          "requested": 3072,
+          "complete": true,
+          "axial_rms": 0.009501916664692347,
+          "radial_rms": 0.004662598537694296,
+          "vector_rms": 0.010584245151472405,
+          "reference_vector_rms": 0.3588705154111737,
+          "relative_vector_rms": 0.029493214674784777
+        },
+        "extraction_shell_1p14_1p3": {
+          "count": 3072,
+          "requested": 3072,
+          "complete": true,
+          "axial_rms": 0.011591084286222943,
+          "radial_rms": 0.005061526695872392,
+          "vector_rms": 0.012648015157460609,
+          "reference_vector_rms": 0.6942380159666018,
+          "relative_vector_rms": 0.018218557420613905
+        },
+        "near_field_1p3_3": {
+          "count": 736,
+          "requested": 736,
+          "complete": true,
+          "axial_rms": 0.0050762773776551985,
+          "radial_rms": 0.002460757251405631,
+          "vector_rms": 0.005641269206946194,
+          "reference_vector_rms": 0.9573155690575951,
+          "relative_vector_rms": 0.00589280002256685
+        },
+        "wake": {
+          "count": 927,
+          "requested": 927,
+          "complete": true,
+          "axial_rms": 0.007151084154120291,
+          "radial_rms": 0.000584226516893997,
+          "vector_rms": 0.007174909421194974,
+          "reference_vector_rms": 0.8193806392770389,
+          "relative_vector_rms": 0.008756503482344403
+        },
+        "far_field": {
+          "count": 2971,
+          "requested": 2971,
+          "complete": true,
+          "axial_rms": 0.0004243902984816403,
+          "radial_rms": 0.00044896409371681994,
+          "vector_rms": 0.0006177992253898521,
+          "reference_vector_rms": 1.0010145291614758,
+          "relative_vector_rms": 0.0006171730852971402
+        }
+      },
+      "wall_pressure_RMS": 0.02705077987107014,
+      "wall_shear_RMS": 0.004675558046424192,
+      "wall_normal_traction_RMS": 0.027518011924603566,
+      "wall_traction_vector_RMS": 0.02791239551396666,
+      "BF_wall_Un_RMS": 0.0,
+      "BF_wall_Ut_RMS": 0.0,
+      "pressure_relative_RMS": 0.1359975702099952,
+      "shear_relative_RMS": 0.04150608404391502,
+      "normal_traction_relative_RMS": 0.13834681885485509,
+      "traction_vector_relative_RMS": 0.12210718939292343
+    },
+    "target_gates": {
+      "Un_RMS": false,
+      "Ut_RMS": false,
+      "Un_max": false,
+      "Ut_max": false,
+      "BF_exterior": false,
+      "BF_near_wall": false,
+      "BF_pressure": false,
+      "BF_traction": false
+    },
+    "native_patch_common_rows_reconstructed": {
+      "D_all_original_free_RMS_s_inv": 2.4324181135854173,
+      "D_newly_pinned_RMS_s_inv": 10.920951840921454,
+      "D_remaining_free_RMS_s_inv": 1.8216076588879158,
+      "G_all_original_free_RMS_s_inv": 2.3643889729065695,
+      "G_newly_pinned_RMS_s_inv": 11.676584985612546,
+      "G_remaining_free_RMS_s_inv": 1.610285810698156
+    }
+  },
+  "warning": "frozen estimator preflight and live CFD field accuracy are different. No production promotion.",
+  "all_completed_and_audited": true
+}

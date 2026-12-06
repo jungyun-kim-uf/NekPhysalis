@@ -1,0 +1,85 @@
+{
+  "scope": "Audit three actual CFD trajectories. Pulse is one directional sensitivity, not full Jacobian.",
+  "pulse_step": 20000,
+  "final_step": 20400,
+  "metrics": {
+    "O3_CONTROL": {
+      "Un_rms": 0.0007519460785967419,
+      "Ut_rms": 0.0007695659346224431,
+      "vector_rms": 0.0010759436011466084,
+      "mean_Un": -0.00024210339603641937,
+      "div_rms": 6.816174180932484,
+      "pressure_mismatch_rms": 0.02737594362014502,
+      "shear_mismatch_rms": 0.0013088188766867195,
+      "normal_traction_mismatch_rms": 0.02784216648586221,
+      "traction_vector_mismatch_rms": 0.02787291232502338,
+      "pressure_relative_RMS": 0.1391118016509665,
+      "shear_relative_RMS": 0.012032614465558478,
+      "traction_relative_RMS": 0.12396147193144574,
+      "net_flux_m3_s": -7.605902503971554e-08,
+      "raw_Cd": {
+        "Cd_pressure": 0.5423586636207127,
+        "Cd_viscous": 0.5532488357203762,
+        "Cd": 1.095607499341089
+      },
+      "pulse_adjusted_recurrence": 0.0
+    },
+    "O3_PLUS": {
+      "Un_rms": 0.0007519558375264569,
+      "Ut_rms": 0.0007696516899731858,
+      "vector_rms": 0.0010760117589825383,
+      "mean_Un": -0.0002421044123524067,
+      "div_rms": 6.816424696535325,
+      "pressure_mismatch_rms": 0.02737546677525391,
+      "shear_mismatch_rms": 0.0013087239618849063,
+      "normal_traction_mismatch_rms": 0.027841716739963163,
+      "traction_vector_mismatch_rms": 0.02787245861844191,
+      "pressure_relative_RMS": 0.13910858230565556,
+      "shear_relative_RMS": 0.012031585941086413,
+      "traction_relative_RMS": 0.12395853469971224,
+      "net_flux_m3_s": -7.60593443247995e-08,
+      "raw_Cd": {
+        "Cd_pressure": 0.5423645606125989,
+        "Cd_viscous": 0.5532565481692665,
+        "Cd": 1.0956211087818652
+      },
+      "pulse_adjusted_recurrence": 0.0
+    },
+    "O3_MINUS": {
+      "Un_rms": 0.0007519375706478248,
+      "Ut_rms": 0.0007694800992073712,
+      "vector_rms": 0.0010758762629726238,
+      "mean_Un": -0.00024210289314476437,
+      "div_rms": 6.815933628311137,
+      "pressure_mismatch_rms": 0.02737589573750009,
+      "shear_mismatch_rms": 0.0013089144680399143,
+      "normal_traction_mismatch_rms": 0.027842098122365832,
+      "traction_vector_mismatch_rms": 0.027872848525762328,
+      "pressure_relative_RMS": 0.13911235440312167,
+      "shear_relative_RMS": 0.012033649209853416,
+      "traction_relative_RMS": 0.12396210744588869,
+      "net_flux_m3_s": -7.605886705164266e-08,
+      "raw_Cd": {
+        "Cd_pressure": 0.5423549642123682,
+        "Cd_viscous": 0.5532411205447634,
+        "Cd": 1.0955960847571315
+      },
+      "pulse_adjusted_recurrence": 0.0
+    }
+  },
+  "directional_committed_gain": {
+    "20000": 1.0,
+    "20001": 0.9980155161555426,
+    "20010": 0.7000338798268495,
+    "20100": 0.30655255473405874,
+    "20400": 0.07712473490799249
+  },
+  "max_even_to_odd_ratio_after_pulse": 0.006565367095202317,
+  "final_surface_directional_RMS": [
+    0.0005418370021896667,
+    0.0028529181426037134,
+    0.013455961398363674,
+    0.01591981714977975,
+    0.013557983878619244
+  ]
+}

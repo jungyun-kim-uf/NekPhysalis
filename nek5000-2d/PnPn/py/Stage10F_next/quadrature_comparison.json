@@ -1,0 +1,74 @@
+{
+  "CONTROL": {
+    "q48_q64_max_absolute": {
+      "20000": {
+        "trial": 5.551115123125783e-16,
+        "equilibrium": 9.43689570931383e-16,
+        "force": 0.0,
+        "pressure_rhs_increment": 3.552713678800501e-15
+      },
+      "40000": {
+        "trial": 5.273559366969494e-16,
+        "equilibrium": 1.887379141862766e-15,
+        "force": 0.0,
+        "pressure_rhs_increment": 8.881784197001252e-16
+      }
+    },
+    "q64_gate": false,
+    "q48_gate": false
+  },
+  "CUT_DEFECT": {
+    "q48_q64_max_absolute": {
+      "20000": {
+        "trial": 6.140921104957897e-14,
+        "equilibrium": 6.035449917618507e-14,
+        "force": 2.6897489333849704e-14,
+        "pressure_rhs_increment": 4.528942940920331e-13
+      },
+      "40000": {
+        "trial": 6.127043317150083e-14,
+        "equilibrium": 6.024347687372256e-14,
+        "force": 2.688679032048582e-14,
+        "pressure_rhs_increment": 4.527044837990631e-13
+      }
+    },
+    "q64_gate": false,
+    "q48_gate": false
+  },
+  "FULL_DEFECT": {
+    "q48_q64_max_absolute": {
+      "20000": {
+        "trial": 4.73232564246473e-15,
+        "equilibrium": 4.6629367034256575e-15,
+        "force": 3.0227082172801252e-15,
+        "pressure_rhs_increment": 3.6752884899226893e-14
+      },
+      "40000": {
+        "trial": 4.73232564246473e-15,
+        "equilibrium": 4.6351811278100286e-15,
+        "force": 3.0235453242151253e-15,
+        "pressure_rhs_increment": 3.6862690395847286e-14
+      }
+    },
+    "q64_gate": false,
+    "q48_gate": false
+  },
+  "CUT_E5": {
+    "q48_q64_max_absolute": {
+      "20000": {
+        "trial": 6.039613253960852e-14,
+        "equilibrium": 2.824407374646398e-13,
+        "force": 2.991067146868176e-14,
+        "pressure_rhs_increment": 5.130000567062876e-13
+      },
+      "40000": {
+        "trial": 6.042388811522414e-14,
+        "equilibrium": 3.3217872896784684e-13,
+        "force": 2.989927690602415e-14,
+        "pressure_rhs_increment": 5.127922824690891e-13
+      }
+    },
+    "q64_gate": false,
+    "q48_gate": false
+  }
+}
