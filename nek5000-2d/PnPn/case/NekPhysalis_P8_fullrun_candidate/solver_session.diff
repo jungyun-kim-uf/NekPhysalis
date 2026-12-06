@@ -1,0 +1,32 @@
+--- original/solver_session.f90
++++ src/solver_session.f90
+@@ -43,6 +43,8 @@
+ 
+ logical::session_ready=.false.
+ integer::session_next=0
++! Retain three accepted states per snapshot for BDF2 replay.
++integer::checkpoint_stride=1
+ character(1024)::session_args(16)
+ contains
+ subroutine read_arg(k,a)
+@@ -290,7 +292,7 @@
+  if(incremental)previous=state
+  state=cs*sol
+  call check_monitor(state(:nx),step)
+- if(len_trim(outpath)>0)then
++ if(len_trim(outpath)>0.and.checkpoint_due(step))then
+   write(tag,'(i0)')rank
+   write(path,'(a,i0,a,a,a)')trim(outpath)//'.step',step,'.rank',trim(tag),'.bin'
+   open(newunit=iunit,file=trim(path),access='stream',form='unformatted',status='replace',convert='little_endian')
+@@ -304,6 +306,11 @@
+  call history(state,m1,c1)
+ session_next=step+1
+ end subroutine
++logical function checkpoint_due(k)
++integer,intent(in)::k
++checkpoint_due=checkpoint_stride<=3.or.modulo(k,checkpoint_stride)>=checkpoint_stride-2.or. &
++ modulo(k,checkpoint_stride)==0.or.k>=laststep-2
++end function
+ subroutine finish_session()
+ if(.not.session_ready.or.session_next/=laststep+1)error stop 'unfinished session'
+ if(rank==0)print '(a)','STAGE15_SESSION_LINEAR_PHYSICAL_GATES_PASS'

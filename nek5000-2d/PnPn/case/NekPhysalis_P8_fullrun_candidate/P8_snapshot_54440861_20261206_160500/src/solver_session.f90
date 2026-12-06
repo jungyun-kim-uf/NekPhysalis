@@ -1,0 +1,615 @@
+! Run with actual GSLIB+MPI or separate serial-only test harness.
+module solver_gate_context
+use iso_fortran_env,only: real64,int64
+use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+use stage14_dist_assembly, only: sum_outer_gs
+use stage15_monitor, only: wall_monitor,load_monitor,monitor_values
+use stage14_coupled_gs
+use stage14_tensor_gs,only: outer_init
+use smoke_comm
+use stage14_fgmres, only: fgmres
+use stage14o_lu, only: patch_lu_solve
+use stage14o_pre, only: block, read_block, solve
+use stage14q_history, only: patch_history,load_history,patch_mc
+implicit none
+type(coupled_context)::C
+integer::ne,nv,np,nq,nx,ni,nu,nn,comm,rank,nproc,lo,hi,iunit,i
+integer(int64),allocatable::lu(:,:),lp(:,:)
+integer,allocatable::pu(:,:),pp(:,:)
+real(real64),allocatable::V(:,:),D(:,:),R(:,:,:),S(:,:,:),Pz(:,:),Q(:,:,:),g(:),w(:),r0(:),mu(:,:),mp(:,:),x(:),u(:,:),p(:,:),y(:),yt(:),ut(:,:),pt(:,:),fu(:,:),fp(:,:)
+real(real64)::expected,dot,err(4)
+character(1024)::path,outpath,casepath,mode
+character(32)::tag
+type(block)::bh,bm,bk
+logical::startup=.false.,monitor_enabled=.false.
+type(wall_monitor)::MON
+integer::h1,h2,h3,h4,h5
+integer::nf,nuL,npL,nt,flag,it,info,j,ne2,nx2,failures,pcalls=0,step,laststep,restart
+type(patch_history)::PH
+real(real64),allocatable::raw0(:,:),fixedu(:,:),pdmask(:,:),m0(:),c0(:),m1(:),c1(:),fixed(:),fm(:),unused(:),state(:),patchwork(:),portwork(:)
+real(real64)::replay,mass_defect,patch_res
+character(1024)::histpath,patchpath,resume_prefix
+integer::resume_step,checkpoint_step
+integer,allocatable::piv(:)
+real(real64),allocatable::K(:,:),LUpatch(:,:),rs(:),cs(:),sU(:,:),sP(:,:),bvec(:),sol(:),known(:),tmp(:),row(:),col(:)
+real(real64)::res,bnorm,errors(4),relres,tol,incnorm,incres,splitdef
+real(real64),allocatable::previous(:),predictor(:),delta_state(:),inc_rhs(:),inc_sol(:),stress(:),J0(:,:),stress_fixed(:)
+logical::incremental=.false.
+character(32)::method
+real(real64)::eta=0._real64
+real(real64),allocatable::Gadd(:,:)
+character(1024)::gradpath,preupdate
+
+
+logical::session_ready=.false.
+integer::session_next=0
+! Retain three accepted states per snapshot for BDF2 replay.
+integer::checkpoint_stride=1
+character(1024)::session_args(16)
+contains
+subroutine read_arg(k,a)
+integer,intent(in)::k
+character(*),intent(out)::a
+a=session_args(k)
+end subroutine
+subroutine initialize_session(args)
+character(*),intent(in)::args(16)
+if(session_ready)error stop 'session already active'
+session_args=args
+call comm_start(comm,rank,nproc)
+call read_arg(1,path)
+open(newunit=iunit,file=trim(path),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+read(iunit)ne,nv,np,nq,nx,ni
+if(nproc>ne)error stop 'more ranks than elements'
+nu=2*nv*nv;nn=np*np
+lo=rank*ne/nproc+1;hi=(rank+1)*ne/nproc
+allocate(V(nq,nv),D(nq,nv),R(nq,nv,2),S(nq,nv,2),Pz(nq,np),Q(nq,np,2),g(nq),w(nq),r0(ne),lu(nu,ne),lp(nn,ne),mu(nu,ne),mp(nn,ne),pu(nu,ne),pp(nn,ne))
+read(iunit)V,D,R,S,Pz,Q,g,w,r0,lu,lp,mu,mp,pu,pp
+C%nx=nx;C%ni=ni;C%rank=rank
+allocate(C%J(nx,nx),C%T(ni,nx),C%S(ni,nx))
+read(iunit)C%J,C%T,C%S
+C%pu=reshape(pu(:,lo:hi),[nu*(hi-lo+1)])
+C%pp=reshape(pp(:,lo:hi),[nn*(hi-lo+1)])
+allocate(x(nx),y(nx),yt(nx),u(nu,ne),p(nn,ne),ut(nu,ne),pt(nn,ne),fu(nu,hi-lo+1),fp(nn,hi-lo+1))
+read(iunit)x,u,p,yt,ut,pt,expected
+close(iunit)
+call outer_init(C%out,hi-lo+1,nv,np,nq,V,D,R,S,Pz,Q,g,w,r0(lo:hi),lu(:,lo:hi),lp(:,lo:hi),mu(:,lo:hi),mp(:,lo:hi),comm,nproc)
+
+nuL=size(C%pu);npL=size(C%pp);nt=nx+nuL+npL
+call read_arg(3,histpath)
+open(newunit=iunit,file=trim(histpath),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+read(iunit)ne2
+if(ne2/=ne)error stop 'history fixture mismatch'
+allocate(raw0(nu,ne),fixedu(nu,ne),pdmask(nn,ne))
+read(iunit)raw0,fixedu,pdmask
+close(iunit)
+call read_arg(6,patchpath)
+if(rank==0)call load_history(PH,trim(patchpath))
+call read_arg(2,path)
+open(newunit=iunit,file=trim(path),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+read(iunit)ne2,nx2
+if(ne2/=ne.or.nx2/=nx)error stop 'fixture mismatch'
+allocate(K(nx,nx),LUpatch(nx,nx),row(nx),col(nx),piv(nx),sU(nu,ne),sP(nn,ne),rs(nt),cs(nt),bvec(nt),sol(nt),known(nt),tmp(nt))
+read(iunit)row,col,K,LUpatch,piv,sU,sP
+call read_block(bh,iunit,ne,lo,hi,C%out%hu,C%out%invu,C%out%mu)
+call read_block(bm,iunit,ne,lo,hi,C%out%hp,C%out%invp,C%out%mp)
+call read_block(bk,iunit,ne,lo,hi,C%out%hp,C%out%invp,reshape(pdmask(:,lo:hi),[npL]))
+close(iunit)
+rs=[row,reshape(sU(:,lo:hi),[nuL]),reshape(sP(:,lo:hi),[npL])]
+cs=rs;cs(:nx)=col
+known=[x,reshape(u(:,lo:hi),[nuL]),reshape(p(:,lo:hi),[npL])]
+bvec=rs*[yt,reshape(ut(:,lo:hi),[nuL]),reshape(pt(:,lo:hi),[npL])]
+call raw_action(known,tmp)
+replay=sqrt(wdot(rs*tmp-bvec,rs*tmp-bvec))/sqrt(wdot(bvec,bvec))
+if(rank==0)print *, 'OPEN_OUTLET_OPERATOR_REPLAY',replay
+if(replay>1.e-10_real64)then
+ call comm_finish(.false.);return
+endif
+allocate(m0(nt),c0(nt),m1(nt),c1(nt),fixed(nt),fm(nt),unused(nt),state(nt),patchwork(nx),portwork(ni))
+call exterior_history(reshape(raw0(:,lo:hi),[nuL]),m0,c0)
+if(rank==0)then
+ m0(:nx)=m0(:nx)+PH%m0
+ c0(:nx)=c0(:nx)+PH%c0
+endif
+! exterior_history returns replicated patch port. Broadcast ONLY the
+! rank-zero additional patch contribution, not the already reduced port.
+! reset and rebuild in a single collective call.
+patchwork=0
+if(rank==0)patchwork=PH%m0
+call broadcast_patch(patchwork)
+if(rank/=0)m0(:nx)=m0(:nx)+patchwork
+patchwork=0
+if(rank==0)patchwork=PH%c0
+call broadcast_patch(patchwork)
+if(rank/=0)c0(:nx)=c0(:nx)+patchwork
+call history(known,m1,c1)
+call exterior_history(reshape(fixedu(:,lo:hi),[nuL]),fm,unused)
+call fixed_action(fixed)
+! BDF1 startup check in the actual BDF2 representation:
+! A1=A2-125*M, fixed1=fixed2-125*M_fixed.
+call raw_action(known,tmp)
+tmp=rs*(tmp-125._real64*(m1-fm)-(250._real64*m0-c0-(fixed-125._real64*fm)))
+bvec=rs*(250._real64*m0-c0-(fixed-125._real64*fm))
+replay=sqrt(wdot(tmp,tmp))/sqrt(wdot(bvec,bvec))
+if(rank==0)print *, 'BDF1_HISTORY_REPLAY',replay
+if(replay>1.e-8_real64)then
+ call comm_finish(.false.);return
+endif
+call read_arg(4,outpath)
+call read_arg(5,path)
+tol=1.e-11_real64;if(len_trim(path)>0)read(path,*)tol
+call read_arg(7,path)
+laststep=3;if(len_trim(path)>0)read(path,*)laststep
+call read_arg(8,path)
+restart=20;if(len_trim(path)>0)read(path,*)restart
+state=known
+call read_arg(9,path)
+if(len_trim(path)>0)then
+ open(newunit=iunit,file=trim(path),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+ read(iunit)ne2
+ if(ne2/=ne)error stop 'new initial fixture mismatch'
+ read(iunit, iostat=info)u
+ close(iunit)
+ if(info/=0)error stop 'new initial fixture read failure'
+ if(maxval(abs(u-raw0),mask=pu>0)>1.e-13_real64)error stop 'new initial port mismatch'
+ if(maxval(abs(u-fixedu),mask=(mu==0.and.pu==0))>1.e-13_real64)error stop 'new initial BC mismatch'
+ raw0=u
+ call exterior_history(reshape(raw0(:,lo:hi),[nuL]),m0,c0)
+ patchwork=0
+ if(rank==0)patchwork=PH%m0
+ call broadcast_patch(patchwork)
+ m0(:nx)=m0(:nx)+patchwork
+ patchwork=0
+ if(rank==0)patchwork=PH%c0
+ call broadcast_patch(patchwork)
+ c0(:nx)=c0(:nx)+patchwork
+ state=0
+ state(nx+1:nx+nuL)=reshape(raw0(:,lo:hi),[nuL])*C%out%mu
+ startup=.true.
+ if(rank==0)print *, 'NEW_BDF1_STARTUP'
+endif
+i=2
+if(startup)i=1
+call read_arg(12,path)
+if(len_trim(path)==0)error stop 'exact monitor required'
+if(rank==0)then
+ call load_monitor(MON,trim(path),nx)
+ monitor_enabled=.true.
+endif
+call read_arg(13,method)
+incremental=trim(method)=='increment'.or.trim(method)=='extrapolate'
+if(len_trim(method)>0.and..not.incremental.and.trim(method)/='standard')error stop 'unknown solve method'
+if(incremental)then
+ allocate(previous(nt),predictor(nt),delta_state(nt),inc_rhs(nt),inc_sol(nt),stress(nt),stress_fixed(nt))
+ if(rank==0)then
+  allocate(J0(nx,nx))
+  J0=C%J-375._real64*PH%H
+ endif
+ call fixed_stress_action(stress_fixed)
+endif
+call read_arg(10,resume_prefix)
+call read_arg(11,path)
+resume_step=1
+if(len_trim(path)>0)read(path,*)resume_step
+if(incremental.and.(len_trim(resume_prefix)==0.or.resume_step<3))error stop 'increment requires BDF2 restart >=3'
+call read_arg(14,gradpath)
+call read_arg(15,path)
+if(len_trim(path)>0)read(path,*)eta
+if(.not.ieee_is_finite(eta).or.eta/=4._real64)error stop 'Stage15L requires eta=4'
+call read_arg(16,preupdate)
+if(len_trim(gradpath)==0.or.len_trim(preupdate)==0)error stop 'missing localized matrix or updated factor'
+if(resume_step<100.or.laststep>40000.or.laststep<=resume_step.or..not.incremental)error stop 'invalid fixed-operator session range'
+! Original operator through step 100; eta=4 from step 101 onward.
+if(resume_step>=101)call activate_localized()
+if(len_trim(resume_prefix)>0)then
+ if(.not.startup)error stop 'resume requires S32 initial file'
+ if(resume_step<1.or.resume_step>laststep)error stop 'invalid resume step'
+ if(resume_step==1)then
+  call read_checkpoint(resume_prefix,1,state)
+  step=1
+  bvec=rs*(250._real64*m0-c0-(fixed-125._real64*fm))
+ else
+  ! Verify last accepted BDF2 equation using its actual two previous states.
+  ! For step 2 the history at t=0 is already supplied by S32 initialization.
+  if(resume_step>=3)then
+   call read_checkpoint(resume_prefix,resume_step-2,state)
+   call history(state,m0,c0)
+  endif
+  call read_checkpoint(resume_prefix,resume_step-1,state)
+  if(incremental)previous=state
+  call history(state,m1,c1)
+  call read_checkpoint(resume_prefix,resume_step,state)
+  step=resume_step
+  bvec=rs*(250._real64*(2*m1-.5_real64*m0)-(2*c1-c0)-fixed)
+ endif
+ call scaled_action(state/cs,tmp)
+ tmp=tmp-bvec
+ relres=sqrt(wdot(tmp,tmp))/sqrt(wdot(bvec,bvec))
+ patch_res=norm2(tmp(:nx))/max(norm2(bvec(:nx)),tiny(1._real64))
+ if(rank==0)print *, 'CHECKPOINT_BDF_REPLAY',resume_step,relres,patch_res
+ if(.not.ieee_is_finite(relres).or..not.ieee_is_finite(patch_res).or. &
+    relres>1.e-11_real64.or.patch_res>1.e-8_real64)error stop 'checkpoint failed BDF equation gates'
+ if(resume_step>1)then
+  m0=m1;c0=c1
+ endif
+ call history(state,m1,c1)
+ call check_monitor(state(:nx),resume_step)
+ i=resume_step+1
+endif
+if(resume_step==100)call activate_localized()
+session_next=i
+session_ready=.true.
+end subroutine
+subroutine advance_session()
+if(.not.session_ready.or.session_next>laststep)error stop 'session not ready or finished'
+step=session_next
+ if(step==1)then
+  bvec=rs*(250._real64*m0-c0-(fixed-125._real64*fm))
+ else
+  bvec=rs*(250._real64*(2*m1-.5_real64*m0)-(2*c1-c0)-fixed)
+ endif
+ bnorm=sqrt(wdot(bvec,bvec))
+ sol=state/cs;failures=0;pcalls=0
+ if(incremental)then
+  ! Recenter the SAME BDF2 equation about the last accepted state.
+  predictor=state
+  delta_state=state-previous
+  call homogeneous_mass(delta_state,inc_rhs)
+  if(trim(method)=='extrapolate')then
+   predictor=state+delta_state
+   call raw_stress_action(predictor,stress)
+   inc_rhs=rs*(-250._real64*inc_rhs-(2*c1-c0)-stress-stress_fixed)
+  else
+   call raw_stress_action(state,stress)
+   inc_rhs=rs*(125._real64*inc_rhs-(2*c1-c0)-stress-stress_fixed)
+  endif
+  incnorm=sqrt(wdot(inc_rhs,inc_rhs))
+  call scaled_action(predictor/cs,tmp)
+  tmp=bvec-tmp-inc_rhs
+  splitdef=sqrt(wdot(tmp,tmp))/max(incnorm,tiny(1._real64))
+  if(rank==0)print *, 'INCREMENT_RHS',step,incnorm/bnorm,splitdef
+  if(.not.ieee_is_finite(splitdef).or.splitdef>1.e-6_real64)error stop 'increment split identity failure'
+  inc_sol=0
+  call fgmres(scaled_action,precondition,wdot,inc_rhs,inc_sol,restart,160,tol,0._real64,it,res,flag)
+  call scaled_action(inc_sol,tmp)
+  tmp=tmp-inc_rhs
+  incres=sqrt(wdot(tmp,tmp))/max(incnorm,tiny(1._real64))
+  if(rank==0)print *, 'INCREMENT_RESIDUAL',step,incres
+  if(.not.ieee_is_finite(incres).or.incres>max(10*tol,1.e-12_real64))error stop 'increment residual gate'
+  sol=predictor/cs+inc_sol
+ else
+  call fgmres(scaled_action,precondition,wdot,bvec,sol,restart,160,tol,0._real64,it,res,flag)
+ endif
+ call scaled_action(sol,tmp)
+ tmp=tmp-bvec
+ relres=sqrt(wdot(tmp,tmp))/bnorm
+ patch_res=norm2(tmp(:nx))/max(norm2(bvec(:nx)),tiny(1._real64))
+ if(rank==0)print *, 'STEP',step,'ITERATIONS',it,'STATUS',flag,'SUBFAIL',failures,'RELRES',relres,'PATCH_RES',patch_res
+ if(flag/=0.or.failures/=0.or..not.ieee_is_finite(relres).or..not.ieee_is_finite(patch_res).or. &
+    relres>1.e-11_real64.or.patch_res>1.e-8_real64)then
+  call comm_finish(.false.);return
+ endif
+ if(incremental)previous=state
+ state=cs*sol
+ call check_monitor(state(:nx),step)
+ if(len_trim(outpath)>0.and.checkpoint_due(step))then
+  write(tag,'(i0)')rank
+  write(path,'(a,i0,a,a,a)')trim(outpath)//'.step',step,'.rank',trim(tag),'.bin'
+  open(newunit=iunit,file=trim(path),access='stream',form='unformatted',status='replace',convert='little_endian')
+  write(iunit)nx,nuL,npL,lo,hi
+  write(iunit)state
+  close(iunit)
+ endif
+ if(step>1)then
+  m0=m1;c0=c1
+ endif
+ call history(state,m1,c1)
+session_next=step+1
+end subroutine
+logical function checkpoint_due(k)
+integer,intent(in)::k
+checkpoint_due=checkpoint_stride<=3.or.modulo(k,checkpoint_stride)>=checkpoint_stride-2.or. &
+ modulo(k,checkpoint_stride)==0.or.k>=laststep-2
+end function
+subroutine finish_session()
+if(.not.session_ready.or.session_next/=laststep+1)error stop 'unfinished session'
+if(rank==0)print '(a)','STAGE15_SESSION_LINEAR_PHYSICAL_GATES_PASS'
+session_ready=.false.
+call comm_finish(.true.)
+end subroutine
+! Export the accepted exterior trial state including live interface and
+! fixed boundary data. It remains in the solver's native P8/P6 representation.
+! This is a copy, NOT a push into Nek5000 COMMON or a physical inner-solid field.
+subroutine export_exterior(uu,pv,first,last,accepted_step)
+real(real64),intent(out)::uu(:,:),pv(:,:)
+integer,intent(out)::first,last,accepted_step
+real(real64)::trace(ni)
+integer::j,k,e
+if(.not.session_ready)error stop 'no active session'
+if(any(shape(uu)/=[nu,hi-lo+1]).or.any(shape(pv)/=[nn,hi-lo+1]))error stop 'export shape'
+trace=matmul(C%T,state(:nx))
+uu=reshape(state(nx+1:nx+nuL)*C%out%mu,[nu,hi-lo+1])+fixedu(:,lo:hi)
+pv=reshape(state(nx+nuL+1:)*C%out%mp,[nn,hi-lo+1])
+do e=1,hi-lo+1
+ do j=1,nu
+  k=pu(j,lo+e-1)
+  if(k>0)uu(j,e)=trace(k)
+ enddo
+ do j=1,nn
+  k=pp(j,lo+e-1)
+  if(k>0)pv(j,e)=trace(k)
+ enddo
+enddo
+first=lo;last=hi;accepted_step=session_next-1
+end subroutine
+subroutine check_monitor(a,k)
+real(real64),intent(in)::a(nx)
+integer,intent(in)::k
+real(real64)::v(12),bad(1)
+bad=0
+if(rank==0)then
+ if(.not.monitor_enabled)error stop 'missing rank-zero exact monitor'
+ call monitor_values(MON,a,v)
+ write(*,'(a,1x,i0,12(1x,es24.16))') 'EXACT_WALL_FORCE_CLOSURE',k,v
+ flush(6)
+ if(maxval(v(1:2))>1.e-4_real64.or.maxval(v(3:4))>1.e-3_real64.or.v(10)>1.e-8_real64)bad=1
+endif
+call comm_max(bad)
+if(bad(1)>0)then
+ call comm_finish(.false.)
+ error stop 'exact physical acceptance failed'
+endif
+end subroutine
+subroutine activate_localized()
+! coupled_apply uses the replicated C%J on EVERY rank.
+! J0 is required only by rank zero in raw_stress_action.
+ allocate(Gadd(nx,nx))
+ open(newunit=iunit,file=trim(gradpath),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+ read(iunit)nx2
+ if(nx2/=nx)error stop 'grad-div shape'
+ read(iunit)Gadd
+ close(iunit)
+ if(.not.all(ieee_is_finite(Gadd)))error stop 'nonfinite grad-div matrix'
+ C%J=C%J+eta*Gadd
+ if(rank==0)J0=J0+eta*Gadd
+ deallocate(Gadd)
+ if(rank==0)print *, 'LOCALIZED_VOLUME_GRADDIV',eta
+open(newunit=iunit,file=trim(preupdate),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+read(iunit)nx2,expected
+if(nx2/=nx.or.expected/=eta)error stop 'updated patch factor metadata mismatch'
+read(iunit)K,LUpatch,piv
+close(iunit)
+if(.not.all(ieee_is_finite(K)).or..not.all(ieee_is_finite(LUpatch)))error stop 'invalid updated patch factor'
+if(rank==0)print *, 'UPDATED_PATCH_SCHUR_FACTOR',eta
+end subroutine
+subroutine read_checkpoint(prefix,k,a)
+character(*),intent(in)::prefix
+integer,intent(in)::k
+real(real64),intent(out)::a(nt)
+character(1024)::fname
+character(32)::rstr
+integer::iu,ios,h(5)
+integer(int64)::bytes
+real(real64)::delta(1),patch(nx),shared_u(nuL),shared_p(npL)
+write(rstr,'(i0)')rank
+write(fname,'(a,i0,a,a,a)')trim(prefix)//'.step',k,'.rank',trim(rstr),'.bin'
+open(newunit=iu,file=trim(fname),access='stream',form='unformatted',status='old',action='read',convert='little_endian')
+inquire(unit=iu,size=bytes)
+if(bytes/=20_int64+8_int64*nt)error stop 'checkpoint byte count mismatch'
+read(iu,iostat=ios)h
+if(ios/=0)error stop 'checkpoint header read failure'
+if(any(h/=[nx,nuL,npL,lo,hi]))error stop 'checkpoint partition mismatch'
+read(iu,iostat=ios)a
+close(iu)
+if(ios/=0)error stop 'checkpoint payload read failure'
+delta(1)=0
+if(.not.all(ieee_is_finite(a)))delta(1)=1
+call comm_max(delta)
+if(delta(1)>0)error stop 'checkpoint nonfinite state'
+patch=0
+if(rank==0)patch=a(:nx)
+call broadcast_patch(patch)
+delta(1)=maxval(abs(a(:nx)-patch))/max(1._real64,maxval(abs(patch)))
+call comm_max(delta)
+if(delta(1)>1.e-13_real64)error stop 'checkpoint patch replication mismatch'
+! Do not repair corrupted data. Check free trial-vector replicas.
+shared_u=a(nx+1:nx+nuL)
+shared_p=a(nx+nuL+1:)
+call sum_outer_gs(C%out%hu,shared_u,nuL)
+call sum_outer_gs(C%out%hp,shared_p,npL)
+delta(1)=max(maxval(abs(shared_u*C%out%invu-a(nx+1:nx+nuL))), &
+             maxval(abs(shared_p*C%out%invp-a(nx+nuL+1:))))/max(1._real64,maxval(abs(a(nx+1:))))
+delta(1)=max(delta(1),maxval(abs(a(nx+1:nx+nuL)*(1-C%out%mu))), &
+                     maxval(abs(a(nx+nuL+1:)*(1-C%out%mp))))
+call comm_max(delta)
+if(delta(1)>1.e-12_real64)error stop 'checkpoint shared/masked coordinate mismatch'
+if(rank==0)print *, 'CHECKPOINT_STATE_PASS',k,delta(1)
+end subroutine
+subroutine broadcast_patch(a)
+real(real64),intent(inout)::a(:)
+real(real64)::work(size(a))
+call gop(a,work,'+  ',size(a))
+end subroutine
+subroutine port_rows(fu,fp,include_pressure,port)
+real(real64),intent(in)::fu(:),fp(:)
+logical,intent(in)::include_pressure
+real(real64),intent(out)::port(nx)
+real(real64)::r(ni),work(ni)
+integer i,j
+r=0
+do i=1,nuL
+ j=C%pu(i)
+ if(j>0)r(j)=r(j)+C%out%invu(i)*fu(i)
+enddo
+if(include_pressure)then
+ do i=1,npL
+  j=C%pp(i)
+  if(j>0)r(j)=r(j)+C%out%invp(i)*fp(i)
+ enddo
+endif
+call gop(r,work,'+  ',ni)
+port=matmul(transpose(C%S),r)
+end subroutine
+subroutine exterior_history(uu,m,c0)
+use stage14_tensor_gs,only:outer_apply
+real(real64),intent(in)::uu(nuL)
+real(real64),intent(out)::m(nt),c0(nt)
+real(real64)::fu0(nuL),fp0(npL),zero(npL)
+zero=0;m=0;c0=0
+call outer_apply(C%out,uu,zero,fu0,fp0,0._real64,0._real64,1._real64,0,.false.)
+call port_rows(fu0,fp0,.false.,m(:nx))
+m(nx+1:nx+nuL)=fu0*C%out%mu
+call outer_apply(C%out,uu,zero,fu0,fp0,0._real64,0._real64,0._real64,1,.false.)
+call port_rows(fu0,fp0,.false.,c0(:nx))
+c0(nx+1:nx+nuL)=fu0*C%out%mu
+end subroutine
+subroutine history(a,m,c0)
+real(real64),intent(in)::a(nt)
+real(real64),intent(out)::m(nt),c0(nt)
+real(real64)::uu(nuL),trace(ni),pm(nx),pc(nx),dd,dm(1)
+integer i,j
+trace=matmul(C%T,a(:nx));uu=a(nx+1:nx+nuL)*C%out%mu+reshape(fixedu(:,lo:hi),[nuL])
+do i=1,nuL
+ j=C%pu(i)
+ if(j>0)uu(i)=trace(j)
+enddo
+call exterior_history(uu,m,c0)
+pm=0;pc=0;dd=0
+if(rank==0)call patch_mc(PH,a(:nx),pm,pc,dd)
+dm(1)=dd;call comm_max(dm)
+if(rank==0)print *, 'PATCH_MASS_REPLAY',dm(1)
+if(dm(1)>1.e-9_real64)error stop 'patch mass replay failed'
+call broadcast_patch(pm);call broadcast_patch(pc)
+m(:nx)=m(:nx)+pm;c0(:nx)=c0(:nx)+pc
+end subroutine
+subroutine fixed_action(y)
+use stage14_tensor_gs,only:outer_apply
+real(real64),intent(out)::y(nt)
+real(real64)::fu0(nuL),fp0(npL),zero(npL),uu(nuL)
+zero=0;uu=reshape(fixedu(:,lo:hi),[nuL])
+call outer_apply(C%out,uu,zero,fu0,fp0,.02_real64,1._real64,375._real64,0,.false.)
+call port_rows(fu0,fp0,.true.,y(:nx))
+y(nx+1:nx+nuL)=fu0*C%out%mu;y(nx+nuL+1:)=fp0*C%out%mp
+end subroutine
+function wdot(a,b) result(d)
+real(real64),intent(in)::a(:),b(:)
+real(real64)::d
+d=coupled_dot(C,a(:nx),a(nx+1:nx+nuL),a(nx+nuL+1:),b(:nx),b(nx+1:nx+nuL),b(nx+nuL+1:))
+end function
+subroutine raw_action(a,b)
+real(real64),intent(in)::a(:)
+real(real64),intent(out)::b(:)
+call coupled_apply(C,a(:nx),a(nx+1:nx+nuL),a(nx+nuL+1:),b(:nx),b(nx+1:nx+nuL),b(nx+nuL+1:),375._real64)
+end subroutine
+subroutine homogeneous_mass(a,m)
+use stage14_tensor_gs,only:outer_apply
+real(real64),intent(in)::a(nt)
+real(real64),intent(out)::m(nt)
+real(real64)::uu(nuL),trace(ni),pm(nx),fu0(nuL),fp0(npL),zero(npL)
+integer i,j
+trace=matmul(C%T,a(:nx))
+uu=a(nx+1:nx+nuL)*C%out%mu
+do i=1,nuL
+ j=C%pu(i)
+ if(j>0)uu(i)=trace(j)
+enddo
+zero=0;m=0
+call outer_apply(C%out,uu,zero,fu0,fp0,0._real64,0._real64,1._real64,0,.false.)
+call port_rows(fu0,fp0,.false.,m(:nx))
+m(nx+1:nx+nuL)=fu0*C%out%mu
+pm=0
+if(rank==0)pm=matmul(PH%H,a(:nx))
+call broadcast_patch(pm)
+m(:nx)=m(:nx)+pm
+end subroutine
+subroutine raw_stress_action(a,b)
+use stage14_tensor_gs,only:outer_apply
+real(real64),intent(in)::a(nt)
+real(real64),intent(out)::b(nt)
+real(real64)::uu(nuL),pv(npL),trace(ni),fu0(nuL),fp0(npL),port(nx),px(nx)
+integer i,j
+trace=matmul(C%T,a(:nx))
+uu=a(nx+1:nx+nuL)*C%out%mu
+pv=a(nx+nuL+1:)*C%out%mp
+do i=1,nuL
+ j=C%pu(i)
+ if(j>0)uu(i)=trace(j)
+enddo
+do i=1,npL
+ j=C%pp(i)
+ if(j>0)pv(i)=trace(j)
+enddo
+call outer_apply(C%out,uu,pv,fu0,fp0,.02_real64,1._real64,0._real64,0,.false.)
+call port_rows(fu0,fp0,.true.,port)
+px=0
+if(rank==0)px=matmul(J0,a(:nx))
+call broadcast_patch(px)
+b(:nx)=px+port
+b(nx+1:nx+nuL)=fu0*C%out%mu
+b(nx+nuL+1:)=fp0*C%out%mp
+end subroutine
+subroutine fixed_stress_action(b)
+use stage14_tensor_gs,only:outer_apply
+real(real64),intent(out)::b(nt)
+real(real64)::uu(nuL),zero(npL),fu0(nuL),fp0(npL)
+uu=reshape(fixedu(:,lo:hi),[nuL]);zero=0
+call outer_apply(C%out,uu,zero,fu0,fp0,.02_real64,1._real64,0._real64,0,.false.)
+call port_rows(fu0,fp0,.true.,b(:nx))
+b(nx+1:nx+nuL)=fu0*C%out%mu
+b(nx+nuL+1:)=fp0*C%out%mp
+end subroutine
+subroutine scaled_action(a,b)
+real(real64),intent(in)::a(:)
+real(real64),intent(out)::b(:)
+real(real64)::m(nt)
+call raw_action(cs*a,b)
+if(startup.and.step==1)then
+ call homogeneous_mass(cs*a,m)
+ b=b-125._real64*m
+endif
+b=rs*b
+end subroutine
+subroutine outer_pre(a,b)
+real(real64)::a(:),b(:)
+real(real64)::hu(nuL),q(npL),g0(npL),w(npL),f0(nuL),z0(nuL),zu(nuL),zp(npL)
+integer f
+zu=0;zp=0
+call solve(bh,a(:nuL),hu,f);failures=failures+f
+call outer_apply(C%out,hu,zp,f0,g0,.02_real64,1._real64,375._real64,0,.true.)
+g0=g0-a(nuL+1:)
+call solve(bm,g0,q,f);failures=failures+f
+call solve(bk,g0,w,f);failures=failures+f
+q=1.04_real64*q+375._real64*w
+call outer_apply(C%out,zu,q,f0,g0,.02_real64,1._real64,375._real64,0,.true.)
+call solve(bh,f0,z0,f);failures=failures+f
+b=[hu-z0,q]
+end subroutine
+subroutine precondition(a,b)
+real(real64),intent(in)::a(:)
+real(real64),intent(out)::b(:)
+real(real64)::r(nt),v(nt),w(nt),dx(nx),delta(nx),rv(nx)
+integer f
+r=a/rs;v=0
+call outer_pre(r(nx+1:),v(nx+1:))
+call raw_action(v,w)
+rv=r(:nx)-w(:nx)
+dx=row*rv
+call patch_lu_solve(LUpatch,piv,dx,f)
+if(f/=0)error stop 'patch solve'
+dx=col*dx
+delta=row*(rv-matmul(K,dx))
+call patch_lu_solve(LUpatch,piv,delta,f)
+if(f/=0)error stop 'patch refinement solve'
+dx=dx+col*delta
+v=0;v(:nx)=dx
+call raw_action(v,w)
+b(:nx)=dx
+call outer_pre(r(nx+1:)-w(nx+1:),b(nx+1:))
+b=b/cs
+pcalls=pcalls+1
+if(rank==0.and.ne>1000)then
+ print *,"PRECONDITION_CALL",pcalls,"SUBFAIL",failures
+ flush(6)
+endif
+end subroutine
+end module

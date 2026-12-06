@@ -1,0 +1,206 @@
+{
+  "start": 124,
+  "end": 136,
+  "remaining_job_walltime_s": 345275.0,
+  "regression_abs_limits": {
+    "normal_rms": 1e-08,
+    "slip_rms": 1e-08,
+    "max_penetration": 1e-07,
+    "max_slip": 1e-07,
+    "absolute_leakage": 1e-11,
+    "cd_pressure": 1e-07,
+    "cd_viscous": 1e-07,
+    "cd_lamb_pressure": 1e-07,
+    "cd_lamb_viscous": 1e-07,
+    "coefficient_closure": 1e-08,
+    "pressure_map_rms": 1e-07,
+    "traction_map_rms": 1e-07
+  },
+  "min_speedup": 1.1,
+  "modes": {
+    "legacy": {
+      "median_step_s": 14.283879299999999,
+      "mean_step_s": 14.27339665,
+      "max_step_s": 14.3842154,
+      "mean_iterations": 40,
+      "total_inner_calls": 3840.0,
+      "total_patch_calls": 960.0,
+      "regression": "reference",
+      "historical_max_abs_difference": {
+        "normal_rms": 1.1914657927143587e-15,
+        "slip_rms": 3.1175030285988885e-15,
+        "max_penetration": 7.0663582805462525e-15,
+        "max_slip": 2.3892789432859978e-14,
+        "absolute_leakage": 3.2602036220831873e-19,
+        "cd_pressure": 3.0863367417310883e-12,
+        "cd_viscous": 1.3164469514492794e-13,
+        "cd_lamb_pressure": 3.07603942317769e-12,
+        "cd_lamb_viscous": 1.8826606940081092e-13,
+        "coefficient_closure": 7.772625070655257e-15,
+        "pressure_map_rms": 4.2759545904047513e-13,
+        "traction_map_rms": 3.6799729929981595e-13
+      }
+    },
+    "exact": {
+      "median_step_s": 5.66333148,
+      "mean_step_s": 5.56172648125,
+      "max_step_s": 7.39172364,
+      "mean_iterations": 17.5,
+      "total_inner_calls": 1680.0,
+      "total_patch_calls": 420.0,
+      "monitor_max_abs_difference": {
+        "normal_rms": 1.2834211585410535e-15,
+        "slip_rms": 1.0336053343606486e-15,
+        "max_penetration": 1.068188802859425e-14,
+        "max_slip": 1.4752090133772662e-14,
+        "absolute_leakage": 3.410765583151669e-19,
+        "cd_pressure": 9.823467039815625e-11,
+        "cd_viscous": 1.1298184610097906e-12,
+        "cd_lamb_pressure": 9.82347536648831e-11,
+        "cd_lamb_viscous": 1.1322609516639659e-12,
+        "coefficient_closure": 1.110834018329332e-14,
+        "pressure_map_rms": 1.2534855098333963e-11,
+        "traction_map_rms": 1.0741768585731393e-11
+      },
+      "checkpoint_regression": {
+        "134": {
+          "raw_rms": [
+            4.68694934831021e-10,
+            1.6708703525569153e-15,
+            2.792172554178504e-11
+          ],
+          "raw_relative": [
+            3.470429681712055e-10,
+            2.3968822623714275e-15,
+            1.787311873232032e-08
+          ],
+          "raw_max": [
+            8.42846836768274e-09,
+            2.8632651805082787e-13,
+            8.26783884411153e-11
+          ]
+        },
+        "135": {
+          "raw_rms": [
+            3.875374736814155e-10,
+            1.963128784014811e-15,
+            1.8897912748878925e-12
+          ],
+          "raw_relative": [
+            2.8686710669225813e-10,
+            2.816130348464192e-15,
+            1.2096314018917911e-09
+          ],
+          "raw_max": [
+            6.188180357025175e-09,
+            1.826871987020695e-13,
+            6.170998781418469e-11
+          ]
+        },
+        "136": {
+          "raw_rms": [
+            4.478045797614672e-10,
+            1.913242468435654e-15,
+            6.841973600954902e-12
+          ],
+          "raw_relative": [
+            3.3138112175166426e-10,
+            2.7445679534358106e-15,
+            4.379270226654956e-09
+          ],
+          "raw_max": [
+            4.061609715222403e-09,
+            1.0097478408965799e-12,
+            7.095939114076799e-11
+          ]
+        }
+      },
+      "regression": "PASS",
+      "speedup": 2.5221690360953404,
+      "projected_remaining_s": 272715.655342464,
+      "fits_allocation": true,
+      "eligible": true
+    },
+    "triangular": {
+      "median_step_s": 4.052863905,
+      "mean_step_s": 4.12093317125,
+      "max_step_s": 5.52725389,
+      "mean_iterations": 22.916666666666668,
+      "total_inner_calls": 1100.0,
+      "total_patch_calls": 550.0,
+      "monitor_max_abs_difference": {
+        "normal_rms": 7.235678499106272e-16,
+        "slip_rms": 4.739376979992385e-16,
+        "max_penetration": 1.0482519025062809e-14,
+        "max_slip": 1.6425993785400413e-14,
+        "absolute_leakage": 1.8035835090113705e-19,
+        "cd_pressure": 7.661885015330938e-12,
+        "cd_viscous": 1.3672396548258803e-13,
+        "cd_lamb_pressure": 7.63240859402714e-12,
+        "cd_lamb_viscous": 1.671163207817017e-13,
+        "coefficient_closure": 1.337802944675269e-14,
+        "pressure_map_rms": 1.475632116498815e-12,
+        "traction_map_rms": 1.2594647547103932e-12
+      },
+      "checkpoint_regression": {
+        "134": {
+          "raw_rms": [
+            3.2016678959596545e-10,
+            8.006873420140702e-16,
+            1.7340516843686767e-12
+          ],
+          "raw_relative": [
+            2.3706599904112226e-10,
+            1.1485949731778947e-15,
+            1.1099927042947365e-09
+          ],
+          "raw_max": [
+            4.089693472764111e-09,
+            7.627232179174825e-14,
+            1.8140385027454187e-11
+          ]
+        },
+        "135": {
+          "raw_rms": [
+            3.3373987701132496e-10,
+            1.1214399429800885e-15,
+            2.7265096016461868e-12
+          ],
+          "raw_relative": [
+            2.470444780387184e-10,
+            1.6087182273123623e-15,
+            1.7452041797083418e-09
+          ],
+          "raw_max": [
+            1.488914669334207e-08,
+            4.480860127387132e-13,
+            1.0227714508648234e-11
+          ]
+        },
+        "136": {
+          "raw_rms": [
+            1.937851915528668e-10,
+            1.2765034280396236e-15,
+            2.6620536958077655e-12
+          ],
+          "raw_relative": [
+            1.4340352255856022e-10,
+            1.8311586005683177e-15,
+            1.7038727670888273e-09
+          ],
+          "raw_max": [
+            2.7039579464371855e-09,
+            6.781242234410456e-13,
+            1.3099285545159489e-11
+          ]
+        }
+      },
+      "regression": "PASS",
+      "speedup": 3.5243915499797667,
+      "projected_remaining_s": 198932.255926452,
+      "fits_allocation": true,
+      "eligible": true
+    }
+  },
+  "selected": "triangular"
+}

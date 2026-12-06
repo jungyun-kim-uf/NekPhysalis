@@ -1,0 +1,6 @@
+JobID           JobName    Account  Partition      State    Elapsed ElapsedRaw  Timelimit  AllocCPUS    CPUTime   TotalCPU     MaxRSS ExitCode 
+------------ ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- -------- 
+54440861     physalisP+     bala1s  hpg-turin    RUNNING   04:19:53      15593 4-00:00:00         32 5-18:36:16   00:00:00                 0:0 
+54440861.ba+      batch     bala1s               RUNNING   04:19:53      15593                    32 5-18:36:16   00:00:00                 0:0 
+54440861.ex+     extern     bala1s               RUNNING   04:19:53      15593                    32 5-18:36:16   00:00:00                 0:0 
+54440861.0   full_p8_m+     bala1s               RUNNING   04:19:42      15582                    32 5-18:30:24   00:00:00                 0:0 

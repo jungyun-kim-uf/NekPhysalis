@@ -1,0 +1,29 @@
+JobId=54440861 JobName=physalisP08full
+   UserId=jungyun.kim(43785) GroupId=bala1s(5006) MCS_label=N/A
+   Priority=55489 Nice=0 Account=bala1s QOS=bala1s
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=04:19:53 TimeLimit=4-00:00:00 TimeMin=N/A
+   SubmitTime=2026-12-06T11:43:34 EligibleTime=2026-12-06T11:43:34
+   AccrueTime=2026-12-06T11:43:34
+   StartTime=2026-12-06T11:45:30 EndTime=2026-12-10T11:45:30 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-06T11:45:30 Scheduler=Backfill
+   Partition=hpg-turin AllocNode:Sid=login9:3441688
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=c0609a-s18
+   BatchHost=c0609a-s18
+   NumNodes=1 NumCPUs=32 NumTasks=32 CPUs/Task=1 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=32,mem=128G,node=1,billing=32
+   AllocTRES=cpu=32,mem=128G,node=1,billing=32
+   Socks/Node=* NtasksPerN:B:S:C=32:0:*:* CoreSpec=*
+   MinCPUsNode=32 MinMemoryCPU=4G MinTmpDiskNode=0
+   Features=(null) DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-stage1-Temporal_constraint_preservation/NekPhysalis_P8_fullrun_candidate/full_p8.slurm
+   SubmitLine=sbatch --parsable --time=4-00:00:00 --export=ALL full_p8.slurm
+   WorkDir=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-stage1-Temporal_constraint_preservation/NekPhysalis_P8_fullrun_candidate
+   StdErr=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-stage1-Temporal_constraint_preservation/NekPhysalis_P8_fullrun_candidate/full_p8_54440861.err
+   StdIn=/dev/null
+   StdOut=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-stage1-Temporal_constraint_preservation/NekPhysalis_P8_fullrun_candidate/full_p8_54440861.out
+   TresPerTask=cpu=1
+

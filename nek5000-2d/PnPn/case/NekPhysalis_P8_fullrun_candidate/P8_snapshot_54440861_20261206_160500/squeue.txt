@@ -1,0 +1,2 @@
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+          54440861 hpg-turin physalis jungyun.  R    4:19:53      1 c0609a-s18
