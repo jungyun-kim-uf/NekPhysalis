@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "P": 5,
+    "kind": "extension",
+    "base": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+    "source": "nek5000-2d/PnPn-2/verification/U20_spectral_convergence/P12",
+    "h_a": 1,
+    "HN": 3,
+    "GL": 48,
+    "q_a": 1.14,
+    "cages": "Uout-S1/Pin-S1",
+    "ranks": 32,
+    "dt": 2e-05,
+    "numSteps": 1000,
+    "writeInterval": 250,
+    "extension": "jet6,k1 live Lamb minimum interior energy",
+    "scope": "Stage002 low-P cold-start feasibility probe; not independent BF validation",
+    "same_kernel_as": "P12_extension"
+  },
+  "fields": [
+    {
+      "step": 245,
+      "time": 0.00488,
+      "file": "set0.f00001",
+      "sha256": "996604d2988aa91b10e43c258df495b6d4dbe8bde37d6baad794dd893728f6cc",
+      "Un_RMS": 2.9072817767533494,
+      "Ut_RMS": 7.652081308404479,
+      "Un_sample_max": 8.26195030957788,
+      "Ut_sample_max": 22.859241141900092,
+      "net_flux_normalized": 0.29185657807016285,
+      "absolute_flux_normalized": 1.9726660299072438,
+      "surface_div_RMS_a_Uinf": 100.01639490584824,
+      "near_shell_div_RMS_a_Uinf": 90.06426581843874,
+      "exterior_sample_div_RMS_a_Uinf": 3.658407807130664,
+      "native_interior_max_Uinf": 233.37308603715158,
+      "raw_surface_Cd_pressure": 679.7391398838378,
+      "raw_surface_Cd_viscous": 2.3032282806420943,
+      "raw_surface_Cd_total": 682.0423681644799,
+      "affine_max": 5.551115123125783e-16
+    }
+  ],
+  "errors": [],
+  "final_step_present": false,
+  "scope": "actual cold-start numerical fields; no independent BF comparison at short time"
+}

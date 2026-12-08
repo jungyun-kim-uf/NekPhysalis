@@ -1,0 +1,29 @@
+{
+  "scope": "frozen analytic target, optimistic independent cut elements, no cage or physical PDE enforcement, not a CFD result",
+  "source_commit": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+  "P8_coefficients": [
+    -301.38409451069,
+    492.73009277642,
+    -202.57567194889
+  ],
+  "Phi8_coefficients": [
+    519.42644220045,
+    -133.55424112734,
+    22.282404038896
+  ],
+  "analytic_wall_max": 2.0065279585732333e-15,
+  "orders": [
+    3,
+    5,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "P": 3,
+  "kind": "extension",
+  "base": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+  "source": "nek5000-2d/PnPn-2/verification/U20_spectral_convergence/P12",
+  "h_a": 1,
+  "HN": 3,
+  "GL": 48,
+  "q_a": 1.14,
+  "cages": "Uout-S1/Pin-S1",
+  "ranks": 32,
+  "dt": 2e-05,
+  "numSteps": 1000,
+  "writeInterval": 250,
+  "extension": "jet6,k1 live Lamb minimum interior energy",
+  "scope": "Stage002 low-P cold-start feasibility probe; not independent BF validation",
+  "same_kernel_as": "P12_extension"
+}

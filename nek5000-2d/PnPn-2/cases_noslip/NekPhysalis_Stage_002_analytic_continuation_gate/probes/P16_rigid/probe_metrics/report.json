@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "P": 16,
+    "kind": "rigid",
+    "base": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+    "source": "nek5000-2d/PnPn-2/verification/U20_spectral_convergence/P12",
+    "h_a": 1,
+    "HN": 3,
+    "GL": 48,
+    "q_a": 1.14,
+    "cages": "Uout-S1/Pin-S1",
+    "ranks": 32,
+    "dt": 2e-05,
+    "numSteps": 1000,
+    "writeInterval": 250,
+    "extension": "rigid U20",
+    "scope": "cold-start feasibility probe, not converged CFD or independent BF validation"
+  },
+  "fields": [
+    {
+      "step": 14,
+      "time": 0.00026,
+      "file": "set0.f00001",
+      "sha256": "0f89aeadb429ef85b8e53a520cec92f9b4cd4b065ee2f31f5b40c51056e42ad4",
+      "Un_RMS": 1.0779052635658477,
+      "Ut_RMS": 0.27857405524733564,
+      "Un_sample_max": 22.750467803640216,
+      "Ut_sample_max": 0.6682448088295173,
+      "net_flux_normalized": 0.5761233299410894,
+      "absolute_flux_normalized": 0.5988178843099858,
+      "surface_div_RMS_a_Uinf": 155.66428697194755,
+      "near_shell_div_RMS_a_Uinf": 23.730765922899675,
+      "exterior_sample_div_RMS_a_Uinf": 0.016453902790454375,
+      "native_interior_max_Uinf": 2.8013167326549566,
+      "raw_surface_Cd_pressure": 0.23880971668362871,
+      "raw_surface_Cd_viscous": -0.06362347645285338,
+      "raw_surface_Cd_total": 0.17518624023077534,
+      "affine_max": 9.43689570931383e-16
+    }
+  ],
+  "errors": [],
+  "final_step_present": false,
+  "scope": "actual cold-start numerical fields; no independent BF comparison at short time"
+}

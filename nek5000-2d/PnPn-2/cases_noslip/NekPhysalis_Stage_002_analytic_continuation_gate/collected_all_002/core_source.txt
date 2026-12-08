@@ -1,0 +1,2 @@
+/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-baseline/NekPhysalis_uniformmesh_U20_2D_spectral_convergence_test_REVISED/P12_U6400_HN3_GL048_S1S1_Q1140_64MPI/.nek_uniformmesh/core
+238b947e15d144fbf0eae413d97a657f36bcdbcc

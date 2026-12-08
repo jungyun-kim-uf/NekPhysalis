@@ -1,0 +1,110 @@
+{
+  "P": 10,
+  "NP_path": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-baseline/NekPhysalis_uniformmesh_U20_2D_spectral_convergence_test_REVISED/P10_U6400_HN3_GL048_S1S1_Q1140_32MPI/set0.f00002",
+  "BF_path": "/blue/bala1s/jungyun.kim/Nek5000-master/run/BF_S4_REPORT_CONVERGENCE_120CASES/02_polynomial_order_convergence_updated_dt/BF_Re100_P_24/set0.f00004",
+  "NP_step": 20000,
+  "BF_step": 200000,
+  "time": 0.4000000000001,
+  "affine_max": 3.885780586188048e-16,
+  "baseline_module_sha256": "4a02338349af5dac2cf3f117f92f2343cea2f9e345aac85cd3fcd9893304082d",
+  "BF_bounds": [
+    [
+      -0.360000014305115,
+      0.0
+    ],
+    [
+      0.4399999976158146,
+      0.20000000298023224
+    ]
+  ],
+  "BF_bounds_tol": [
+    [
+      5.960464477539063e-08,
+      4.999999969612645e-09
+    ],
+    [
+      5.960464477539063e-08,
+      2.9802322387695312e-08
+    ]
+  ],
+  "expected_volume": 0.1005304413160978,
+  "gauges": [
+    {
+      "nq": 16,
+      "shift": 0.0005639304987294467,
+      "BF_mean": 0.00013158481579723745,
+      "min_jac": 1.7792698615314258e-07,
+      "total_volume": 0.10053044609713055,
+      "min_s_a": 1.000963539981242
+    },
+    {
+      "nq": 32,
+      "shift": 0.0005639305373526512,
+      "BF_mean": 0.00013158481346890144,
+      "min_jac": 1.3201839212655387e-07,
+      "total_volume": 0.10053044581017889,
+      "min_s_a": 1.0002486757825486
+    }
+  ],
+  "surface": [
+    {
+      "nmu": 96,
+      "Un_RMS_Uinf": 0.0026249164481587646,
+      "Ut_RMS_Uinf": 0.06073071282853449,
+      "Un_sample_max_Uinf": 0.008377502394490925,
+      "Ut_sample_max_Uinf": 0.12533803147069894,
+      "net_flux": -1.1127801821360822e-07,
+      "abs_flux": 5.497933346951291e-07,
+      "surface_pressure_relative_L2": 0.5364420628776868,
+      "surface_traction_relative_L2": 0.5659249290286072,
+      "surface_shear_relative_L2": 0.6478542755189655,
+      "common_volume_gauge_traction_relative_L2": 0.6468962498089219,
+      "BF_wall_speed_RMS_Uinf": 7.258338650363745e-17,
+      "BF_face_max_offset_a": 8.076843527327071e-08,
+      "SEM_Cd_pressure_viscous_total": [
+        0.532189872351588,
+        0.2076114719225613,
+        0.7398013442741493
+      ],
+      "BF_Cd_pressure_viscous_total": [
+        0.5119577027254689,
+        0.5765871082581248,
+        1.0885448109835938
+      ],
+      "force_note": "nominal sphere area; BF geometry offset reported; signed force normal points solid to fluid; no Lamb/CV force recomputation"
+    },
+    {
+      "nmu": 192,
+      "Un_RMS_Uinf": 0.002624551950706236,
+      "Ut_RMS_Uinf": 0.060730194093934466,
+      "Un_sample_max_Uinf": 0.008377502394490925,
+      "Ut_sample_max_Uinf": 0.12533803147069894,
+      "net_flux": -1.1181742825300736e-07,
+      "abs_flux": 5.531800097659187e-07,
+      "surface_pressure_relative_L2": 0.5551571984923556,
+      "surface_traction_relative_L2": 0.5795253793711078,
+      "surface_shear_relative_L2": 0.6480673354929172,
+      "common_volume_gauge_traction_relative_L2": 0.660095817683319,
+      "BF_wall_speed_RMS_Uinf": 7.251016157035955e-17,
+      "BF_face_max_offset_a": 7.179202787810368e-08,
+      "SEM_Cd_pressure_viscous_total": [
+        0.5321401556890931,
+        0.2074659615926818,
+        0.7396061172817749
+      ],
+      "BF_Cd_pressure_viscous_total": [
+        0.5119577521818488,
+        0.5765927796010257,
+        1.0885505317828745
+      ],
+      "force_note": "nominal sphere area; BF geometry offset reported; signed force normal points solid to fluid; no Lamb/CV force recomputation"
+    }
+  ],
+  "limitations": [
+    "saved output pressure, not native pressure DOFs",
+    "reference temporal/spatial uncertainty remains",
+    "quadrature-refined diagnostics, not pass declaration",
+    "no new CFD trajectory",
+    "no exact global maximum proof"
+  ]
+}

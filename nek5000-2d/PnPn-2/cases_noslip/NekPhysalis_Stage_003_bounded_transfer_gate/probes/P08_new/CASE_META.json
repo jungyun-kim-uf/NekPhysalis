@@ -1,0 +1,18 @@
+{
+  "P": 8,
+  "kind": "new",
+  "base": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+  "ranks": 32,
+  "h_a": 1,
+  "HN": 3,
+  "GL": 48,
+  "q_a": 1.14,
+  "cages": "S1/S1",
+  "dt": 2e-05,
+  "numSteps": 1000,
+  "writeInterval": 250,
+  "beta": 0.01,
+  "final_time": 0.02,
+  "map": "j3k4_P8_L1e-06",
+  "scope": "short CFD feasibility; P16 shorter physical horizon; not spectral convergence"
+}

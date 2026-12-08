@@ -1,0 +1,141 @@
+{
+  "scope": "matched-time raw field differences; not BF errors",
+  "comparisons": [
+    {
+      "case": "P05_new",
+      "reference": "P05_rigid_stage003",
+      "time": 0.02,
+      "metrics": {
+        "Un_RMS": {
+          "reference": 0.002710823607366137,
+          "candidate": 0.0079326840415087
+        },
+        "Ut_RMS": {
+          "reference": 0.03993533699830043,
+          "candidate": 0.008970030092228578
+        },
+        "Un_sample_max": {
+          "reference": 0.006962388691761422,
+          "candidate": 0.02286608712825902
+        },
+        "Ut_sample_max": {
+          "reference": 0.08897254067565098,
+          "candidate": 0.02385376202217103
+        },
+        "surface_div_RMS_a_Uinf": {
+          "reference": 0.10764111818854794,
+          "candidate": 0.09633203166837515
+        },
+        "near_shell_div_RMS_a_Uinf": {
+          "reference": 0.07326152213660596,
+          "candidate": 0.09206448511364869
+        },
+        "absolute_flux_normalized": {
+          "reference": 0.0020738399622278096,
+          "candidate": 0.005067284477410003
+        },
+        "net_flux_normalized": {
+          "reference": -0.0003843807388055109,
+          "candidate": 0.00010074826570999936
+        },
+        "native_interior_max_Uinf": {
+          "reference": 4.9310481774717665e-06,
+          "candidate": 1.4869797160441742
+        },
+        "raw_surface_Cd_pressure": {
+          "reference": 0.29431083476199354,
+          "candidate": 0.4603363884809326
+        },
+        "raw_surface_Cd_viscous": {
+          "reference": 0.09773755576438255,
+          "candidate": 0.2349996576526894
+        },
+        "raw_surface_Cd_total": {
+          "reference": 0.3920483905263761,
+          "candidate": 0.695336046133622
+        }
+      },
+      "shell": {
+        "velocity_relative_difference": 0.10944764720327228,
+        "pressure_gf_relative_difference": 0.722972483541116
+      },
+      "ext": {
+        "velocity_relative_difference": 0.0001934583593534418,
+        "pressure_gf_relative_difference": 0.004071642475409525
+      }
+    },
+    {
+      "case": "P08_new",
+      "reference": "P08_new_stage003",
+      "time": 0.02,
+      "metrics": {
+        "Un_RMS": {
+          "reference": 0.0007722462405463683,
+          "candidate": 0.0007751864795077994
+        },
+        "Ut_RMS": {
+          "reference": 0.002045268782864243,
+          "candidate": 0.002042862234363559
+        },
+        "Un_sample_max": {
+          "reference": 0.0030401423925475604,
+          "candidate": 0.0030313319577191687
+        },
+        "Ut_sample_max": {
+          "reference": 0.0059031688598895765,
+          "candidate": 0.005901966546696292
+        },
+        "surface_div_RMS_a_Uinf": {
+          "reference": 0.030116648351058064,
+          "candidate": 0.03004568278861265
+        },
+        "near_shell_div_RMS_a_Uinf": {
+          "reference": 0.021980098586043967,
+          "candidate": 0.021902452444164333
+        },
+        "absolute_flux_normalized": {
+          "reference": 0.0004712069468223222,
+          "candidate": 0.0004719237273286726
+        },
+        "net_flux_normalized": {
+          "reference": -5.355692724102878e-05,
+          "candidate": -5.465962372227196e-05
+        },
+        "native_interior_max_Uinf": {
+          "reference": 2.9730879704584496,
+          "candidate": 2.981388868989597
+        },
+        "raw_surface_Cd_pressure": {
+          "reference": 0.3706293445945306,
+          "candidate": 0.3708371441450219
+        },
+        "raw_surface_Cd_viscous": {
+          "reference": 0.2859488514856819,
+          "candidate": 0.2862354345844196
+        },
+        "raw_surface_Cd_total": {
+          "reference": 0.6565781960802125,
+          "candidate": 0.6570725787294415
+        }
+      },
+      "shell": {
+        "velocity_relative_difference": 0.0033346500066109923,
+        "pressure_gf_relative_difference": 0.003031237516090061
+      },
+      "ext": {
+        "velocity_relative_difference": 0.00019952937029087188,
+        "pressure_gf_relative_difference": 0.002983251229899341
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "case": "P12_extension",
+      "reason": "candidate failed completion/live feedback gate"
+    },
+    {
+      "case": "P16_extension",
+      "reason": "P16 rigid failed gate"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+validation_case      1
+domain_extents     0.000000000000E+00    0.200000000000E+00    0.000000000000E+00    0.000000000000E+00   -0.360000000000E+00    0.440000000000E+00
+initial_surface_clearance_over_a     0.390000000000E+02
+boundary_counts_v_W_O_P_A_other          200           0          40           0         160           0
+wrong_boundary_faces            0
+dt_from_setpar     0.200000000000E-04
+rho_from_setpar     0.100000000000E+01
+mu_from_setpar     0.100000000000E-03
+nu_from_setpar     0.100000000000E-03
+domain_extent_relative_error     0.100929365875E-14
+nel_actual_order_actual         6400          16

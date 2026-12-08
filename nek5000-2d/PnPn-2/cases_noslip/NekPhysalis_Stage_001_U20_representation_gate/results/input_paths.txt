@@ -1,0 +1,3 @@
+REPO=/home/jungyun.kim/NekPhysalis_GitHub
+U20_ROOT=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-baseline/NekPhysalis_uniformmesh_U20_2D_spectral_convergence_test_REVISED
+BF_ROOT=/blue/bala1s/jungyun.kim/Nek5000-master/run/BF_S4_REPORT_CONVERGENCE_120CASES/02_polynomial_order_convergence_updated_dt/BF_Re100_P_24

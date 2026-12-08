@@ -1,0 +1,24 @@
+zp_problem:       71
+lmax:        3
+moving_particle:        0
+pressure_frame_mode_0none_1fixedP_2movingAccel:        0
+output_stride:       10
+cage_mode:        0
+flow_speed:   0.10000000E+01
+Pstar:   0.00000000E+00
+gravity_star:   0.00000000E+00
+target_Re:   0.10000000E+03
+particle_offset:   0.00000000E+00  0.00000000E+00  0.00000000E+00
+cage_offset:   0.00000000E+00  0.00000000E+00  0.00000000E+00
+SEM_polynomial_order:       16
+global_elements:         6400
+rho_f:   0.10000000E+01
+mu_dynamic:   0.10000000E-03
+nu_kinematic:   0.10000000E-03
+master_core: SPB common local-FDM V20
+short_test_id:     2302
+r_sample_over_a:   0.11400000E+01
+coefficient_tolerance:   0.50000000E-03
+particle_accel_tolerance:   0.20000000E-04
+particle_velocity_tolerance:   0.20000000E-04
+velocity_cage_gate_tolerance:   0.50000000E-02

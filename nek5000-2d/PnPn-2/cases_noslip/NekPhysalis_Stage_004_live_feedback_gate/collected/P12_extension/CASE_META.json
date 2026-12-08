@@ -1,0 +1,18 @@
+{
+  "P": 12,
+  "kind": "extension",
+  "base": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+  "ranks": 32,
+  "h_a": 1,
+  "HN": 3,
+  "GL": 48,
+  "q_a": 1.14,
+  "cages": "S1/S1",
+  "dt": 1e-05,
+  "numSteps": 2000,
+  "writeInterval": 500,
+  "beta": 0.005012562893380045,
+  "final_time": 0.02,
+  "map": "extension",
+  "scope": "P5 regularization, P8/P12 matched-time timestep sensitivity, P16 live-beta repair; not spectral convergence"
+}
