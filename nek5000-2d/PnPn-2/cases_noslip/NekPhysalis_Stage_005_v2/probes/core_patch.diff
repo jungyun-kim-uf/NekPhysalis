@@ -1,0 +1,13 @@
+--- induct.f.original
++++ induct.f.stage005
+@@ -279,7 +279,10 @@
+       call physalis_apply_u_free_mask(dv1,dv2,dv3,1)
+ 
+       dtb  = dt/bd(1)
++c     Stage005: observe same physical step before/after projection.
++      call np005_wall_phase(ux,uy,0)
+       call opadd2cm (ux ,uy ,uz ,dv1,dv2,dv3, dtb )
++      call np005_wall_phase(ux,uy,1)
+ 
+       if (ifmhd)  call chkptol
+ 

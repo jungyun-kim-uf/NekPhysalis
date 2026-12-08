@@ -1,0 +1,43 @@
+c=======================================================================
+c  STAGE12 virtual-pressure shared storage
+c
+c  This include is required by the Stage12 v8 virtual-pressure path.
+c  Keep the declarations/common ordering identical in every routine.
+c=======================================================================
+      integer s12max
+      parameter (s12max=16)
+
+      integer stage12_virtual_p_on,stage12_ntheta_p
+      integer stage12_setup_done,stage12_ncon
+      integer s12_owner(s12max),s12_elem(s12max)
+
+      real stage12_rp_over_a
+      real stage12_geom_err_max,stage12_row_ref_err_max
+      real stage12_phys_err_max,stage12_poly_err_max
+      real stage12_gram_pivmin,stage12_constraint_rel
+
+      real stage12_constraint_abs,stage12_constraint_target
+      real stage12_constraint_tol,stage12_constraint_fatal
+      integer stage12_constraint_warn_count
+
+      real s12_theta(s12max)
+      real s12_xt(s12max),s12_yt(s12max),s12_zt(s12max)
+      real s12_ginv(s12max,s12max)
+      real s12_target_phi(s12max)
+      real s12_w(lx2,ly2,lz2,s12max)
+
+      common /stage12_int/ stage12_virtual_p_on,
+     $ stage12_ntheta_p,stage12_setup_done,stage12_ncon,
+     $ s12_owner,s12_elem
+      common /stage12_real/ stage12_rp_over_a,
+     $ stage12_geom_err_max,stage12_row_ref_err_max,
+     $ stage12_phys_err_max,stage12_poly_err_max,
+     $ stage12_gram_pivmin,stage12_constraint_rel
+      common /stage12_audit_r/ stage12_constraint_abs,
+     $ stage12_constraint_target,stage12_constraint_tol,
+     $ stage12_constraint_fatal
+      common /stage12_audit_i/ stage12_constraint_warn_count
+
+      common /stage12_vec/ s12_theta,s12_xt,s12_yt,s12_zt,
+     $ s12_ginv,s12_target_phi
+      common /stage12_weight/ s12_w

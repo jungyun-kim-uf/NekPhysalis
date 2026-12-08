@@ -1,0 +1,35 @@
+--- induct.f.original
++++ induct.f.stage005
+@@ -279,7 +279,10 @@
+       call physalis_apply_u_free_mask(dv1,dv2,dv3,1)
+ 
+       dtb  = dt/bd(1)
++c     Stage005: observe same physical step before/after projection.
++      call np005_wall_phase(ux,uy,0)
+       call opadd2cm (ux ,uy ,uz ,dv1,dv2,dv3, dtb )
++      call np005_wall_phase(ux,uy,1)
+ 
+       if (ifmhd)  call chkptol
+ 
+--- planx.f.original
++++ planx.f.stage006
+@@ -21,8 +21,10 @@
+ 
+          call ophinv  (dv1,dv2,dv3,resv1,resv2,resv3,h1,h2,tolhv,nmxv)
+          call opadd2  (vx,vy,vz,dv1,dv2,dv3)
++         call np006_snapshot(1,resv1,resv2,dv1,dv2,h1,h2)
+          call physalis_restore_cage_mask(v1mask,v2mask,v3mask)
+          call incomprn(vx,vy,vz,pr)
++         call np006_snapshot(2,resv1,resv2,dv1,dv2,h1,h2)
+       ENDIF
+       RETURN
+       END
+@@ -62,6 +64,8 @@
+       call opgradt (resv1,resv2,resv3,pr)
+       CALL OPADD2  (RESV1,RESV2,RESV3,BFX,BFY,BFZ)
+       CALL OPHX    (W1,W2,W3,VX,VY,VZ,H1,H2)
++c     Read native pressure+history RHS and Helmholtz action.
++      call np006_snapshot(0,resv1,resv2,w1,w2,h1,h2)
+       CALL OPSUB2  (RESV1,RESV2,RESV3,W1,W2,W3)
+       RETURN
+       END

@@ -126,16 +126,133 @@
         "velocity_relative_difference": 0.00019952937029087188,
         "pressure_gf_relative_difference": 0.002983251229899341
       }
-    }
-  ],
-  "skipped": [
+    },
     {
       "case": "P12_extension",
-      "reason": "candidate failed completion/live feedback gate"
+      "reference": "P12_extension_stage002",
+      "time": 0.02,
+      "metrics": {
+        "Un_RMS": {
+          "reference": 0.00025328621370900435,
+          "candidate": 0.0002570104495012825
+        },
+        "Ut_RMS": {
+          "reference": 0.0006588984829998422,
+          "candidate": 0.000657141996940527
+        },
+        "Un_sample_max": {
+          "reference": 0.0008763006302736052,
+          "candidate": 0.0008909312079264329
+        },
+        "Ut_sample_max": {
+          "reference": 0.0015208710462361879,
+          "candidate": 0.0015189700823951416
+        },
+        "surface_div_RMS_a_Uinf": {
+          "reference": 0.011712741285553236,
+          "candidate": 0.011690731767447178
+        },
+        "near_shell_div_RMS_a_Uinf": {
+          "reference": 0.009582845486702156,
+          "candidate": 0.00961683982681502
+        },
+        "absolute_flux_normalized": {
+          "reference": 0.00015729040351202648,
+          "candidate": 0.00015864028129179822
+        },
+        "net_flux_normalized": {
+          "reference": -1.8548579894815563e-05,
+          "candidate": -1.9618744614113496e-05
+        },
+        "native_interior_max_Uinf": {
+          "reference": 2.9321140858421186,
+          "candidate": 2.9379433598891818
+        },
+        "raw_surface_Cd_pressure": {
+          "reference": 0.39929415348655795,
+          "candidate": 0.39988916241205413
+        },
+        "raw_surface_Cd_viscous": {
+          "reference": 0.2958484428396625,
+          "candidate": 0.2961959676756493
+        },
+        "raw_surface_Cd_total": {
+          "reference": 0.6951425963262204,
+          "candidate": 0.6960851300877035
+        }
+      },
+      "shell": {
+        "velocity_relative_difference": 0.003108897086151879,
+        "pressure_gf_relative_difference": 0.003010216808322306
+      },
+      "ext": {
+        "velocity_relative_difference": 0.00026608014350195807,
+        "pressure_gf_relative_difference": 0.003945293228955584
+      }
     },
     {
       "case": "P16_extension",
-      "reason": "P16 rigid failed gate"
+      "reference": "stage004",
+      "time": 0.005,
+      "metrics": {
+        "Un_RMS": {
+          "reference": 0.0006132136941536925,
+          "candidate": 0.00048661505490382365
+        },
+        "Ut_RMS": {
+          "reference": 0.006636061693212759,
+          "candidate": 0.0010586828557570796
+        },
+        "Un_sample_max": {
+          "reference": 0.0026722243290442614,
+          "candidate": 0.0020335891084676235
+        },
+        "Ut_sample_max": {
+          "reference": 0.01630716136417036,
+          "candidate": 0.004191763830727407
+        },
+        "surface_div_RMS_a_Uinf": {
+          "reference": 0.07596807573498024,
+          "candidate": 0.03258347048568984
+        },
+        "near_shell_div_RMS_a_Uinf": {
+          "reference": 0.05037955301076357,
+          "candidate": 0.031415205271437326
+        },
+        "absolute_flux_normalized": {
+          "reference": 0.0003523605758440425,
+          "candidate": 0.00029319116671396066
+        },
+        "net_flux_normalized": {
+          "reference": -0.0001234939786269024,
+          "candidate": -0.00011489808006072314
+        },
+        "native_interior_max_Uinf": {
+          "reference": 5.771923040415977e-06,
+          "candidate": 1.4353570532701116
+        },
+        "raw_surface_Cd_pressure": {
+          "reference": 0.1276345340061937,
+          "candidate": 0.17227300873582302
+        },
+        "raw_surface_Cd_viscous": {
+          "reference": 0.07813950824929512,
+          "candidate": 0.18297475813126665
+        },
+        "raw_surface_Cd_total": {
+          "reference": 0.20577404225548884,
+          "candidate": 0.3552477668670897
+        }
+      },
+      "shell": {
+        "velocity_relative_difference": 0.023091527040782673,
+        "pressure_gf_relative_difference": 0.39892150435547163
+      },
+      "ext": {
+        "velocity_relative_difference": 5.5627691973747954e-06,
+        "pressure_gf_relative_difference": 0.0002961458749138304
+      }
     }
-  ]
+  ],
+  "skipped": []
 }

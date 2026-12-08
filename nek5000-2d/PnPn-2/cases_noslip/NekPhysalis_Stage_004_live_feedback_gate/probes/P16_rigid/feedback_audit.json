@@ -1,0 +1,18 @@
+{
+  "pass_live_feedback": true,
+  "scope": "actual pre/post commit, not inferred; not physical validation",
+  "expected_beta": 0.0025094300663188952,
+  "max_beta_error": 4.336808689942018e-19,
+  "max_dt_error": 0.0,
+  "max_time_error": 1.196959198423997e-16,
+  "max_update_formula_relative_error": 6.810704595004119e-15,
+  "max_actual_update": 528.872758943302,
+  "max_actual_committed": 2744.837059236444,
+  "last_logged_step": 1000,
+  "final_committed_max": 158.9943960725585,
+  "final_mode_count": 3,
+  "missing_logged_steps": [],
+  "invalid_mode_steps": [],
+  "solver_exit": "0",
+  "nrows": 210
+}

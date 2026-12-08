@@ -1,0 +1,146 @@
+[
+  {
+    "case": "P05_rigid_native",
+    "reference": "previous_evidence/P05_rigid_stage003.json",
+    "P": 5,
+    "time": 0.02,
+    "metrics": {
+      "Un_RMS": {
+        "old": 0.002710823607366137,
+        "new": 0.00273729005307924,
+        "relative_change": 0.009763248940722459
+      },
+      "Ut_RMS": {
+        "old": 0.03993533699830043,
+        "new": 0.040134630126129826,
+        "relative_change": 0.004990395544624491
+      },
+      "Un_sample_max": {
+        "old": 0.006962388691761422,
+        "new": 0.006922198282654696,
+        "relative_change": -0.005772502927663871
+      },
+      "Ut_sample_max": {
+        "old": 0.08897254067565098,
+        "new": 0.08932624198058041,
+        "relative_change": 0.003975398502093398
+      },
+      "absolute_flux_normalized": {
+        "old": 0.0020738399622278096,
+        "new": 0.00211431037072221,
+        "relative_change": 0.019514721112291356
+      },
+      "surface_div_RMS_a_Uinf": {
+        "old": 0.10764111818854794,
+        "new": 0.10765348067150572,
+        "relative_change": 0.00011484907594635157
+      },
+      "near_shell_div_RMS_a_Uinf": {
+        "old": 0.07326152213660596,
+        "new": 0.07243051046582676,
+        "relative_change": -0.011343084972076742
+      },
+      "raw_surface_Cd_total": {
+        "old": 0.3920483905263761,
+        "new": 0.39045808153447326,
+        "relative_change": -0.0040564099492096505
+      }
+    }
+  },
+  {
+    "case": "P08_new_native",
+    "reference": "previous_evidence/P08_new_stage004.json",
+    "P": 8,
+    "time": 0.02,
+    "metrics": {
+      "Un_RMS": {
+        "old": 0.0007751864795077994,
+        "new": 0.0007750405956951931,
+        "relative_change": -0.00018819189506370085
+      },
+      "Ut_RMS": {
+        "old": 0.002042862234363559,
+        "new": 0.002034034320823982,
+        "relative_change": -0.004321345507827182
+      },
+      "Un_sample_max": {
+        "old": 0.0030313319577191687,
+        "new": 0.003027335973498443,
+        "relative_change": -0.0013182271940063383
+      },
+      "Ut_sample_max": {
+        "old": 0.005901966546696292,
+        "new": 0.005876370281393024,
+        "relative_change": -0.004336904504752922
+      },
+      "absolute_flux_normalized": {
+        "old": 0.0004719237273286726,
+        "new": 0.00047185478869567334,
+        "relative_change": -0.00014608003159642308
+      },
+      "surface_div_RMS_a_Uinf": {
+        "old": 0.03004568278861265,
+        "new": 0.02988198822723563,
+        "relative_change": -0.005448189096872867
+      },
+      "near_shell_div_RMS_a_Uinf": {
+        "old": 0.021902452444164333,
+        "new": 0.02173229834230858,
+        "relative_change": -0.007768723721214491
+      },
+      "raw_surface_Cd_total": {
+        "old": 0.6570725787294415,
+        "new": 0.6592646449697129,
+        "relative_change": 0.00333610975595753
+      }
+    }
+  },
+  {
+    "case": "P12_extension_native",
+    "reference": "collected/P12_extension_legacy/probe_metrics/report.json",
+    "P": 12,
+    "time": 0.005,
+    "metrics": {
+      "Un_RMS": {
+        "old": 0.0002500058800864297,
+        "new": 0.00025126290981122466,
+        "relative_change": 0.005028000638866501
+      },
+      "Ut_RMS": {
+        "old": 0.0007599943162505174,
+        "new": 0.0007621785313984018,
+        "relative_change": 0.0028739887933115276
+      },
+      "Un_sample_max": {
+        "old": 0.0008367296584138133,
+        "new": 0.0008394136028745605,
+        "relative_change": 0.003207660244570688
+      },
+      "Ut_sample_max": {
+        "old": 0.0021640245116868084,
+        "new": 0.002170017463562538,
+        "relative_change": 0.002769354895642169
+      },
+      "absolute_flux_normalized": {
+        "old": 0.00018342928822735307,
+        "new": 0.00018418400563414088,
+        "relative_change": 0.004114486917990818
+      },
+      "surface_div_RMS_a_Uinf": {
+        "old": 0.018636901280569426,
+        "new": 0.018774097681160416,
+        "relative_change": 0.007361545705778307
+      },
+      "near_shell_div_RMS_a_Uinf": {
+        "old": 0.010305838553696316,
+        "new": 0.010333524050517332,
+        "relative_change": 0.002686389533153165
+      },
+      "raw_surface_Cd_total": {
+        "old": 0.3590260741206863,
+        "new": 0.3600251874049274,
+        "relative_change": 0.0027828432424805444
+      }
+    }
+  }
+]

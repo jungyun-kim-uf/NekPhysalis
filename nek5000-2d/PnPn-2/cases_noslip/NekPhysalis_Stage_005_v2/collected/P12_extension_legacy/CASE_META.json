@@ -1,0 +1,19 @@
+{
+  "P": 12,
+  "kind": "extension_legacy",
+  "base": "238b947e15d144fbf0eae413d97a657f36bcdbcc",
+  "ranks": 64,
+  "h_a": 1,
+  "HN": 3,
+  "GL": 48,
+  "q_a": 1.14,
+  "cages": "S1/S1",
+  "dt": 1e-05,
+  "numSteps": 500,
+  "writeInterval": 125,
+  "beta": 0.005012562893380045,
+  "final_time": 0.005,
+  "map": "extension",
+  "sampling": "legacy",
+  "scope": "same-P native sampling comparison; phase audit; not spectral convergence"
+}
