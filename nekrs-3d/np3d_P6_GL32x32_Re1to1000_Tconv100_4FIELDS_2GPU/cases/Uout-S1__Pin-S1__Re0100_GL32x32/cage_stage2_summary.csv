@@ -1,0 +1,2 @@
+velocity_cage,pressure_cage,global_inside_nodes,Uout_S1,Uout_S2,Uout_S3,Pin_S1,Pin_S2,Pin_S3,active_velocity_nodes,active_pressure_nodes,min_velocity_r_over_a,max_velocity_r_over_a,min_pressure_r_over_a,max_pressure_r_over_a,q_over_a
+uout-s1,pin-s1,493,294,378,470,218,150,98,294,218,1.0153944488326299,1.1651422655474419,0.80812203564176766,0.98974331861078924,1.2
