@@ -1,0 +1,235 @@
+--- U4/solver_session.f90
++++ U5/solver_session.f90
+@@ -8,7 +8,8 @@
+ use stage14_tensor_gs,only: outer_init,outer_div_only,outer_grad_only,u4_bank_active, &
+  u4_bank_init,u4_bank_calls,u4_cross_calls,u4_bank_s,u4_outer_s,u4_outer_gs_s,u4_cross_s
+ use smoke_comm
+-use stage14_fgmres, only: fgmres,u3_projection_seconds
++use stage14_fgmres, only: fgmres,u3_projection_seconds,u5_reuse,u5_attempt,u5_accept,u5_used,u5_cycles, &
++ u5_project_s,u5_ratio,u5_reset
+ use stage15u3_patch, only: u3_patch_init,u3_patch_apply,u3_patch_mode,u3_patch_seconds,u3_patch_calls,u3_inverse_seconds
+ use stage14o_lu, only: patch_lu_solve
+ use stage14o_pre, only: block, read_block, apply_inverse, configure_inverse, enable_fast_block, block_times, block_counts, inverse_counts
+@@ -53,7 +54,8 @@
+ character(16)::perf_mode='legacy'
+ character(32)::u2mode='reference'
+ character(32)::u3mode='reference'
+-character(32)::u4mode='reference'
++character(32)::u4mode='reference',u5mode='reference'
++logical::u5_cheap_upper=.false.
+ logical::u4_bank=.false.,u4_cache=.false.,u4_upper=.false.
+ real(real64)::u4_upper_s=0
+ integer::u4_upper_calls=0
+@@ -320,6 +322,7 @@
+ ! Startup is already at the audited accepted restart step. Never audit an uninitialized step.
+ call initialize_u3()
+ call initialize_u4()
++call initialize_u5()
+ session_next=i
+ session_ready=.true.
+ end subroutine
+@@ -332,6 +335,7 @@
+  u3_patch_seconds=0;u3_patch_calls=0;u3_j_seconds=0;u3_j_calls=0;u3_projection_seconds=0
+  u4_bank_calls=0;u4_cross_calls=0;u4_bank_s=0;u4_outer_s=0;u4_outer_gs_s=0;u4_cross_s=0
+  u4_fused_calls=0;u4_coarse_calls=0;u4_upper_calls=0;u4_upper_s=0
++ u5_attempt=0;u5_accept=0;u5_used=0;u5_cycles=0;u5_project_s=0;u5_ratio=1
+ if(.not.session_ready.or.session_next>laststep)error stop 'session not ready or finished'
+ step=session_next
+  if(step==1)then
+@@ -433,6 +437,9 @@
+  call comm_max(block_values)
+  if(rank==0)write(*,'(a,1x,i0,5(1x,es16.8),5(1x,i0))') 'U4_PROFILE',step,block_values(1:5), &
+  u4_bank_calls,u4_cross_calls,u4_fused_calls,u4_coarse_calls,u4_upper_calls
++ block_values=0;block_values(1)=u5_project_s;call comm_max(block_values)
++ if(rank==0)write(*,'(a,1x,i0,4(1x,i0),2(1x,es16.8))') 'U5_PROFILE',step, &
++ u5_attempt,u5_accept,u5_used,u5_cycles,block_values(1),u5_ratio
+  session_next=step+1
+ end subroutine
+ logical function checkpoint_due(k)
+@@ -804,7 +811,7 @@
+ real(real64),intent(in)::a(:)
+ real(real64),intent(out)::b(:)
+ real(real64)::r(nt),v(nt),w(nt),dx(nx),delta(nx),rv(nx)
+-integer f
++integer f,old_bk
+ real(real64)::ts,t0
+ ts=perf_now()
+ r=a/rs;v=0
+@@ -830,7 +837,10 @@
+   ! correction uses the SAME approximate exterior inverse; physical A unchanged.
+   t0=perf_now()
+   call patch_to_outer(C,dx,w(nx+1:nx+nuL),w(nx+nuL+1:))
++  old_bk=bk%inverse_mode
++  if(u5_cheap_upper)bk%inverse_mode=3
+   call outer_pre(w(nx+1:),v(nx+1:))
++  bk%inverse_mode=old_bk
+   b(nx+1:)=b(nx+1:)-v(nx+1:)
+   u4_upper_calls=u4_upper_calls+1;u4_upper_s=u4_upper_s+perf_now()-t0
+  endif
+@@ -1023,13 +1033,37 @@
+ ! Compare original sparse LU, one-owner sparse LU, distributed inverse on
+ ! the actual pressure-coarse factor. Select only equivalent, measured actions.
+ ! Large factors skip dense cache before allocation on every rank.
++subroutine initialize_u5()
++ integer::stat
++ call get_environment_variable('PHYSALIS_U5_MODE',u5mode,status=stat)
++ if(stat/=0)u5mode='reference'
++ if(trim(u4mode)/='combined')error stop 'U5 requires U4 combined base'
++ if(resume_step/=1000.or.laststep/=1032.or.restart/=20)error stop 'U5 matched benchmark only'
++ if(.not.incremental.or.trim(method)/='increment')error stop 'U5 fixed increment solver required'
++ call u5_reset()
++ select case(trim(u5mode))
++ case('reference')
++ case('long')
++  restart=40
++ case('project')
++  restart=40;u5_reuse=.true.
++ case('cheap_upper')
++  u5_cheap_upper=.true.
++ case('hybrid')
++  restart=40;u5_reuse=.true.;u5_cheap_upper=.true.
++ case default
++  error stop 'unknown U5 mode'
++ end select
++ u4_upper=u5_cheap_upper
++ if(rank==0)write(*,'(a,1x,a,1x,i0,2(1x,l1),1x,i0)') 'U5_MODE',trim(u5mode),restart,u5_reuse,u5_cheap_upper,bk%cf%cache_mode
++end subroutine
+ subroutine choose_u4_coarse()
+  use stage14p_coarse,only:coarse_solve
+  real(real64)::x(bk%ng),y(bk%ng),z(bk%ng),times(3),errors(3),ts
+  integer::j,k,l,best,n
+  logical::can_cache
+  n=bk%ng;bk%cf%cache_rank=rank
+- can_cache=int(n,int64)*int((n+nproc-1)/nproc,int64)*8_int64<=134217728_int64
++ can_cache=.false. ! U5 fixed root policy; no unused dense inverse setup
+  if(can_cache)call u4_coarse_init(bk%cf,rank,nproc)
+  times=0;errors=0
+  do j=1,3
+@@ -1052,6 +1086,9 @@
+  do j=2,3
+   if(ieee_is_finite(times(j)).and.ieee_is_finite(errors(j)).and.errors(j)<=1.e-9_real64.and.times(j)<.95_real64*times(best))best=j
+  enddo
++ ! U5 controls the coarse policy across every candidate, removing U4 confounding.
++ if(errors(2)>1.e-9_real64.or..not.ieee_is_finite(errors(2)))error stop 'U5 root coarse audit'
++ best=2
+  bk%cf%cache_mode=best-1
+  if(best/=3.and.allocated(bk%cf%cache))deallocate(bk%cf%cache)
+  if(rank==0)print *, 'U4_COARSE_POLICY',best-1,times,errors
+--- U4/stage14_fgmres.f90
++++ U5/stage14_fgmres.f90
+@@ -3,8 +3,14 @@
+ ! No assumption of symmetric A or constant linear preconditioner.
+ module stage14_fgmres
+ use iso_fortran_env,only:real64,int64
++use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+ implicit none
+ real(real64)::u3_projection_seconds=0
++logical::u5_reuse=.false.
++integer::u5_attempt=0,u5_accept=0,u5_used=0,u5_cycles=0
++real(real64)::u5_project_s=0,u5_ratio=1
++integer::u5_n=0
++real(real64),allocatable,private::u5_v(:,:),u5_z(:,:),u5_r(:,:),u5_c(:),u5_s(:)
+ abstract interface
+  subroutine vec_action(x,y)
+  import real64
+@@ -39,7 +45,8 @@
+ logical::breakdown,augment
+ real(real64),allocatable::hproj(:)
+ real(real64)::tp
+-integer::nr
++integer::nr,saved_j
++logical::first_cycle
+ n=size(b);it=0;status=1;res=huge(1._real64)
+ if(size(x)/=n.or.restart<1.or.maxit<1)then
+  status=3;return
+@@ -55,12 +62,20 @@
+ allocate(hproj(nr))
+ allocate(V(n,restart+1),Z(n,restart),H(restart+1,restart),c(restart),s(restart),g(restart+1),y(restart),w(n),r(n),hc(restart))
+ bn=sqrt(max(0._real64,dot(b,b)));tol=max(atol,rtol*bn)
++first_cycle=.true.;saved_j=0
+ do
+  call A(x,w);r=b-w;beta=sqrt(max(0._real64,dot(r,r)));res=beta
++ if(first_cycle.and.u5_reuse.and.u5_n>0.and..not.augment)then
++  if(.not.present(dots))error stop 'U5 requires batched dot'
++  call u5_project(A,dot,dots,b,x,r,beta)
++  res=beta
++ endif
++ first_cycle=.false.
+  if(beta<=tol)then
+  status=0;return
+  endif
+  if(it>=maxit)return
++ u5_cycles=u5_cycles+1
+  if(augment)then
+   ! C=A*U, C^T_W C=I. Correct the iterate and residual together.
+   ! Keep the original true-residual tolerance; do not use projected norm for acceptance.
+@@ -131,6 +146,12 @@
+   endif
+   y(i)=(g(i)-dot_product(H(i,i+1:j),y(i+1:j)))/H(i,i)
+  enddo
++ ! Preserve the largest completed Arnoldi cycle for next timestep only.
++ ! A Z = V Hbar; Givens rotations turn Hbar into [R;0].
++ if(u5_reuse.and..not.augment.and..not.breakdown.and.j>saved_j)then
++  call u5_save(V(:,:j+1),Z(:,:j),H(:j,:j),c(:j),s(:j))
++  saved_j=j
++ endif
+  x=x+matmul(Z(:,:j),y(:j))
+  ! Only true residual, not the recursive estimate, can declare convergence.
+  call A(x,w);r=b-w;res=sqrt(max(0._real64,dot(r,r)))
+@@ -143,6 +164,56 @@
+  if(it>=maxit)return
+ enddo
+ end subroutine
++subroutine u5_save(v,z,r,c,s)
++ real(real64),intent(in)::v(:,:),z(:,:),r(:,:),c(:),s(:)
++ integer::j
++ j=size(z,2)
++ ! 128 MiB per rank cap for saved V/Z, separate from active FGMRES workspace.
++ if(8_int64*int(size(z,1),int64)*(2_int64*j+1)>134217728_int64)return
++ if(any(.not.ieee_is_finite(r)).or.any(.not.ieee_is_finite(c)).or.any(.not.ieee_is_finite(s)))return
++ u5_v=v;u5_z=z;u5_r=r;u5_c=c;u5_s=s;u5_n=j
++end subroutine
++subroutine u5_project(A,dot,dots,b,x,residual,beta)
++ procedure(vec_action)::A
++ procedure(dot_action)::dot
++ procedure(dots_action)::dots
++ real(real64),intent(in)::b(:)
++ real(real64),intent(inout)::x(:),residual(:),beta
++ real(real64)::h(u5_n+1),y(u5_n),trial(size(x)),rt(size(x)),t,den,bt,t0
++ integer::i,j
++ j=u5_n
++ if(j<=0.or.beta<=tiny(beta))return
++ if(size(u5_z,1)/=size(x))error stop 'U5 saved space shape'
++ t0=u3_fgmres_now();u5_attempt=u5_attempt+1;u5_used=j
++ call dots(u5_v,residual,h)
++ do i=1,j
++  t=u5_c(i)*h(i)+u5_s(i)*h(i+1)
++  h(i+1)=-u5_s(i)*h(i)+u5_c(i)*h(i+1);h(i)=t
++ enddo
++ den=max(maxval(abs(u5_r)),tiny(1._real64))
++ do i=j,1,-1
++  if(abs(u5_r(i,i))<=epsilon(1._real64)*den*10)then
++   u5_project_s=u5_project_s+u3_fgmres_now()-t0;return
++  endif
++  y(i)=(h(i)-dot_product(u5_r(i,i+1:j),y(i+1:j)))/u5_r(i,i)
++ enddo
++ ! Avoid an extra action if the least-squares estimate cannot improve by 5%.
++ if(.not.all(ieee_is_finite(y)).or.norm2(h(:j))<sqrt(1._real64-.95_real64**2)*beta)then
++  u5_project_s=u5_project_s+u3_fgmres_now()-t0;return
++ endif
++ trial=x+matmul(u5_z,y)
++ call A(trial,rt);rt=b-rt
++ bt=sqrt(max(0._real64,dot(rt,rt)))
++ ! Always use the actual unprojected residual for the decision.
++ if(ieee_is_finite(bt).and.bt<.95_real64*beta)then
++  u5_ratio=bt/beta;beta=bt;x=trial;residual=rt;u5_accept=u5_accept+1
++ endif
++ u5_project_s=u5_project_s+u3_fgmres_now()-t0
++end subroutine
++subroutine u5_reset()
++ u5_n=0
++ if(allocated(u5_v))deallocate(u5_v,u5_z,u5_r,u5_c,u5_s)
++end subroutine
+ real(real64) function u3_fgmres_now()
+  integer(int64)::c,r
+  call system_clock(c,r);u3_fgmres_now=real(c,real64)/real(r,real64)

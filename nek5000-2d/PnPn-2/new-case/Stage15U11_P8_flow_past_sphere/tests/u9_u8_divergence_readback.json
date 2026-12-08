@@ -1,0 +1,90 @@
+[
+  {
+    "step": 1128,
+    "time_s": 0.02256,
+    "quadrature_per_direction": 14,
+    "scope": "exterior only, no analytical patch; strong pointwise divergence",
+    "all_exterior": {
+      "volume_m3": 0.10050975916446278,
+      "rms_per_s": 6.444346665807718e-07,
+      "sampled_max_per_s": 0.0007649602139503386,
+      "rms_nondimensional_a_over_U": 3.2221733329038593e-09,
+      "integrated_divergence_m3_s": 2.8522961534748154e-12
+    },
+    "max_cell_rms_per_s": 1.725800222017087e-05,
+    "near_exterior_cell_centers_within_5a": {
+      "volume_m3": 4.633849164044948e-05,
+      "rms_per_s": 2.233280971308021e-06,
+      "sampled_max_per_s": 0.0007649602139503386,
+      "rms_nondimensional_a_over_U": 1.1166404856540105e-08,
+      "integrated_divergence_m3_s": 2.771947446753095e-12
+    },
+    "near_elements": 22
+  },
+  {
+    "step": 1128,
+    "time_s": 0.02256,
+    "quadrature_per_direction": 18,
+    "scope": "exterior only, no analytical patch; strong pointwise divergence",
+    "all_exterior": {
+      "volume_m3": 0.10050975916446273,
+      "rms_per_s": 6.444346668444959e-07,
+      "sampled_max_per_s": 0.0008733031932619539,
+      "rms_nondimensional_a_over_U": 3.2221733342224795e-09,
+      "integrated_divergence_m3_s": 2.8581842944875318e-12
+    },
+    "max_cell_rms_per_s": 1.7258002235177717e-05,
+    "near_exterior_cell_centers_within_5a": {
+      "volume_m3": 4.633849164044945e-05,
+      "rms_per_s": 2.2332809769034444e-06,
+      "sampled_max_per_s": 0.0008733031932619539,
+      "rms_nondimensional_a_over_U": 1.1166404884517223e-08,
+      "integrated_divergence_m3_s": 2.771949738065445e-12
+    },
+    "near_elements": 22
+  },
+  {
+    "step": 1128,
+    "time_s": 0.02256,
+    "quadrature_per_direction": 24,
+    "scope": "exterior only, no analytical patch; strong pointwise divergence",
+    "all_exterior": {
+      "volume_m3": 0.10050975916446278,
+      "rms_per_s": 6.444346666848105e-07,
+      "sampled_max_per_s": 0.0009536280468784852,
+      "rms_nondimensional_a_over_U": 3.2221733334240525e-09,
+      "integrated_divergence_m3_s": 2.8525493794791617e-12
+    },
+    "max_cell_rms_per_s": 1.725800223657613e-05,
+    "near_exterior_cell_centers_within_5a": {
+      "volume_m3": 4.6338491640449464e-05,
+      "rms_per_s": 2.233280978027739e-06,
+      "sampled_max_per_s": 0.0009536280468784852,
+      "rms_nondimensional_a_over_U": 1.1166404890138696e-08,
+      "integrated_divergence_m3_s": 2.771947634585998e-12
+    },
+    "near_elements": 22
+  },
+  {
+    "step": 1128,
+    "time_s": 0.02256,
+    "quadrature_per_direction": 32,
+    "scope": "exterior only, no analytical patch; strong pointwise divergence",
+    "all_exterior": {
+      "volume_m3": 0.10050975916446278,
+      "rms_per_s": 6.444346665776494e-07,
+      "sampled_max_per_s": 0.0010019929667812733,
+      "rms_nondimensional_a_over_U": 3.2221733328882467e-09,
+      "integrated_divergence_m3_s": 2.8562408607196186e-12
+    },
+    "max_cell_rms_per_s": 1.7258002223313923e-05,
+    "near_exterior_cell_centers_within_5a": {
+      "volume_m3": 4.633849164044946e-05,
+      "rms_per_s": 2.2332809746567704e-06,
+      "sampled_max_per_s": 0.0010019929667812733,
+      "rms_nondimensional_a_over_U": 1.1166404873283852e-08,
+      "integrated_divergence_m3_s": 2.771948739979686e-12
+    },
+    "near_elements": 22
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "scope": "actual exterior XUP, not analytical patch or restart",
+  "snapshots": [
+    {
+      "file": "set0.f00001",
+      "step": 10000,
+      "time": 0.2,
+      "elements": 6382,
+      "excluded_patch_elements": 18,
+      "max_abs_velocity": 5.88418203051333e-15,
+      "max_abs_pressure": 1.8457457784393227e-15,
+      "scaled_error": [
+        5.646099862979564e-15,
+        1.8457457784393227e-15
+      ]
+    },
+    {
+      "file": "set0.f00002",
+      "step": 20000,
+      "time": 0.4,
+      "elements": 6382,
+      "excluded_patch_elements": 18,
+      "max_abs_velocity": 5.88418203051333e-15,
+      "max_abs_pressure": 1.9637069748057456e-15,
+      "scaled_error": [
+        5.65906710025397e-15,
+        1.9637069748057456e-15
+      ]
+    },
+    {
+      "file": "set0.f00003",
+      "step": 30000,
+      "time": 0.6,
+      "elements": 6382,
+      "excluded_patch_elements": 18,
+      "max_abs_velocity": 5.88418203051333e-15,
+      "max_abs_pressure": 2.005340338229189e-15,
+      "scaled_error": [
+        5.723159261776276e-15,
+        2.005340338229189e-15
+      ]
+    },
+    {
+      "file": "set0.f00004",
+      "step": 40000,
+      "time": 0.8,
+      "elements": 6382,
+      "excluded_patch_elements": 18,
+      "max_abs_velocity": 5.88418203051333e-15,
+      "max_abs_pressure": 1.9984014443252818e-15,
+      "scaled_error": [
+        5.72311286313322e-15,
+        1.9984014443252818e-15
+      ]
+    }
+  ],
+  "restart_diagnostic": {
+    "file": "restart_step4000.xup",
+    "step": 4000,
+    "time": 0.08,
+    "elements": 6382,
+    "excluded_patch_elements": 18,
+    "max_abs_velocity": 5.88418203051333e-15,
+    "max_abs_pressure": 1.7208456881689926e-15,
+    "scaled_error": [
+      5.638534010712831e-15,
+      1.7208456881689926e-15
+    ]
+  }
+}

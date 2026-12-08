@@ -1,0 +1,93 @@
+{
+  "native_elements": 6400,
+  "exterior_elements": 6382,
+  "patch_cells": [
+    [
+      69,
+      0
+    ],
+    [
+      69,
+      1
+    ],
+    [
+      69,
+      2
+    ],
+    [
+      70,
+      0
+    ],
+    [
+      70,
+      1
+    ],
+    [
+      70,
+      2
+    ],
+    [
+      71,
+      0
+    ],
+    [
+      71,
+      1
+    ],
+    [
+      71,
+      2
+    ],
+    [
+      72,
+      0
+    ],
+    [
+      72,
+      1
+    ],
+    [
+      72,
+      2
+    ],
+    [
+      73,
+      0
+    ],
+    [
+      73,
+      1
+    ],
+    [
+      73,
+      2
+    ],
+    [
+      74,
+      0
+    ],
+    [
+      74,
+      1
+    ],
+    [
+      74,
+      2
+    ]
+  ],
+  "max_polynomial_transfer_error": 7.682743330406083e-14,
+  "max_native_to_fixture_node_coordinate_shift_over_h": {
+    "vx": 2.200323256928982e-14,
+    "vy1": 1.572353358625378e-14,
+    "px": 0.04434635533964107,
+    "py1": 0.04434635533961284,
+    "vy0": 0.0456118376962395,
+    "py0": 0.05626256053692211
+  },
+  "fixture_pressure_unique_labels": 230971,
+  "fixture_pressure_element_replicas": 312718,
+  "native_pressure_element_replicas": 313600,
+  "pressure_spaces_equivalent": false,
+  "physical_state_transfer_validated": false,
+  "native_operator_equivalence_validated": false
+}

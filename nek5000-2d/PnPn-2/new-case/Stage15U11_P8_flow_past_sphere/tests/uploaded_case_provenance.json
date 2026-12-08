@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "70feb1f13ee26366eae74ca34e0b1f720eef5d7d5f60088448d69117d6a0b471",
+  "original_files": {
+    "SIZE": "be7da4bd3b5e2cc16e6fdce06b2b8bfcbaf0fcc692ad7d33320bc937317bac67",
+    "STAGE12": "4e963705f2ab48ddb194ae6f9a2d801b99b06a23132cc8dae6c02b944a5d8d5f",
+    "set.box": "0da9c41a04810aecf27e3cba9d1d893ec5f9cc1931620d85ef92dbced9c8db04",
+    "set.par": "baadc83c0821444e55ed4e47201ba3396be4f6d0ed47ef8d39effd101b6193f2",
+    "set.re2": "9f0d05928f054d42419a11a98a5fcf46e8417fca889488661bed3feabb323603",
+    "set.ma2": "7a1e3989cbcc6a6f3f21e28c27e615fb9d9120195b2b63c30fda7cb6970d06de",
+    "makenek": "ba94b99d264685a8b2c4ddecd4e311fbafbc6e604bd5c7e89aaddd73ee29d87e",
+    "prepare_mesh.sh": "016402311b9e8038fd30fde416ffd83fe08cbede3327ade56f96c8133850d17f",
+    "set.usr": "360687954b257d8620f5e14ba4c47cf8557f49c524c8bc9aa235edeb5734de8c"
+  },
+  "original_core_files": 151,
+  "original_usr_lines": 18161
+}

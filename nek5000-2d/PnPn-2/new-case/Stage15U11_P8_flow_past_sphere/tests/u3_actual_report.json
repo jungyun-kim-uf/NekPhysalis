@@ -1,0 +1,610 @@
+{
+  "start": 1000,
+  "end": 1032,
+  "ranks": 32,
+  "reference_job": 54481710,
+  "production": false,
+  "native_time_advance": false,
+  "modes": {
+    "reference": {
+      "median_step_s": 2.9753963949999997,
+      "mean_step_s": 2.8574812281818183,
+      "max_step_s": 3.08008025,
+      "mean_iterations": 30.46875,
+      "total_inner_calls": 3900.0,
+      "total_patch_calls": 1950.0,
+      "startup_audit": {
+        "1": [
+          0.0,
+          6.0370843872083315e-06,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.0,
+          0.01,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.0,
+          2.0189277371711997e-07,
+          0.0,
+          0.0
+        ]
+      },
+      "inverse_cache_setup_s": 0.0,
+      "tail_profile": {
+        "patch_preconditioner_s": 1.482066607909091,
+        "J_and_port_reduce_s": 0.6957813123636364,
+        "augmentation_s": 0.0,
+        "patch_applications": 31.545454545454547,
+        "coupled_actions": 43.45454545454545
+      },
+      "tail_mean_profile": {
+        "step_s": 2.8574812281818183,
+        "advance_s": 2.8555404354545453,
+        "fgmres_s": 2.629871845,
+        "precondition_s": 1.8493389339090909,
+        "port_action_s": 0.0,
+        "monitor_s": 0.010612882331818181,
+        "history_s": 0.0298947233,
+        "checkpoint_s": 0.0012448690832763637,
+        "inner_solve_calls": 126.18181818181819,
+        "patch_lu_calls": 63.09090909090909,
+        "local_apply_s": 0.0,
+        "apply_gs_s": 0.0,
+        "local_schwarz_s": 0.10661249665,
+        "coarse_reduce_s": 0.00840566519,
+        "coarse_lu_s": 0.12870358447727273,
+        "schwarz_gs_s": 0.07588703973181818,
+        "weighted_inner_s": 0.0,
+        "pcg_apply_calls": 0.0,
+        "schwarz_calls": 31.545454545454547,
+        "inner_dot_calls": 0.0
+      },
+      "historical_common_steps": 32,
+      "historical_max_abs_difference": {
+        "normal_rms": 0.0,
+        "slip_rms": 0.0,
+        "max_penetration": 0.0,
+        "max_slip": 0.0,
+        "absolute_leakage": 0.0,
+        "cd_pressure": 0.0,
+        "cd_viscous": 0.0,
+        "cd_lamb_pressure": 0.0,
+        "cd_lamb_viscous": 0.0,
+        "coefficient_closure": 0.0,
+        "pressure_map_rms": 0.0,
+        "traction_map_rms": 0.0
+      },
+      "regression": "reference",
+      "conditional_40000_hours": 33.059959944444444,
+      "ratio_to_reported_U20": 16.529979972222222,
+      "near_U20_target_0p36": false
+    },
+    "partition": {
+      "median_step_s": 1.117713675,
+      "mean_step_s": 1.0917633008636363,
+      "max_step_s": 1.1962867,
+      "mean_iterations": 30.84375,
+      "total_inner_calls": 3948.0,
+      "total_patch_calls": 1974.0,
+      "startup_audit": {
+        "1": [
+          0.0,
+          6.0370843872083315e-06,
+          5.785574719945274e-15,
+          9.509843320695181e-14
+        ],
+        "2": [
+          0.0,
+          0.01,
+          1.6321487884902006e-15,
+          1.4032875670230076e-15
+        ],
+        "3": [
+          0.0,
+          2.0189277371711997e-07,
+          1.2062912016629773e-15,
+          1.4068209566072142e-15
+        ]
+      },
+      "inverse_cache_setup_s": 0.0,
+      "tail_profile": {
+        "patch_preconditioner_s": 0.3485347629090909,
+        "J_and_port_reduce_s": 0.10460788687727272,
+        "augmentation_s": 0.0,
+        "patch_applications": 32,
+        "coupled_actions": 44
+      },
+      "tail_mean_profile": {
+        "step_s": 1.0917633008636363,
+        "advance_s": 1.089838029,
+        "fgmres_s": 0.9532867287272727,
+        "precondition_s": 0.6814510691818182,
+        "port_action_s": 0.0,
+        "monitor_s": 0.010459247390909091,
+        "history_s": 0.03020219300909091,
+        "checkpoint_s": 0.0013337544271454546,
+        "inner_solve_calls": 128.0,
+        "patch_lu_calls": 64.0,
+        "local_apply_s": 0.0,
+        "apply_gs_s": 0.0,
+        "local_schwarz_s": 0.10424965365,
+        "coarse_reduce_s": 0.008498533629090909,
+        "coarse_lu_s": 0.13041099036818182,
+        "schwarz_gs_s": 0.0735035907,
+        "weighted_inner_s": 0.0,
+        "pcg_apply_calls": 0.0,
+        "schwarz_calls": 32.0,
+        "inner_dot_calls": 0.0
+      },
+      "monitor_max_abs_difference": {
+        "normal_rms": 2.7342458589011678e-15,
+        "slip_rms": 2.9739862526437623e-15,
+        "max_penetration": 2.4680795195118968e-14,
+        "max_slip": 8.999500431439329e-14,
+        "absolute_leakage": 6.758566565816714e-19,
+        "cd_pressure": 1.0184686427550105e-11,
+        "cd_viscous": 4.634626016297716e-13,
+        "cd_lamb_pressure": 1.0215550627634684e-11,
+        "cd_lamb_viscous": 6.516454043037356e-13,
+        "coefficient_closure": 2.8962796279639994e-14,
+        "pressure_map_rms": 1.4447609775203318e-12,
+        "traction_map_rms": 1.2608109001277512e-12
+      },
+      "checkpoint_regression": {
+        "1030": {
+          "raw_rms": [
+            1.2790212878351213e-09,
+            3.871257682447302e-16,
+            7.054697887634831e-12
+          ],
+          "raw_relative": [
+            3.988433732209666e-10,
+            5.554028909022769e-16,
+            4.226971440263058e-09
+          ],
+          "raw_max": [
+            1.666379034759302e-08,
+            2.1049828546892968e-13,
+            1.0470700559849985e-11
+          ]
+        },
+        "1031": {
+          "raw_rms": [
+            1.235283688368275e-09,
+            4.1686022032882927e-16,
+            4.115768413126371e-12
+          ],
+          "raw_relative": [
+            3.8487494996915233e-10,
+            5.980625451444226e-16,
+            2.4657663474454205e-09
+          ],
+          "raw_max": [
+            4.038147949358972e-08,
+            2.5912605394751154e-13,
+            6.315656331246089e-12
+          ]
+        },
+        "1032": {
+          "raw_rms": [
+            1.41428170505798e-09,
+            1.6054821148050938e-15,
+            5.384002466751004e-12
+          ],
+          "raw_relative": [
+            4.40268526257545e-10,
+            2.3033594563588395e-15,
+            3.2251975070882567e-09
+          ],
+          "raw_max": [
+            3.877474430424854e-08,
+            1.4069856391074609e-12,
+            2.1705307690078612e-11
+          ]
+        }
+      },
+      "regression": "PASS",
+      "speedup": 2.662038106494492,
+      "conditional_40000_hours": 12.419040833333336,
+      "ratio_to_reported_U20": 6.209520416666667,
+      "near_U20_target_0p36": false
+    },
+    "cached": {
+      "median_step_s": 0.821497594,
+      "mean_step_s": 0.7944668153636364,
+      "max_step_s": 0.863386469,
+      "mean_iterations": 30.40625,
+      "total_inner_calls": 3892.0,
+      "total_patch_calls": 1946.0,
+      "startup_audit": {
+        "1": [
+          6.497274369152684e-09,
+          6.4175716317045115e-06,
+          5.785574719945274e-15,
+          9.509843320695181e-14
+        ],
+        "2": [
+          6.814844959221132e-09,
+          0.012429641836488507,
+          1.6321487884902006e-15,
+          1.4032875670230076e-15
+        ],
+        "3": [
+          5.234179566197493e-08,
+          7.967420553579218e-07,
+          1.2062912016629773e-15,
+          1.4068209566072142e-15
+        ]
+      },
+      "inverse_cache_setup_s": 1.7092385478317738,
+      "tail_profile": {
+        "patch_preconditioner_s": 0.06925186160454545,
+        "J_and_port_reduce_s": 0.10292312386818182,
+        "augmentation_s": 0.0,
+        "patch_applications": 31.454545454545453,
+        "coupled_actions": 43.36363636363637
+      },
+      "tail_mean_profile": {
+        "step_s": 0.7944668153636364,
+        "advance_s": 0.7925532170909091,
+        "fgmres_s": 0.6545981562272727,
+        "precondition_s": 0.39503246004545456,
+        "port_action_s": 0.0,
+        "monitor_s": 0.010931123554545454,
+        "history_s": 0.03031316696818182,
+        "checkpoint_s": 0.0013654788273463638,
+        "inner_solve_calls": 125.81818181818181,
+        "patch_lu_calls": 62.90909090909091,
+        "local_apply_s": 0.0,
+        "apply_gs_s": 0.0,
+        "local_schwarz_s": 0.10227008102727272,
+        "coarse_reduce_s": 0.008135130289545454,
+        "coarse_lu_s": 0.12812928699545456,
+        "schwarz_gs_s": 0.07108740610454546,
+        "weighted_inner_s": 0.0,
+        "pcg_apply_calls": 0.0,
+        "schwarz_calls": 31.454545454545453,
+        "inner_dot_calls": 0.0
+      },
+      "monitor_max_abs_difference": {
+        "normal_rms": 4.035457872473224e-15,
+        "slip_rms": 2.990933052577716e-15,
+        "max_penetration": 3.160292801106593e-14,
+        "max_slip": 1.1578163320940475e-13,
+        "absolute_leakage": 1.0131369147119659e-18,
+        "cd_pressure": 7.933598222820137e-12,
+        "cd_viscous": 4.116151863797768e-13,
+        "cd_lamb_pressure": 7.880418539940592e-12,
+        "cd_lamb_viscous": 5.331290964250002e-13,
+        "coefficient_closure": 2.2868159436725254e-14,
+        "pressure_map_rms": 9.996725669481066e-13,
+        "traction_map_rms": 8.700817843987352e-13
+      },
+      "checkpoint_regression": {
+        "1030": {
+          "raw_rms": [
+            2.29064159757238e-09,
+            3.288172690189701e-16,
+            3.1182427237876693e-12
+          ],
+          "raw_relative": [
+            7.143018105370309e-10,
+            4.71748658374703e-16,
+            1.86836107615057e-09
+          ],
+          "raw_max": [
+            4.381750695614528e-08,
+            9.08162434143378e-14,
+            7.609059216040492e-12
+          ]
+        },
+        "1031": {
+          "raw_rms": [
+            1.4626895183003181e-09,
+            3.3914361559850375e-16,
+            2.5436333372643432e-12
+          ],
+          "raw_relative": [
+            4.557273446392385e-10,
+            4.865638025003356e-16,
+            1.5238965980844487e-09
+          ],
+          "raw_max": [
+            3.828484551604561e-08,
+            9.992007221626409e-14,
+            4.669244157984309e-12
+          ]
+        },
+        "1032": {
+          "raw_rms": [
+            1.3664892406231396e-09,
+            8.662769244944864e-16,
+            4.496822084408415e-12
+          ],
+          "raw_relative": [
+            4.2539064315427695e-10,
+            1.2428336183004215e-15,
+            2.6937467926543156e-09
+          ],
+          "raw_max": [
+            2.3469159060596212e-08,
+            7.358558207215538e-13,
+            1.4340556520053838e-11
+          ]
+        }
+      },
+      "regression": "PASS",
+      "speedup": 3.6219173576788344,
+      "conditional_40000_hours": 9.128225832929953,
+      "ratio_to_reported_U20": 4.563875522222222,
+      "near_U20_target_0p36": false
+    },
+    "recycle": {
+      "median_step_s": 2.986465775,
+      "mean_step_s": 2.905881741363636,
+      "max_step_s": 3.15454769,
+      "mean_iterations": 30.84375,
+      "total_inner_calls": 3948.0,
+      "total_patch_calls": 1974.0,
+      "startup_audit": {
+        "1": [
+          0.0,
+          6.0370843872083315e-06,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.0,
+          0.01,
+          0.0,
+          0.0
+        ],
+        "3": [
+          0.0,
+          2.0189277371711997e-07,
+          0.0,
+          0.0
+        ]
+      },
+      "inverse_cache_setup_s": 0.0,
+      "tail_profile": {
+        "patch_preconditioner_s": 1.4924382125,
+        "J_and_port_reduce_s": 0.7004864218181818,
+        "augmentation_s": 0.27814439027272725,
+        "patch_applications": 31.954545454545453,
+        "coupled_actions": 43.86363636363637
+      },
+      "tail_mean_profile": {
+        "step_s": 2.905881741363636,
+        "advance_s": 2.902201174090909,
+        "fgmres_s": 2.6715018754545454,
+        "precondition_s": 1.8646046477272726,
+        "port_action_s": 0.0,
+        "monitor_s": 0.01125053969090909,
+        "history_s": 0.034804986186363636,
+        "checkpoint_s": 0.005182211880779546,
+        "inner_solve_calls": 127.81818181818181,
+        "patch_lu_calls": 63.90909090909091,
+        "local_apply_s": 0.0,
+        "apply_gs_s": 0.0,
+        "local_schwarz_s": 0.10982321156818181,
+        "coarse_reduce_s": 0.007821890949545454,
+        "coarse_lu_s": 0.13114443238636364,
+        "schwarz_gs_s": 0.06341225078636363,
+        "weighted_inner_s": 0.0,
+        "pcg_apply_calls": 0.0,
+        "schwarz_calls": 31.954545454545453,
+        "inner_dot_calls": 0.0
+      },
+      "monitor_max_abs_difference": {
+        "normal_rms": 3.6587039702816156e-15,
+        "slip_rms": 3.1966216630495035e-15,
+        "max_penetration": 3.9151348517883246e-14,
+        "max_slip": 8.791621944337358e-14,
+        "absolute_leakage": 8.261007282633397e-19,
+        "cd_pressure": 1.183064757270813e-11,
+        "cd_viscous": 5.752065490582936e-13,
+        "cd_lamb_pressure": 1.1719292203338227e-11,
+        "cd_lamb_viscous": 6.561418075534675e-13,
+        "coefficient_closure": 2.3914722618069557e-14,
+        "pressure_map_rms": 1.8530732504018488e-12,
+        "traction_map_rms": 1.6305984340547752e-12
+      },
+      "checkpoint_regression": {
+        "1030": {
+          "raw_rms": [
+            2.1295421289761814e-09,
+            5.770136470929527e-16,
+            1.0310078519554225e-12
+          ],
+          "raw_relative": [
+            6.640653867260021e-10,
+            8.278318675053855e-16,
+            6.177501594421386e-10
+          ],
+          "raw_max": [
+            2.920365105296696e-08,
+            3.7059244561987725e-13,
+            2.4347135418878452e-11
+          ]
+        },
+        "1031": {
+          "raw_rms": [
+            9.254966985580074e-10,
+            3.6395518161947433e-16,
+            1.9077054387437977e-12
+          ],
+          "raw_relative": [
+            2.883552166261057e-10,
+            5.221605507624156e-16,
+            1.1429107276033286e-09
+          ],
+          "raw_max": [
+            3.359617295473072e-08,
+            1.2090328738167955e-13,
+            7.008171820643838e-12
+          ]
+        },
+        "1032": {
+          "raw_rms": [
+            1.4223355365234923e-09,
+            3.7430816041559226e-15,
+            2.029818460806594e-12
+          ],
+          "raw_relative": [
+            4.427756989780621e-10,
+            5.370139180841657e-15,
+            1.215929130802516e-09
+          ],
+          "raw_max": [
+            1.3220452288464912e-08,
+            3.3605340732378863e-12,
+            2.896722098300053e-11
+          ]
+        }
+      },
+      "regression": "PASS",
+      "speedup": 0.996293485064298,
+      "conditional_40000_hours": 33.18295305555556,
+      "ratio_to_reported_U20": 16.59147652777778,
+      "near_U20_target_0p36": false
+    },
+    "combined": {
+      "median_step_s": 0.879814243,
+      "mean_step_s": 0.864616967,
+      "max_step_s": 0.91979726,
+      "mean_iterations": 31,
+      "total_inner_calls": 3968.0,
+      "total_patch_calls": 1984.0,
+      "startup_audit": {
+        "1": [
+          6.497274369152684e-09,
+          6.4175716317045115e-06,
+          5.785574719945274e-15,
+          9.509843320695181e-14
+        ],
+        "2": [
+          6.814844959221132e-09,
+          0.012429641836488507,
+          1.6321487884902006e-15,
+          1.4032875670230076e-15
+        ],
+        "3": [
+          5.234179566197493e-08,
+          7.967420553579218e-07,
+          1.2062912016629773e-15,
+          1.4068209566072142e-15
+        ]
+      },
+      "inverse_cache_setup_s": 1.78949717245996,
+      "tail_profile": {
+        "patch_preconditioner_s": 0.06867363201818182,
+        "J_and_port_reduce_s": 0.10570836798636363,
+        "augmentation_s": 0.050930699336363634,
+        "patch_applications": 32.18181818181818,
+        "coupled_actions": 44.18181818181818
+      },
+      "tail_mean_profile": {
+        "step_s": 0.864616967,
+        "advance_s": 0.8626849737727272,
+        "fgmres_s": 0.7215555515909091,
+        "precondition_s": 0.4177466108181818,
+        "port_action_s": 0.0,
+        "monitor_s": 0.011490548122727273,
+        "history_s": 0.03132973789545455,
+        "checkpoint_s": 0.001000663265660909,
+        "inner_solve_calls": 128.72727272727272,
+        "patch_lu_calls": 64.36363636363636,
+        "local_apply_s": 0.0,
+        "apply_gs_s": 0.0,
+        "local_schwarz_s": 0.11168568048636364,
+        "coarse_reduce_s": 0.00795991024409091,
+        "coarse_lu_s": 0.13205939532727273,
+        "schwarz_gs_s": 0.05967719378181818,
+        "weighted_inner_s": 0.0,
+        "pcg_apply_calls": 0.0,
+        "schwarz_calls": 32.18181818181818,
+        "inner_dot_calls": 0.0
+      },
+      "monitor_max_abs_difference": {
+        "normal_rms": 4.445356173890893e-15,
+        "slip_rms": 2.57316412101416e-15,
+        "max_penetration": 3.483329821959112e-14,
+        "max_slip": 1.0380393511985955e-13,
+        "absolute_leakage": 1.061342570968507e-18,
+        "cd_pressure": 9.159395464308773e-12,
+        "cd_viscous": 4.602429548583586e-13,
+        "cd_lamb_pressure": 8.810119300761698e-12,
+        "cd_lamb_viscous": 6.018519016492974e-13,
+        "coefficient_closure": 2.719532815941418e-14,
+        "pressure_map_rms": 1.317154718627478e-12,
+        "traction_map_rms": 1.161501450575031e-12
+      },
+      "checkpoint_regression": {
+        "1030": {
+          "raw_rms": [
+            1.6109570380892813e-09,
+            1.1892272525642207e-15,
+            1.6984951874604073e-12
+          ],
+          "raw_relative": [
+            5.023524981926754e-10,
+            1.7061645289300152e-15,
+            1.0176893133018908e-09
+          ],
+          "raw_max": [
+            3.753433208686374e-08,
+            9.922063171075024e-13,
+            1.71093139655909e-11
+          ]
+        },
+        "1031": {
+          "raw_rms": [
+            1.637614710618543e-09,
+            2.4126770424096365e-15,
+            5.446574920162627e-12
+          ],
+          "raw_relative": [
+            5.102284485360705e-10,
+            3.461428321121181e-15,
+            3.263055594708671e-09
+          ],
+          "raw_max": [
+            1.858321141412489e-08,
+            2.155609024612204e-12,
+            2.5854672569547432e-11
+          ]
+        },
+        "1032": {
+          "raw_rms": [
+            1.1243078523682877e-09,
+            3.1627503001908968e-15,
+            8.189277191192684e-12
+          ],
+          "raw_relative": [
+            3.499991263774982e-10,
+            4.5375471609852576e-15,
+            4.905650869403819e-09
+          ],
+          "raw_max": [
+            1.0054829857608638e-08,
+            2.846722857441364e-12,
+            4.3559100770806936e-11
+          ]
+        }
+      },
+      "regression": "PASS",
+      "speedup": 3.3818461324909466,
+      "conditional_40000_hours": 9.776210893659016,
+      "ratio_to_reported_U20": 4.887856905555556,
+      "near_U20_target_0p36": false
+    }
+  },
+  "best_regression_candidate": "cached",
+  "target_s_per_step": 0.18,
+  "near_target_s_per_step": 0.36
+}

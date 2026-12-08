@@ -1,0 +1,58 @@
+--- U10R/solver_session.f90
++++ U11/solver_session.f90
+@@ -1074,7 +1074,7 @@
+  call get_environment_variable('PHYSALIS_U5_MODE',u5mode,status=stat)
+  if(stat/=0)u5mode='reference'
+  if(trim(u4mode)/='combined')error stop 'U5 requires U4 combined base'
+- if(resume_step/=1000.or.laststep/=4000.or.restart/=20)error stop 'U10R fixed recovery window only'
++ if(resume_step/=4000.or.laststep/=40000.or.restart/=20)error stop 'U11 fixed continuation window only'
+  if(u3augment)error stop 'U10R requires nonaugmented mode'
+  if(.not.incremental.or.trim(method)/='increment')error stop 'U5 fixed increment solver required'
+  call u5_reset()
+--- U10R/full_p8.f90
++++ U11/full_p8.f90
+@@ -40,6 +40,26 @@
+  close(iu)
+  if(maxval(abs(ww-MON%w))>1.e-12_real64)error stop 'surface map quadrature mismatch'
+ endif
++! Independently export the accepted restart state, without advancing it.
++! First XUP is diagnostic; four later outputs are the physical milestones.
++call export_exterior(u,p,f,l,k)
++if(k/=4000)error stop 'U11 wrong accepted restart step'
++t0=perf_now()
++call u2_collect_fields(u,p,f,l,rank,6382,k,dt)
++m(1)=perf_now()-t0
++call comm_max(m)
++if(rank==0)write(*,'(a,1x,i0,1x,es16.8)') 'PERF_FIELD_IO',k,m(1)
++! The host has completed collective output before this read-only Python check.
++! All ranks participate in the failure decision before any new timestep.
++m=0
++if(rank==0)then
++ ios=0
++ call execute_command_line('python3 ../../tools/check_restart_field.py set0.f00001', &
++  wait=.true.,exitstat=ios,cmdstat=checkstep)
++ if(ios/=0.or.checkstep/=0)m=1
++endif
++call comm_max(m)
++if(m(1)>0)error stop 'U11 historical restart field regression failed'
+ do while(session_next<=laststep)
+  t0=perf_now()
+  call advance_session()
+@@ -69,7 +89,7 @@
+    close(iu)
+   endif
+  endif
+- if(m(1)>0.2_real64)error stop 'U9 exterior CFL acceptance failed'
++ if(m(1)>0.2_real64)error stop 'U11 exterior CFL acceptance failed'
+  ! Collective after checkpoint writes: a logged milestone is not a replacement
+  ! for replay or payload validation at the next restart.
+  if(checkpoint_due(k))then
+@@ -85,7 +105,7 @@
+   write(*,'(a,1x,i0,1x,es16.8)')'PERF_STEP',k,m(1)
+   flush(6)
+  endif
+- if(k==1128.or.modulo(k,1000)==0.or.k==laststep)then
++ if(modulo(k,10000)==0.or.k==laststep)then
+   t0=perf_now()
+   call u2_collect_fields(u,p,f,l,rank,6382,k,dt)
+   m(1)=perf_now()-t0

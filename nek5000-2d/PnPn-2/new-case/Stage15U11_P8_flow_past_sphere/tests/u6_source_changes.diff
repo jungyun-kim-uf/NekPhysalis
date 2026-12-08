@@ -1,0 +1,281 @@
+--- /mnt/data/u5_review/core/physalis/solver_session.f90	2026-12-07 16:10:32.000000000 +0000
++++ core/physalis/solver_session.f90	2026-12-07 16:22:38.736122146 +0000
+@@ -10,6 +10,7 @@
+ use smoke_comm
+ use stage14_fgmres, only: fgmres,u3_projection_seconds,u5_reuse,u5_attempt,u5_accept,u5_used,u5_cycles, &
+  u5_project_s,u5_ratio,u5_reset
++use stage15u6_predict,only:predict_history,history_push,history_guess
+ use stage15u3_patch, only: u3_patch_init,u3_patch_apply,u3_patch_mode,u3_patch_seconds,u3_patch_calls,u3_inverse_seconds
+ use stage14o_lu, only: patch_lu_solve
+ use stage14o_pre, only: block, read_block, apply_inverse, configure_inverse, enable_fast_block, block_times, block_counts, inverse_counts
+@@ -56,6 +57,11 @@
+ character(32)::u3mode='reference'
+ character(32)::u4mode='reference',u5mode='reference'
+ logical::u5_cheap_upper=.false.
++character(32)::u6mode='reference'
++type(predict_history)::u6hist
++real(real64),allocatable::u6_image(:)
++integer::u6_accept=0,u6_order=0,u6_attempt=0,u6_fast_actions=0
++real(real64)::u6_guess_s=0,u6_ratio=1
+ logical::u4_bank=.false.,u4_cache=.false.,u4_upper=.false.
+ real(real64)::u4_upper_s=0
+ integer::u4_upper_calls=0
+@@ -323,6 +329,7 @@
+ call initialize_u3()
+ call initialize_u4()
+ call initialize_u5()
++call initialize_u6()
+ session_next=i
+ session_ready=.true.
+ end subroutine
+@@ -336,6 +343,7 @@
+  u4_bank_calls=0;u4_cross_calls=0;u4_bank_s=0;u4_outer_s=0;u4_outer_gs_s=0;u4_cross_s=0
+  u4_fused_calls=0;u4_coarse_calls=0;u4_upper_calls=0;u4_upper_s=0
+  u5_attempt=0;u5_accept=0;u5_used=0;u5_cycles=0;u5_project_s=0;u5_ratio=1
++ u6_accept=0;u6_attempt=0;u6_order=0;u6_fast_actions=0;u6_guess_s=0;u6_ratio=1
+ if(.not.session_ready.or.session_next>laststep)error stop 'session not ready or finished'
+ step=session_next
+  if(step==1)then
+@@ -366,7 +374,11 @@
+   if(.not.ieee_is_finite(splitdef).or.splitdef>1.e-6_real64)error stop 'increment split identity failure'
+   inc_sol=0
+   ! Warm start the same linear system from the previous accepted increment.
+-  if(trim(perf_mode)/='legacy')call initial_increment_guess(delta_state/cs,inc_rhs,inc_sol)
++  if(trim(u6mode)=='reference')then
++   if(trim(perf_mode)/='legacy')call initial_increment_guess(delta_state/cs,inc_rhs,inc_sol)
++  else
++   call u6_initial_guess(delta_state/cs,inc_rhs,inc_sol)
++  endif
+   t0=perf_now()
+   if(trim(perf_mode)=='legacy')then
+    call fgmres(scaled_action,precondition,wdot,inc_rhs,inc_sol,restart,160,tol,0._real64,it,res,flag)
+@@ -380,11 +392,18 @@
+   endif
+   perf_solve=perf_now()-t0
+   call scaled_action_reference(inc_sol,tmp)
++  if(trim(u6mode)/='reference')u6_image=tmp
+   tmp=tmp-inc_rhs
+   incres=sqrt(wdot(tmp,tmp))/max(incnorm,tiny(1._real64))
+   if(rank==0)print *, 'INCREMENT_RESIDUAL',step,incres
+   if(.not.ieee_is_finite(incres).or.incres>max(10*tol,1.e-12_real64))error stop 'increment residual gate'
+-  if(trim(perf_mode)/='legacy'.and.flag==0.and.failures==0)call recycle_insert(inc_sol)
++  if(trim(perf_mode)/='legacy'.and.flag==0.and.failures==0)then
++   if(trim(u6mode)=='reference')then
++    call recycle_insert(inc_sol)
++   else
++    call recycle_insert(inc_sol,u6_image)
++   endif
++  endif
+   sol=predictor/cs+inc_sol
+  else
+   call fgmres(scaled_action,precondition,wdot,bvec,sol,restart,160,tol,0._real64,it,res,flag)
+@@ -402,6 +421,7 @@
+  state=cs*sol
+  t0=perf_now()
+  call check_monitor(state(:nx),step)
++ if(trim(u6mode)=='history'.or.trim(u6mode)=='affine')call history_push(u6hist,inc_sol,u6_image)
+  perf_monitor=perf_now()-t0
+  t0=perf_now()
+  if(len_trim(outpath)>0.and.checkpoint_due(step))then
+@@ -440,6 +460,9 @@
+  block_values=0;block_values(1)=u5_project_s;call comm_max(block_values)
+  if(rank==0)write(*,'(a,1x,i0,4(1x,i0),2(1x,es16.8))') 'U5_PROFILE',step, &
+  u5_attempt,u5_accept,u5_used,u5_cycles,block_values(1),u5_ratio
++ block_values=0;block_values(1)=u6_guess_s;call comm_max(block_values)
++ if(rank==0)write(*,'(a,1x,i0,4(1x,i0),2(1x,es16.8))') 'U6_PROFILE',step, &
++  u6_attempt,u6_accept,u6_order,u6_fast_actions,block_values(1),u6_ratio
+  session_next=step+1
+ end subroutine
+ logical function checkpoint_due(k)
+@@ -662,13 +685,18 @@
+   endif
+  endif
+ end subroutine
+-subroutine recycle_insert(xnew)
++subroutine recycle_insert(xnew,image)
+  real(real64),intent(in)::xnew(:)
++ real(real64),intent(in),optional::image(:)
+  real(real64)::v(size(xnew)),av(size(xnew)),h(recycle_cap),bn,an
+  integer::j
+  if(.not.allocated(recycle_x))allocate(recycle_x(size(xnew),recycle_cap),recycle_ax(size(xnew),recycle_cap))
+  v=xnew
+- call scaled_action(v,av)
++ if(present(image))then
++  av=image
++ else
++  call scaled_action(v,av)
++ endif
+  bn=sqrt(max(0._real64,wdot(av,av)))
+  if(.not.ieee_is_finite(bn).or.bn<=tiny(bn))return
+  if(recycle_n>0)then
+@@ -1038,7 +1066,7 @@
+  call get_environment_variable('PHYSALIS_U5_MODE',u5mode,status=stat)
+  if(stat/=0)u5mode='reference'
+  if(trim(u4mode)/='combined')error stop 'U5 requires U4 combined base'
+- if(resume_step/=1000.or.laststep/=1032.or.restart/=20)error stop 'U5 matched benchmark only'
++ if(resume_step/=1000.or.laststep/=1128.or.restart/=20)error stop 'U6 matched benchmark only'
+  if(.not.incremental.or.trim(method)/='increment')error stop 'U5 fixed increment solver required'
+  call u5_reset()
+  select case(trim(u5mode))
+@@ -1057,6 +1085,59 @@
+  u4_upper=u5_cheap_upper
+  if(rank==0)write(*,'(a,1x,a,1x,i0,2(1x,l1),1x,i0)') 'U5_MODE',trim(u5mode),restart,u5_reuse,u5_cheap_upper,bk%cf%cache_mode
+ end subroutine
++subroutine initialize_u6()
++ integer::stat
++ call get_environment_variable('PHYSALIS_U6_MODE',u6mode,status=stat)
++ if(stat/=0)u6mode='reference'
++ if(trim(u5mode)/='project'.or.restart/=40.or..not.u5_reuse.or.u5_cheap_upper)error stop 'U6 requires U5 project'
++ select case(trim(u6mode))
++ case('reference','reuse','history','affine')
++ case default
++  error stop 'unknown U6 mode'
++ end select
++ if(trim(u6mode)/='reference')allocate(u6_image(nt))
++ if(rank==0)print '(a,1x,a)','U6_MODE',trim(u6mode)
++end subroutine
++subroutine u6_initial_guess(warm,rhs,guess)
++ real(real64),intent(in)::warm(:),rhs(:)
++ real(real64),intent(out)::guess(:)
++ real(real64)::rw(nt),r(nt),g(nt),work(nt),h(recycle_cap),hbest(recycle_cap),best,err,est,score,ts,old
++ integer::which
++ ts=perf_now();guess=0;r=rhs;best=wdot(rhs,rhs)
++ call scaled_action(warm,rw);u6_fast_actions=u6_fast_actions+1;rw=rhs-rw
++ err=wdot(rw,rw)
++ if(ieee_is_finite(err).and.err<best)then
++  guess=warm;r=rw;best=err
++ endif
++ ! Predict the image of a linear combination; verify only the chosen candidate.
++ if(recycle_n>0)then
++  score=best;which=0
++  call wdots(recycle_ax(:,:recycle_n),rhs,h(:recycle_n))
++  work=rhs-matmul(recycle_ax(:,:recycle_n),h(:recycle_n));est=wdot(work,work)
++  if(ieee_is_finite(est).and.est<score)then
++   which=1;score=est;hbest(:recycle_n)=h(:recycle_n)
++  endif
++  call wdots(recycle_ax(:,:recycle_n),rw,h(:recycle_n))
++  work=rw-matmul(recycle_ax(:,:recycle_n),h(:recycle_n));est=wdot(work,work)
++  if(ieee_is_finite(est).and.est<score)then
++   which=2;score=est;hbest(:recycle_n)=h(:recycle_n)
++  endif
++  if(which/=0)then
++   g=matmul(recycle_x(:,:recycle_n),hbest(:recycle_n))
++   if(which==2)g=g+warm
++   call scaled_action(g,work);u6_fast_actions=u6_fast_actions+1;work=rhs-work;err=wdot(work,work)
++   if(ieee_is_finite(err).and.err<best)then
++    guess=g;r=work;best=err
++   endif
++  endif
++ endif
++ if((trim(u6mode)=='history'.or.trim(u6mode)=='affine').and.u6hist%n>=2)then
++  old=best;u6_attempt=1
++  call history_guess(u6hist,scaled_action,wdot,wdots,rhs,guess,r,best,trim(u6mode)=='affine',u6_accept,u6_order)
++  if(old>tiny(old))u6_ratio=sqrt(max(0._real64,best/old))
++ endif
++ u6_guess_s=perf_now()-ts
++end subroutine
+ subroutine choose_u4_coarse()
+  use stage14p_coarse,only:coarse_solve
+  real(real64)::x(bk%ng),y(bk%ng),z(bk%ng),times(3),errors(3),ts
+--- /dev/null	2026-12-07 12:13:25.770689192 +0000
++++ core/physalis/stage15u6_predict.f90	2026-12-07 16:20:42.277708048 +0000
+@@ -0,0 +1,99 @@
++! U6: fixed-operator initial guesses only. Never accepts a timestep.
++module stage15u6_predict
++ use iso_fortran_env,only:real64
++ use, intrinsic::ieee_arithmetic,only:ieee_is_finite
++ use stage14_fgmres,only:vec_action,dot_action,dots_action
++ implicit none
++ private
++ public::predict_history,history_push,history_guess
++ integer,parameter::cap=5
++ type predict_history
++  integer::n=0
++  real(real64),allocatable::x(:,:),ax(:,:)
++ end type
++contains
++ subroutine history_push(h,x,ax)
++  type(predict_history),intent(inout)::h
++  real(real64),intent(in)::x(:),ax(:)
++  if(size(x)/=size(ax))error stop 'U6 history shape'
++  if(.not.allocated(h%x))allocate(h%x(size(x),cap),h%ax(size(x),cap))
++  if(size(h%x,1)/=size(x))error stop 'U6 history changed size'
++  if(h%n==cap)then
++   h%x(:,1:cap-1)=h%x(:,2:cap);h%ax(:,1:cap-1)=h%ax(:,2:cap)
++  else
++   h%n=h%n+1
++  endif
++  h%x(:,h%n)=x;h%ax(:,h%n)=ax
++ end subroutine
++ subroutine history_guess(h,A,dot,dots,b,guess,r,best,affine,accepted,order)
++  type(predict_history),intent(in)::h
++  procedure(vec_action)::A
++  procedure(dot_action)::dot
++  procedure(dots_action)::dots
++  real(real64),intent(in)::b(:)
++  real(real64),intent(inout)::guess(:),r(:),best ! best is squared true residual
++  logical,intent(in)::affine
++  integer,intent(out)::accepted,order
++  real(real64)::trial(size(b)),img(size(b)),work(size(b)),candidate(size(b))
++  real(real64)::coeff(cap),estimate,err,score,coef,scale,nrm,base_norm
++  real(real64),allocatable::q(:,:),z(:,:)
++  integer::k,j,i,m,pass,nq,which
++  accepted=0;order=0
++  m=h%n
++  if(m<2.or.best<=tiny(best))return
++  ! Polynomial extrapolation of consecutive increments, orders 1..4.
++  ! Image is extrapolated by the SAME coefficients, since A is fixed.
++  score=best;which=0
++  do k=2,m
++   coef=1
++   do j=1,k
++    coef=coef*real(k-j+1,real64)/real(j,real64)
++    coeff(j)=coef*(-1._real64)**(j+1)
++   enddo
++   trial=0;img=0
++   do j=1,k
++    trial=trial+coeff(j)*h%x(:,m-j+1)
++    img=img+coeff(j)*h%ax(:,m-j+1)
++   enddo
++   work=b-img;estimate=dot(work,work)
++   if(ieee_is_finite(estimate).and.estimate<score)then
++    score=estimate;candidate=trial;which=k
++   endif
++  enddo
++  ! Optional residual minimization in image space of recent increment
++  ! differences. Twice orthogonalize; skip almost dependent differences.
++  ! Use the CURRENT true residual, not an unverified polynomial residual.
++  if(affine)then
++   allocate(q(size(b),m-1),z(size(b),m-1));nq=0
++   base_norm=sqrt(max(0._real64,dot(b,b)))
++   do k=m-1,1,-1
++    img=h%ax(:,k)-h%ax(:,k+1);trial=h%x(:,k)-h%x(:,k+1)
++    scale=sqrt(max(0._real64,dot(img,img)))
++    if(.not.ieee_is_finite(scale).or.scale<=max(tiny(scale),1.e-12_real64*base_norm))cycle
++    if(nq>0)then
++     do pass=1,2
++      call dots(q(:,:nq),img,coeff(:nq))
++      img=img-matmul(q(:,:nq),coeff(:nq));trial=trial-matmul(z(:,:nq),coeff(:nq))
++     enddo
++    endif
++    nrm=sqrt(max(0._real64,dot(img,img)))
++    if(.not.ieee_is_finite(nrm).or.nrm<=1.e-5_real64*scale)cycle
++    nq=nq+1;q(:,nq)=img/nrm;z(:,nq)=trial/nrm
++   enddo
++   if(nq>0)then
++    call dots(q(:,:nq),r,coeff(:nq))
++    work=r-matmul(q(:,:nq),coeff(:nq));estimate=dot(work,work)
++    if(ieee_is_finite(estimate).and.estimate<score)then
++     score=estimate;candidate=guess+matmul(z(:,:nq),coeff(:nq));which=10+nq
++    endif
++   endif
++  endif
++  ! Only a true residual can accept the candidate. Failed predictions do
++  ! not change the existing guess. No change to the outer solver tolerance.
++  if(which==0.or.score>=.95_real64**2*best)return
++  call A(candidate,work);work=b-work;err=dot(work,work)
++  if(ieee_is_finite(err).and.err<.95_real64**2*best)then
++   guess=candidate;r=work;best=err;accepted=1;order=which
++  endif
++ end subroutine
++end module

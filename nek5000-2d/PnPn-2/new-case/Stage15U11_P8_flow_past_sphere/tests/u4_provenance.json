@@ -1,0 +1,15 @@
+{
+  "archive": "U3_FLOW_PAST_SPHERE_54488633.tar.gz",
+  "archive_sha256": "f148d5f5958285ab848da43d7c1a160983510e171d11ac8faa57f6f49ad4ab44",
+  "github_main": "8b3895e6d4c23b734cf85f8b0e770e705a76ad5c",
+  "actual_u3_native_deck": {
+    "set.usr": "4e58f211ce41a2c1d95255503e317c9313e1e7d0e67e695e7a4eefc1f4cd1cf5",
+    "SIZE": "3eb6306c8767f05f87ee2f5a1b5ada74c81d2ceeee817367f4062145e259f123",
+    "set.re2": "9f0d05928f054d42419a11a98a5fcf46e8417fca889488661bed3feabb323603",
+    "set.ma2": "7a1e3989cbcc6a6f3f21e28c27e615fb9d9120195b2b63c30fda7cb6970d06de",
+    "set.box": "0da9c41a04810aecf27e3cba9d1d893ec5f9cc1931620d85ef92dbced9c8db04",
+    "set.par": "baadc83c0821444e55ed4e47201ba3396be4f6d0ed47ef8d39effd101b6193f2",
+    "STAGE12": "4e963705f2ab48ddb194ae6f9a2d801b99b06a23132cc8dae6c02b944a5d8d5f"
+  },
+  "source_files_verified": 17
+}

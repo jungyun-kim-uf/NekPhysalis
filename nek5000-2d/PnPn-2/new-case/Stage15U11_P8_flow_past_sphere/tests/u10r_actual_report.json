@@ -1,0 +1,45 @@
+{
+  "stage": "U10R",
+  "status": "PASS",
+  "production": false,
+  "scope": "3000-step recovery from valid original step1000; no full-run/BF claim",
+  "trial_gate_maxima": {
+    "velocity_shared": 1.3010426069826053e-18,
+    "pressure_shared": 2.846030702774449e-19,
+    "velocity_masked": 0.0,
+    "pressure_masked": 0.0
+  },
+  "U9_historical_max_abs_difference": {
+    "normal_rms": 1.6796894584047376e-14,
+    "slip_rms": 1.6962522559520535e-14,
+    "max_penetration": 1.5421598188996438e-13,
+    "max_slip": 4.776334357322817e-13,
+    "absolute_leakage": 4.010983694223452e-18,
+    "cd_pressure": 3.2058578014471095e-11,
+    "cd_viscous": 2.0433099656713694e-12,
+    "cd_lamb_pressure": 3.2444269493225875e-11,
+    "cd_lamb_viscous": 2.6097457528351242e-12,
+    "coefficient_closure": 1.3561057584219506e-13,
+    "pressure_map_rms": 4.212075133125381e-12,
+    "traction_map_rms": 3.590322483759678e-12
+  },
+  "historical_CFL_difference": 3.0531133177191805e-16,
+  "U9_step4000_XUP_difference": {
+    "x": {
+      "rms": 0.0,
+      "max": 0.0,
+      "relative_rms": 0.0
+    },
+    "u": {
+      "rms": 3.93205879870919e-14,
+      "max": 1.0736855848847426e-11,
+      "relative_rms": 5.634763137278982e-14
+    },
+    "p": {
+      "rms": 3.736679682359287e-12,
+      "max": 1.489005812746469e-09,
+      "relative_rms": 2.2625361088349126e-09
+    }
+  },
+  "full_mean_step_s": 0.4110935112326663
+}

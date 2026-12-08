@@ -1,0 +1,38 @@
+--- U8/core/physalis/solver_session.f90
++++ U9/core/physalis/solver_session.f90
+@@ -1079,7 +1079,7 @@
+  call get_environment_variable('PHYSALIS_U5_MODE',u5mode,status=stat)
+  if(stat/=0)u5mode='reference'
+  if(trim(u4mode)/='combined')error stop 'U5 requires U4 combined base'
+- if(resume_step/=1000.or.laststep/=1128.or.restart/=20)error stop 'U6 matched benchmark only'
++ if(resume_step/=1000.or.laststep/=4000.or.restart/=20)error stop 'U9 fixed continuation only'
+  if(.not.incremental.or.trim(method)/='increment')error stop 'U5 fixed increment solver required'
+  call u5_reset()
+  select case(trim(u5mode))
+--- U8/core/physalis/full_p8.f90
++++ U9/core/physalis/full_p8.f90
+@@ -52,6 +52,7 @@
+  if(rank==0)then
+   write(*,'(a,1x,i0,2(1x,es24.16))') 'EXTERIOR_NODAL_CFL_BOUND',k,k*dt,m(1)
+   if(m(1)>0.2_real64)write(*,'(a,1x,i0)') 'CFL_BOUND_ABOVE_TARGET',k
++
+   if(modulo(k,100)==0.or.k==laststep)then
+    z=matmul(MON%T,state(:nx))
+    un=matmul(MON%un,z);ut=matmul(MON%ut,z);pr=matmul(MON%p,z)
+@@ -68,6 +69,7 @@
+    close(iu)
+   endif
+  endif
++ if(m(1)>0.2_real64)error stop 'U9 exterior CFL acceptance failed'
+  ! Collective after checkpoint writes: a logged milestone is not a replacement
+  ! for replay or payload validation at the next restart.
+  if(checkpoint_due(k))then
+@@ -83,7 +85,7 @@
+   write(*,'(a,1x,i0,1x,es16.8)')'PERF_STEP',k,m(1)
+   flush(6)
+  endif
+- if(modulo(k,nekwrite)==0.or.k==laststep)then
++ if(k==1128.or.modulo(k,1000)==0.or.k==laststep)then
+   t0=perf_now()
+   call u2_collect_fields(u,p,f,l,rank,6382,k,dt)
+   m(1)=perf_now()-t0

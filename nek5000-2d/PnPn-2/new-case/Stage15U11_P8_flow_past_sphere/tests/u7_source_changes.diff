@@ -1,0 +1,394 @@
+--- U6/solver_session.f90
++++ U7/solver_session.f90
+@@ -16,7 +16,9 @@
+ use stage14o_pre, only: block, read_block, apply_inverse, configure_inverse, enable_fast_block, block_times, block_counts, inverse_counts
+ use stage14q_history, only: patch_history,load_history,patch_mc
+ use stage14p_coarse,only:u4_coarse_init,u4_coarse_apply,u4_coarse_root
+-use stage14o_pre,only:pre,u4_fuse,u4_use_cache,u4_fused_calls,u4_coarse_calls
++use stage14o_pre,only:pre,u4_fuse,u4_use_cache,u4_fused_calls,u4_coarse_calls, &
++ u7_xxt_init,u7_xxt_free,u7_xxt_active,u7_xxt_calls,u7_xxt_seconds
++use stage15u3_patch,only:u7_patch_init,u7_patch_fused,u7_patch_setup_s
+ implicit none
+ type(coupled_context)::C
+ integer::ne,nv,np,nq,nx,ni,nu,nn,comm,rank,nproc,lo,hi,iunit,i
+@@ -57,7 +59,7 @@
+ character(32)::u3mode='reference'
+ character(32)::u4mode='reference',u5mode='reference'
+ logical::u5_cheap_upper=.false.
+-character(32)::u6mode='reference'
++character(32)::u6mode='reference',u7mode='reference'
+ type(predict_history)::u6hist
+ real(real64),allocatable::u6_image(:)
+ integer::u6_accept=0,u6_order=0,u6_attempt=0,u6_fast_actions=0
+@@ -330,6 +332,7 @@
+ call initialize_u4()
+ call initialize_u5()
+ call initialize_u6()
++call initialize_u7()
+ session_next=i
+ session_ready=.true.
+ end subroutine
+@@ -339,6 +342,7 @@
+  perf_pre=0;perf_solve=0;perf_monitor=0;perf_history=0;perf_checkpoint=0;perf_port=0
+  perf_inner=0;perf_patch=0
+  block_times=0;block_counts=0;inverse_counts=0;u2cross=0;u2port=0
++ u7_xxt_calls=0;u7_xxt_seconds=0
+  u3_patch_seconds=0;u3_patch_calls=0;u3_j_seconds=0;u3_j_calls=0;u3_projection_seconds=0
+  u4_bank_calls=0;u4_cross_calls=0;u4_bank_s=0;u4_outer_s=0;u4_outer_gs_s=0;u4_cross_s=0
+  u4_fused_calls=0;u4_coarse_calls=0;u4_upper_calls=0;u4_upper_s=0
+@@ -463,6 +467,8 @@
+  block_values=0;block_values(1)=u6_guess_s;call comm_max(block_values)
+  if(rank==0)write(*,'(a,1x,i0,4(1x,i0),2(1x,es16.8))') 'U6_PROFILE',step, &
+   u6_attempt,u6_accept,u6_order,u6_fast_actions,block_values(1),u6_ratio
++ block_values=0;block_values(1)=u7_xxt_seconds;call comm_max(block_values)
++ if(rank==0)write(*,'(a,1x,i0,2(1x,i0),1x,es16.8)') 'U7_PROFILE',step,u7_xxt_calls,merge(u3_patch_calls,0,u7_patch_fused),block_values(1)
+  session_next=step+1
+ end subroutine
+ logical function checkpoint_due(k)
+@@ -474,6 +480,7 @@
+ if(.not.session_ready.or.session_next/=laststep+1)error stop 'unfinished session'
+ if(rank==0)print '(a)','STAGE15_SESSION_LINEAR_PHYSICAL_GATES_PASS'
+ session_ready=.false.
++call u7_xxt_free(bk)
+ call comm_finish(.true.)
+ end subroutine
+ ! Export the accepted exterior trial state including live interface and
+@@ -1098,6 +1105,62 @@
+  if(trim(u6mode)/='reference')allocate(u6_image(nt))
+  if(rank==0)print '(a,1x,a)','U6_MODE',trim(u6mode)
+ end subroutine
++subroutine initialize_u7()
++ integer::stat,probe,j
++ logical::do_xxt,do_patch
++ real(real64)::rhs(bk%n,bk%ne),z0(bk%n,bk%ne),z1(bk%n,bk%ne),rv(nx),a(nx),b(nx),err(2),t(1),r0err,den
++ call get_environment_variable('PHYSALIS_U7_MODE',u7mode,status=stat)
++ if(stat/=0)u7mode='reference'
++ if(trim(u6mode)/='history')error stop 'U7 requires U6 history'
++ select case(trim(u7mode))
++ case('reference','xxt','patchcache','combined')
++ case default
++  error stop 'unknown U7 mode'
++ end select
++ do_xxt=trim(u7mode)=='xxt'.or.trim(u7mode)=='combined'
++ do_patch=trim(u7mode)=='patchcache'.or.trim(u7mode)=='combined'
++ if(rank==0)write(*,'(a,1x,a,2(1x,l1))') 'U7_MODE',trim(u7mode),do_xxt,do_patch
++ if(do_xxt)then
++  call u7_xxt_init(bk,comm,rank,nproc)
++  do probe=1,3
++   if(probe==1)then
++    rhs=reshape(state(nx+nuL+1:),shape(rhs))*bk%mask
++   else
++    rhs=reshape(cos(real(lp(:,lo:hi),real64)*probe),shape(rhs))*bk%mask
++   endif
++   u7_xxt_active=.false.;call pre(bk,rhs,z0)
++   u7_xxt_active=.true.;call pre(bk,rhs,z1)
++   err(1)=norm2(z0-z1)/max(norm2(z0),tiny(1._real64))
++   err(2)=maxval(abs(z0-z1))/max(maxval(abs(z0)),tiny(1._real64))
++   if(.not.all(ieee_is_finite(err)))err=huge(1._real64)
++   call comm_max(err)
++   if(rank==0)print *, 'U7_PRESSURE_PRE_AUDIT',probe,err
++   if(maxval(err)>1.e-9_real64)error stop 'U7 native pressure preconditioner differs from original'
++  enddo
++ endif
++ if(do_patch)then
++  call u7_patch_init(K,LUpatch,piv,row,col)
++  t(1)=u7_patch_setup_s;call comm_max(t)
++  if(rank==0)print *, 'U7_PATCH_SETUP_SECONDS',t(1)
++  do probe=1,3
++   if(probe==1)then
++    rv=matmul(K,state(:nx))
++   else
++    rv=[(sin(real(j*probe,real64)),j=1,nx)]/row
++   endif
++   u7_patch_fused=.false.;call u3_patch_apply(K,LUpatch,piv,row,col,rv,a)
++   u7_patch_fused=.true.;call u3_patch_apply(K,LUpatch,piv,row,col,rv,b)
++   den=max(norm2(row*rv),tiny(1._real64))
++   r0err=norm2(row*(rv-matmul(K,a)))/den
++   err(1)=norm2((b-a)/col)/max(norm2(a/col),tiny(1._real64))
++   err(2)=(norm2(row*(rv-matmul(K,b)))/den)/max(1.e-8_real64,100._real64*r0err)
++   if(.not.all(ieee_is_finite(err)))err=huge(1._real64)
++   call comm_max(err)
++   if(rank==0)print *, 'U7_PATCH_AUDIT',probe,err
++   if(err(1)>1.e-6_real64.or.err(2)>1._real64)error stop 'U7 fused patch audit failed'
++  enddo
++ endif
++end subroutine
+ subroutine u6_initial_guess(warm,rhs,guess)
+  real(real64),intent(in)::warm(:),rhs(:)
+  real(real64),intent(out)::guess(:)
+--- U6/stage14o_pre.f90
++++ U7/stage14o_pre.f90
+@@ -11,6 +11,9 @@
+ integer::block_counts(3)=0 ! apply, Schwarz pre, inner
+ logical::u4_fuse=.false.,u4_use_cache=.false.
+ integer::u4_fused_calls=0,u4_coarse_calls=0
++logical::u7_xxt_active=.false.
++integer::u7_xxt_calls=0
++real(real64)::u7_xxt_seconds=0._real64
+ integer::inverse_counts(4)=0 ! converged PCG, diagonal inverse, one Schwarz/coarse cycle
+ type group_plan
+  integer,allocatable::idx(:),start(:)
+@@ -25,6 +28,7 @@
+  real(real64),allocatable::a(:,:,:),inv(:,:,:),pr(:,:,:),mult(:,:),mask(:,:)
+  integer,allocatable::ids(:,:),ia(:),iv(:),ip(:)
+  type(coarse_factor)::cf
++ integer::u7_xxt_handle=-1
+ end type
+ contains
+ real(real64) function block_now()
+@@ -123,7 +127,7 @@
+ subroutine pre(b,r,z)
+ type(block)::b
+ real(real64)::r(b%n,b%ne),z(b%n,b%ne)
+-real(real64)::c(b%ng),w(b%ng),v(b%nc),a(b%n,b%ne),co(b%nc,b%ne)
++real(real64)::c(b%ng),w(b%ng),v(b%nc),a(b%n,b%ne),co(b%nc,b%ne),co_out(b%nc,b%ne)
+ integer e,j,k
+ real(real64)::t0
+ block_counts(2)=block_counts(2)+1;t0=block_now()
+@@ -141,12 +145,24 @@
+   z(:,e)=sqrt(b%mult(:,e))*matmul(b%inv(:,:,b%iv(e)),a(:,e))
+   v=matmul(transpose(b%pr(:,:,b%ip(e))),r(:,e)*b%mult(:,e)*b%mask(:,e))
+  endif
++ if(.not.(u7_xxt_active.and.b%u7_xxt_handle>=0))then
+  do j=1,b%nc
+  k=b%ids(j,e)
+  if(k>0)c(k)=c(k)+v(j)
+  enddo
++ endif
+ enddo
+ block_times(3)=block_times(3)+block_now()-t0;t0=block_now()
++if(u7_xxt_active.and.b%u7_xxt_handle>=0)then
++ ! co contains unassembled element-local coarse RHS, including original weights.
++ ! Native XXT sums duplicates itself; no replicated coarse RHS or solution.
++ if(.not.b%fast.or..not.u4_fuse.or..not.u4_use_cache)error stop 'U7 XXT mode contract'
++ block_times(4)=block_times(4)+block_now()-t0;t0=block_now()
++ call crs_solve(b%u7_xxt_handle,co_out,co)
++ co=co_out
++ u7_xxt_calls=u7_xxt_calls+1;u4_coarse_calls=u4_coarse_calls+1
++ u7_xxt_seconds=u7_xxt_seconds+block_now()-t0
++else
+ call gop(c,w,'+  ',b%ng)
+ block_times(4)=block_times(4)+block_now()-t0;t0=block_now()
+ if(u4_use_cache)then
+@@ -155,7 +171,9 @@
+ else
+  call coarse_solve(b%cf,c)
+ endif
++endif
+ block_times(5)=block_times(5)+block_now()-t0;t0=block_now()
++if(.not.(u7_xxt_active.and.b%u7_xxt_handle>=0))then
+ do e=1,b%ne
+  v=0
+  do j=1,b%nc
+@@ -168,6 +186,7 @@
+   a(:,e)=matmul(b%pr(:,:,b%ip(e)),v)
+  endif
+ enddo
++endif
+ if(b%fast)call grouped_matmul(b%pr,b%gp,co,a,.false.)
+ block_times(3)=block_times(3)+block_now()-t0;t0=block_now()
+ if(u4_fuse)then
+@@ -281,4 +300,135 @@
+  block_times(6)=block_times(6)+block_now()-t0
+  z=z*b%mask
+ end subroutine
++
++! Assemble the *existing* masked Galerkin coarse operator, not Nek PNPN-2 pressure.
++! The actual offline LU is the authority: if A_c * LU^{-1} r != r, reject.
++subroutine u7_galerkin(b,ac)
++ type(block),intent(in)::b
++ real(real64),intent(out)::ac(b%nc,b%nc,b%ne)
++ real(real64)::p(b%n,b%nc)
++ integer::e,j
++ do e=1,b%ne
++  p=b%pr(:,:,b%ip(e))
++  do j=1,b%nc
++   p(:,j)=p(:,j)*b%mask(:,e)
++   if(b%ids(j,e)<=0)p(:,j)=0
++  enddo
++  ac(:,:,e)=matmul(transpose(p),matmul(b%a(:,:,b%ia(e)),p))
++ enddo
++end subroutine
++subroutine u7_coarse_action(b,ac,x,y)
++ type(block),intent(in)::b
++ real(real64),intent(in)::ac(b%nc,b%nc,b%ne),x(b%ng)
++ real(real64),intent(out)::y(b%ng)
++ real(real64)::v(b%nc),w(b%nc),work(b%ng)
++ integer::e,j,k
++ y=0
++ do e=1,b%ne
++  v=0
++  do j=1,b%nc
++   k=b%ids(j,e);if(k>0)v(j)=x(k)
++  enddo
++  w=matmul(ac(:,:,e),v)
++  do j=1,b%nc
++   k=b%ids(j,e);if(k>0)y(k)=y(k)+w(j)
++  enddo
++ enddo
++ call gop(y,work,'+  ',b%ng)
++end subroutine
++subroutine u7_xxt_init(b,comm,rank,nproc)
++ type(block),intent(inout)::b
++ integer,intent(in)::comm,rank,nproc
++ real(real64),allocatable::ac(:,:,:),rhs(:),x(:),y(:),counts(:),work(:),localrhs(:,:),localx(:,:),ref(:,:)
++ integer,allocatable::ai(:),aj(:)
++ integer(int64),allocatable::ids(:)
++ integer::e,i,j,k,l,n,nz,probe,ierr,handle
++ real(real64)::err(2),ew(2),par(15),t0,elapsed(1),et(1),scale,bad(1),bw(1)
++ character(1)::filename
++ t0=block_now()
++ if(b%u7_xxt_handle>=0)error stop 'U7 duplicate native handle'
++ n=b%ne*b%nc;nz=n*b%nc
++ allocate(ac(b%nc,b%nc,b%ne),rhs(b%ng),x(b%ng),y(b%ng),counts(b%ng),work(b%ng))
++ allocate(localrhs(b%nc,b%ne),localx(b%nc,b%ne),ref(b%nc,b%ne),ai(nz),aj(nz),ids(n))
++ bad=0
++ if(any(b%ids>b%ng))bad=1
++ if(any(b%mask/=0._real64.and.b%mask/=1._real64))bad=1
++ call gop(bad,bw,'+  ',1)
++ if(bad(1)/=0)error stop 'U7 invalid coarse IDs or mask'
++ call u7_galerkin(b,ac)
++ err=0;counts=0
++ do e=1,b%ne
++  scale=max(maxval(abs(ac(:,:,e))),tiny(1._real64))
++  err(1)=max(err(1),maxval(abs(ac(:,:,e)-transpose(ac(:,:,e))))/scale)
++  do j=1,b%nc
++   k=b%ids(j,e);if(k>0)counts(k)=counts(k)+1
++  enddo
++ enddo
++ if(.not.all(ieee_is_finite(ac)))err(1)=huge(1._real64)
++ call gop(counts,work,'+  ',b%ng)
++ if(any(counts<1))err(2)=1
++ call gop(err,ew,'M  ',2)
++ if(rank==0)print *, 'U7_COARSE_TOPOLOGY',b%ng,b%nc,err
++ if(maxval(err)>1.e-12_real64)error stop 'U7 asymmetric or incomplete coarse matrix'
++ ! Probe the actual original LU on three different full-support vectors.
++ ! The factor may encode another mask/shift convention. Never silently change it.
++ do probe=1,3
++  do j=1,b%ng
++   rhs(j)=sin(real(j*probe,real64)*.17_real64)+cos(real(j,real64)*.013_real64*probe)
++  enddo
++  x=rhs;call coarse_solve(b%cf,x)
++  call u7_coarse_action(b,ac,x,y)
++  err(1)=norm2(y-rhs)/max(norm2(rhs),tiny(1._real64))
++  err(2)=dot_product(x,rhs)
++  if(rank==0)print *, 'U7_COARSE_ASSEMBLY',probe,err
++  if(.not.all(ieee_is_finite(err)).or.err(1)>1.e-9_real64.or.err(2)<=0)error stop 'U7 coarse Galerkin/LU mismatch; XXT rejected'
++ enddo
++ ! Actual native crs_setup accepts 64-bit IDs, zero-based local triplets,
++ ! full symmetric matrix and unassembled RHS; ID 0 means excluded.
++ ids=int(reshape(b%ids,[n]),int64);where(ids<0)ids=0
++ l=0
++ do e=1,b%ne
++  do j=1,b%nc
++   do i=1,b%nc
++    l=l+1;ai(l)=(e-1)*b%nc+i-1;aj(l)=(e-1)*b%nc+j-1
++   enddo
++  enddo
++ enddo
++ par=0;filename=achar(0);ierr=0
++ call crs_setup(handle,0,comm,nproc,n,ids,nz,ai,aj,ac,0,par,filename,ierr)
++ bad=0;if(ierr/=0.or.handle<0)bad=1
++ call gop(bad,bw,'+  ',1)
++ if(bad(1)/=0)error stop 'U7 native XXT setup failure'
++ b%u7_xxt_handle=handle
++ do probe=1,3
++  do j=1,b%ng
++   rhs(j)=sin(real(j*probe,real64)*.17_real64)+cos(real(j,real64)*.013_real64*probe)
++  enddo
++  x=rhs;call coarse_solve(b%cf,x)
++  localrhs=0;ref=0
++  do e=1,b%ne
++   do j=1,b%nc
++    k=b%ids(j,e)
++    if(k>0)then
++     localrhs(j,e)=rhs(k)/counts(k);ref(j,e)=x(k)
++    endif
++   enddo
++  enddo
++  call crs_solve(handle,localx,localrhs)
++  err(1)=norm2(localx-ref)/max(norm2(ref),tiny(1._real64))
++  err(2)=maxval(abs(localx-ref))/max(maxval(abs(ref)),tiny(1._real64))
++  if(.not.all(ieee_is_finite(err)))err=huge(1._real64)
++  call gop(err,ew,'M  ',2)
++  if(rank==0)print *, 'U7_XXT_AUDIT',probe,err
++  if(maxval(err)>1.e-9_real64)error stop 'U7 native XXT action differs from original LU'
++ enddo
++ elapsed(1)=block_now()-t0;call gop(elapsed,et,'M  ',1)
++ if(rank==0)print *, 'U7_XXT_SETUP_SECONDS',elapsed(1)
++end subroutine
++subroutine u7_xxt_free(b)
++ type(block),intent(inout)::b
++ if(b%u7_xxt_handle>=0)call crs_free(b%u7_xxt_handle)
++ b%u7_xxt_handle=-1
++end subroutine
++
+ end module
+--- U6/stage15u3_patch.f90
++++ U7/stage15u3_patch.f90
+@@ -8,6 +8,10 @@
+ implicit none
+ private
+ public :: u3_patch_init,u3_patch_apply,u3_patch_mode,u3_patch_seconds,u3_patch_calls,u3_inverse_seconds
++public :: u7_patch_init,u7_patch_fused,u7_patch_setup_s
++logical :: u7_patch_fused=.false.
++real(real64) :: u7_patch_setup_s=0
++real(real64),allocatable :: refined_cols(:,:)
+ integer :: u3_patch_mode=0,prank=0,plo=1,phi=0
+ integer :: u3_patch_calls=0
+ real(real64)::u3_patch_seconds=0,u3_inverse_seconds=0
+@@ -56,6 +60,34 @@
+  if(flag/=0)return
+  dx=dx+col*delta
+ end subroutine
++! F is the scaled cached inverse. G = diag(row)*K*diag(col).
++! One refinement maps b to (F + F*(I-G*F))*b in exact arithmetic.
++! Construct the correction with the original LU, not a new factorization.
++subroutine u7_patch_init(K,lu,piv,row,col)
++ real(real64),intent(in)::K(:,:),lu(:,:),row(:),col(:)
++ integer,intent(in)::piv(:)
++ real(real64),allocatable::d(:,:),phys(:,:)
++ real(real64)::t0,bad(1),work(1)
++ integer::j,n,f
++ n=size(row);t0=now();bad=0
++ if(u3_patch_mode/=2.or..not.allocated(invcols))error stop 'U7 requires cached U3 patch'
++ allocate(phys(n,phi-plo+1),d(n,phi-plo+1),refined_cols(n,phi-plo+1))
++ do j=1,size(phys,2)
++  phys(:,j)=col*invcols(:,j)
++ enddo
++ d=-matmul(K,phys)
++ do j=1,size(d,2)
++  d(:,j)=row*d(:,j)
++  d(plo+j-1,j)=d(plo+j-1,j)+1._real64
++  call patch_lu_solve(lu,piv,d(:,j),f)
++  if(f/=0)bad=1
++ enddo
++ refined_cols=invcols+d
++ if(.not.all(ieee_is_finite(refined_cols)))bad=1
++ call gop(bad,work,'+  ',1)
++ if(bad(1)/=0)error stop 'U7 fused patch construction failed'
++ u7_patch_setup_s=now()-t0
++end subroutine
+ subroutine u3_patch_apply(K,lu,piv,row,col,rv,dx)
+  real(real64),intent(in)::K(:,:),lu(:,:),row(:),col(:),rv(:)
+  integer,intent(in)::piv(:)
+@@ -82,6 +114,11 @@
+   if(bad(n+1)/=0)error stop 'U3 root patch solve failure'
+   dx=bad(:n)
+  case(2)
++  if(u7_patch_fused)then
++   if(.not.allocated(refined_cols))error stop 'U7 missing fused cache'
++   dx=matmul(refined_cols,row(plo:phi)*rv(plo:phi))
++   call gop(dx,work,'+  ',n);dx=col*dx
++  else
+   ! Matrix-vector actions on disjoint columns, one collective per action.
+   dx=matmul(invcols,row(plo:phi)*rv(plo:phi))
+   call gop(dx,work,'+  ',n);dx=col*dx
+@@ -91,6 +128,7 @@
+   delta=matmul(invcols,delta(plo:phi))
+   call gop(delta,work,'+  ',n)
+   dx=dx+col*delta
++  endif
+  end select
+  if(.not.all(ieee_is_finite(dx)))error stop 'U3 nonfinite patch preconditioner'
+  u3_patch_calls=u3_patch_calls+1

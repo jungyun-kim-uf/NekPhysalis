@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "difference": {
+    "x": {
+      "rms": 0.0,
+      "max": 0.0,
+      "relative_rms": 0.0
+    },
+    "u": {
+      "rms": 0.0,
+      "max": 0.0,
+      "relative_rms": 0.0
+    },
+    "p": {
+      "rms": 0.0,
+      "max": 0.0,
+      "relative_rms": 0.0
+    }
+  }
+}

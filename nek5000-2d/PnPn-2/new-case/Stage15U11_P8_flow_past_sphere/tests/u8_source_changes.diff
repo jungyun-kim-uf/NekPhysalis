@@ -1,0 +1,292 @@
+--- U7/stage14_coupled_gs.f90
++++ U8/stage14_coupled_gs.f90
+@@ -7,6 +7,9 @@
+ use stage14_tensor, only: element
+ use stage14_dist_assembly, only: sum_outer_gs
+ implicit none
++logical :: u8_trace_active=.false.,u8_reaction_active=.false.
++integer :: u8_trace_calls=0,u8_reaction_calls=0
++real(real64) :: u8_trace_s=0,u8_reaction_s=0
+ logical :: u3_split_j=.false.
+ integer :: u3_jlo=1,u3_jhi=0,u3_j_calls=0
+ real(real64) :: u3_j_seconds=0
+@@ -14,7 +17,8 @@
+  type(outer_context)::out
+  integer::nx,ni,rank
+  real(real64),allocatable::J(:,:),T(:,:),S(:,:)
+- integer,allocatable::pu(:),pp(:),port_elements(:)
++ integer,allocatable::pu(:),pp(:),port_elements(:),u8_ids(:)
++ real(real64),allocatable::u8_T(:,:),u8_ST(:,:)
+ end type
+ contains
+ subroutine coupled_apply(C,x,u,p,y,fu,fp,alpha)
+@@ -25,7 +29,7 @@
+ real(real64)::rj(C%ni+C%nx),wj(C%ni+C%nx),t0
+ integer::i,j
+ allocate(uu(size(u)),pv(size(p)),r(C%ni),work(C%ni),trace(C%ni))
+-trace=matmul(C%T,x);uu=u*C%out%mu;pv=p*C%out%mp
++call u8_trace(C,x,trace);uu=u*C%out%mu;pv=p*C%out%mp
+ do i=1,size(uu)
+  j=C%pu(i)
+  if(j>0)uu(i)=trace(j)
+@@ -45,16 +49,21 @@
+  if(j>0)r(j)=r(j)+C%out%invp(i)*fp(i)
+ enddo
+ t0=u3_j_now()
+-if(u3_split_j)then
++if(u8_reaction_active.and.u3_split_j)then
++ call u8_local_reaction(C,r,y)
++ y=y+matmul(C%J(:,u3_jlo:u3_jhi),x(u3_jlo:u3_jhi))
++ call gop(y,wj,'+  ',C%nx)
++else if(u3_split_j)then
+  ! Sum disjoint columns of the unchanged J with the same interface reduction.
+  ! S and T remain distinct. Patch equations and free exterior rows unchanged.
+  rj(:C%ni)=r
+  rj(C%ni+1:)=matmul(C%J(:,u3_jlo:u3_jhi),x(u3_jlo:u3_jhi))
+  call gop(rj,wj,'+  ',size(rj))
+- y=rj(C%ni+1:)+matmul(transpose(C%S),rj(:C%ni))
++ call u8_full_reaction(C,rj(:C%ni),y)
++ y=rj(C%ni+1:)+y
+ else
+- call gop(r,work,'+  ',C%ni)
+- y=matmul(C%J,x)+matmul(transpose(C%S),r)
++ call u8_reduce_reaction(C,r,y)
++ y=y+matmul(C%J,x)
+ endif
+ u3_j_calls=u3_j_calls+1
+ u3_j_seconds=u3_j_seconds+u3_j_now()-t0
+@@ -84,7 +93,7 @@
+ real(real64)::uv(2*C%out%nv**2),pv(C%out%np**2)
+ integer::e,k,j,l,nu,np,axis
+ nu=size(uv);np=size(pv)
+-trace=matmul(C%T,x);fu=0;fp=0
++call u8_trace(C,x,trace);fu=0;fp=0
+ do l=1,size(C%port_elements)
+  e=C%port_elements(l);uv=0;pv=0
+  do k=1,nu
+@@ -155,11 +164,74 @@
+    j=C%pp(ip+k);if(j>0)r(j)=r(j)+fp(k)
+   enddo
+  enddo
+- call gop(r,work,'+  ',C%ni)
+- y=matmul(transpose(C%S),r)
++ call u8_reduce_reaction(C,r,y)
+ end subroutine
+ real(real64) function u3_j_now()
+  integer(int64)::c,r
+  call system_clock(c,r);u3_j_now=real(c,real64)/real(r,real64)
+ end function
++! Store only interface IDs actually read/written on this rank. T and S remain distinct.
++subroutine u8_init(C)
++ type(coupled_context),intent(inout)::C
++ logical::used(C%ni)
++ integer::i,j,n
++ used=.false.
++ do i=1,size(C%pu)
++  j=C%pu(i);if(j>0)used(j)=.true.
++ enddo
++ do i=1,size(C%pp)
++  j=C%pp(i);if(j>0)used(j)=.true.
++ enddo
++ n=count(used)
++ C%u8_ids=pack([(i,i=1,C%ni)],used)
++ allocate(C%u8_T(n,C%nx),C%u8_ST(C%nx,n))
++ do i=1,n
++  j=C%u8_ids(i);C%u8_T(i,:)=C%T(j,:);C%u8_ST(:,i)=C%S(j,:)
++ enddo
++end subroutine
++subroutine u8_trace(C,x,trace)
++ type(coupled_context),intent(in)::C
++ real(real64),intent(in)::x(C%nx)
++ real(real64),intent(out)::trace(C%ni)
++ real(real64)::t
++ t=u3_j_now()
++ if(u8_trace_active)then
++  trace=0
++  if(size(C%u8_ids)>0)trace(C%u8_ids)=matmul(C%u8_T,x)
++  u8_trace_calls=u8_trace_calls+1
++ else
++  trace=matmul(C%T,x)
++ endif
++ u8_trace_s=u8_trace_s+u3_j_now()-t
++end subroutine
++subroutine u8_local_reaction(C,r,y)
++ type(coupled_context),intent(in)::C
++ real(real64),intent(in)::r(C%ni)
++ real(real64),intent(out)::y(C%nx)
++ real(real64)::t
++ t=u3_j_now();y=0
++ if(size(C%u8_ids)>0)y=matmul(C%u8_ST,r(C%u8_ids))
++ u8_reaction_calls=u8_reaction_calls+1;u8_reaction_s=u8_reaction_s+u3_j_now()-t
++end subroutine
++subroutine u8_full_reaction(C,r,y)
++ type(coupled_context),intent(in)::C
++ real(real64),intent(in)::r(C%ni)
++ real(real64),intent(out)::y(C%nx)
++ real(real64)::t
++ t=u3_j_now();y=matmul(transpose(C%S),r)
++ u8_reaction_s=u8_reaction_s+u3_j_now()-t
++end subroutine
++subroutine u8_reduce_reaction(C,r,y)
++ type(coupled_context),intent(in)::C
++ real(real64),intent(inout)::r(C%ni)
++ real(real64),intent(out)::y(C%nx)
++ real(real64)::w(C%ni),wx(C%nx)
++ if(u8_reaction_active)then
++  call u8_local_reaction(C,r,y)
++  call gop(y,wx,'+  ',C%nx)
++ else
++  call gop(r,w,'+  ',C%ni)
++  call u8_full_reaction(C,r,y)
++ endif
++end subroutine
+ end module
+--- U7/solver_session.f90
++++ U8/solver_session.f90
+@@ -59,7 +59,7 @@
+ character(32)::u3mode='reference'
+ character(32)::u4mode='reference',u5mode='reference'
+ logical::u5_cheap_upper=.false.
+-character(32)::u6mode='reference',u7mode='reference'
++character(32)::u6mode='reference',u7mode='reference',u8mode='reference'
+ type(predict_history)::u6hist
+ real(real64),allocatable::u6_image(:)
+ integer::u6_accept=0,u6_order=0,u6_attempt=0,u6_fast_actions=0
+@@ -333,6 +333,7 @@
+ call initialize_u5()
+ call initialize_u6()
+ call initialize_u7()
++call initialize_u8()
+ session_next=i
+ session_ready=.true.
+ end subroutine
+@@ -343,6 +344,7 @@
+  perf_inner=0;perf_patch=0
+  block_times=0;block_counts=0;inverse_counts=0;u2cross=0;u2port=0
+  u7_xxt_calls=0;u7_xxt_seconds=0
++ u8_trace_calls=0;u8_reaction_calls=0;u8_trace_s=0;u8_reaction_s=0
+  u3_patch_seconds=0;u3_patch_calls=0;u3_j_seconds=0;u3_j_calls=0;u3_projection_seconds=0
+  u4_bank_calls=0;u4_cross_calls=0;u4_bank_s=0;u4_outer_s=0;u4_outer_gs_s=0;u4_cross_s=0
+  u4_fused_calls=0;u4_coarse_calls=0;u4_upper_calls=0;u4_upper_s=0
+@@ -469,6 +471,8 @@
+   u6_attempt,u6_accept,u6_order,u6_fast_actions,block_values(1),u6_ratio
+  block_values=0;block_values(1)=u7_xxt_seconds;call comm_max(block_values)
+  if(rank==0)write(*,'(a,1x,i0,2(1x,i0),1x,es16.8)') 'U7_PROFILE',step,u7_xxt_calls,merge(u3_patch_calls,0,u7_patch_fused),block_values(1)
++ block_values=0;block_values(1:2)=[u8_trace_s,u8_reaction_s];call comm_max(block_values)
++ if(rank==0)write(*,'(a,1x,i0,2(1x,i0),2(1x,es16.8))') 'U8_PROFILE',step,u8_trace_calls,u8_reaction_calls,block_values(:2)
+  session_next=step+1
+ end subroutine
+ logical function checkpoint_due(k)
+@@ -493,7 +497,7 @@
+ integer::j,k,e
+ if(.not.session_ready)error stop 'no active session'
+ if(any(shape(uu)/=[nu,hi-lo+1]).or.any(shape(pv)/=[nn,hi-lo+1]))error stop 'export shape'
+-trace=matmul(C%T,state(:nx))
++call u8_trace(C,state(:nx),trace)
+ uu=reshape(state(nx+1:nx+nuL)*C%out%mu,[nu,hi-lo+1])+fixedu(:,lo:hi)
+ pv=reshape(state(nx+nuL+1:)*C%out%mp,[nn,hi-lo+1])
+ do e=1,hi-lo+1
+@@ -613,8 +617,7 @@
+   if(j>0)r(j)=r(j)+C%out%invp(i)*fp(i)
+  enddo
+ endif
+-call gop(r,work,'+  ',ni)
+-port=matmul(transpose(C%S),r)
++call u8_reduce_reaction(C,r,port)
+ end subroutine
+ subroutine exterior_history(uu,m,c0)
+ use stage14_tensor_gs,only:outer_apply
+@@ -634,7 +637,7 @@
+ real(real64),intent(out)::m(nt),c0(nt)
+ real(real64)::uu(nuL),trace(ni),pm(nx),pc(nx),dd,dm(1)
+ integer i,j
+-trace=matmul(C%T,a(:nx));uu=a(nx+1:nx+nuL)*C%out%mu+reshape(fixedu(:,lo:hi),[nuL])
++call u8_trace(C,a(:nx),trace);uu=a(nx+1:nx+nuL)*C%out%mu+reshape(fixedu(:,lo:hi),[nuL])
+ do i=1,nuL
+  j=C%pu(i)
+  if(j>0)uu(i)=trace(j)
+@@ -748,7 +751,7 @@
+ real(real64),intent(out)::m(nt)
+ real(real64)::uu(nuL),trace(ni),pm(nx),fu0(nuL),fp0(npL),zero(npL)
+ integer i,j
+-trace=matmul(C%T,a(:nx))
++call u8_trace(C,a(:nx),trace)
+ uu=a(nx+1:nx+nuL)*C%out%mu
+ do i=1,nuL
+  j=C%pu(i)
+@@ -769,7 +772,7 @@
+ real(real64),intent(out)::b(nt)
+ real(real64)::uu(nuL),pv(npL),trace(ni),fu0(nuL),fp0(npL),port(nx),px(nx)
+ integer i,j
+-trace=matmul(C%T,a(:nx))
++call u8_trace(C,a(:nx),trace)
+ uu=a(nx+1:nx+nuL)*C%out%mu
+ pv=a(nx+nuL+1:)*C%out%mp
+ do i=1,nuL
+@@ -937,11 +940,14 @@
+ subroutine scaled_action_reference(a,b)
+  real(real64),intent(in)::a(:)
+  real(real64),intent(out)::b(:)
+- logical::saved,bank_saved
++ logical::saved,bank_saved,trace_saved,reaction_saved
++ trace_saved=u8_trace_active;reaction_saved=u8_reaction_active
++ u8_trace_active=.false.;u8_reaction_active=.false.
+  saved=u3_split_j;u3_split_j=.false.
+  bank_saved=u4_bank_active;u4_bank_active=.false.
+  call scaled_action(a,b)
+  u3_split_j=saved;u4_bank_active=bank_saved
++ u8_trace_active=trace_saved;u8_reaction_active=reaction_saved
+ end subroutine
+ subroutine initialize_u3()
+  real(real64)::rv(nx),zref(nx),znew(nx),e(nx),a(nt),b(nt),d(nt),errs(4),t(1),rr,dr,den
+@@ -1161,6 +1167,50 @@
+   enddo
+  endif
+ end subroutine
++subroutine initialize_u8()
++ integer::stat,probe,j
++ logical::tr,rx
++ real(real64)::a(nt),b(nt),d(nt),e(4),v(nx),w(nx),sz(1),counts(2),countwork(2)
++ call get_environment_variable('PHYSALIS_U8_MODE',u8mode,status=stat)
++ if(stat/=0)u8mode='reference'
++ if(trim(u7mode)/='xxt')error stop 'U8 requires validated XXT'
++ select case(trim(u8mode))
++ case('reference','trace','reaction','compact')
++ case default
++  error stop 'unknown U8 mode'
++ end select
++ tr=trim(u8mode)=='trace'.or.trim(u8mode)=='compact'
++ rx=trim(u8mode)=='reaction'.or.trim(u8mode)=='compact'
++ if(rank==0)write(*,'(a,1x,a,2(1x,l1))') 'U8_MODE',trim(u8mode),tr,rx
++ if(.not.(tr.or.rx))return
++ call u8_init(C)
++ sz(1)=size(C%u8_ids);call comm_max(sz)
++ counts=[real(size(C%u8_ids),real64),merge(1._real64,0._real64,size(C%u8_ids)>0)]
++ call gop(counts,countwork,'+  ',2)
++ if(rank==0)print *, 'U8_PORT_LAYOUT',ni,int(sz(1)),int(counts(1)),int(counts(2))
++ do probe=1,3
++  a=state/cs
++  if(probe>1)then
++   a(:nx)=[(sin(real(j*probe,real64)),j=1,nx)]
++   a(nx+1:nx+nuL)=sin(real(reshape(lu(:,lo:hi),[nuL]),real64)*probe)*C%out%mu
++   a(nx+nuL+1:)=cos(real(reshape(lp(:,lo:hi),[npL]),real64)*probe)*C%out%mp
++  endif
++  u8_trace_active=.false.;u8_reaction_active=.false.
++  call scaled_action(a,b)
++  call exterior_to_patch(C,a(nx+1:nx+nuL),a(nx+nuL+1:),v)
++  u8_trace_active=tr;u8_reaction_active=rx
++  call scaled_action(a,d)
++  call exterior_to_patch(C,a(nx+1:nx+nuL),a(nx+nuL+1:),w)
++  e(1)=maxval(abs(b-d))/max(1._real64,maxval(abs(b)))
++  e(2)=norm2(b(:nx)-d(:nx))/max(1._real64,norm2(b(:nx)))
++  e(3)=norm2(row*(v-w))/max(1._real64,norm2(row*v))
++  e(4)=maxval(abs(row*(v-w)))/max(1._real64,maxval(abs(row*v)))
++  if(.not.all(ieee_is_finite(e)))e=huge(1._real64)
++  call comm_max(e)
++  if(rank==0)print *, 'U8_PORT_AUDIT',probe,e
++  if(maxval(e)>5.e-12_real64)error stop 'U8 port equivalence failed'
++ enddo
++end subroutine
+ subroutine u6_initial_guess(warm,rhs,guess)
+  real(real64),intent(in)::warm(:),rhs(:)
+  real(real64),intent(out)::guess(:)
