@@ -1,0 +1,45 @@
+{
+  "status": "FIELD_OUTPUT_COMPLETE_NOT_ACCURACY_VALIDATED",
+  "fields": [
+    {
+      "name": "set0.f00001",
+      "step": 4000,
+      "time": 0.2,
+      "precision_bytes": 8,
+      "codes": "XUP",
+      "bytes": 12569736
+    },
+    {
+      "name": "set0.f00002",
+      "step": 8000,
+      "time": 0.4,
+      "precision_bytes": 8,
+      "codes": "UP",
+      "bytes": 7552136
+    },
+    {
+      "name": "set0.f00003",
+      "step": 12000,
+      "time": 0.5999999999999,
+      "precision_bytes": 8,
+      "codes": "UP",
+      "bytes": 7552136
+    },
+    {
+      "name": "set0.f00004",
+      "step": 16000,
+      "time": 0.7999999999999,
+      "precision_bytes": 8,
+      "codes": "UP",
+      "bytes": 7552136
+    },
+    {
+      "name": "set0.f00005",
+      "step": 20000,
+      "time": 0.9999999999999,
+      "precision_bytes": 8,
+      "codes": "UP",
+      "bytes": 7552136
+    }
+  ]
+}
