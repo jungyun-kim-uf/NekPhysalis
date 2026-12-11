@@ -1,0 +1,41 @@
+{
+  "status": "FULL_TIME_OUTPUT_COMPLETE_NOT_ACCURACY_VALIDATED",
+  "fields": [
+    {
+      "file": "set0.f00001",
+      "step": 10000,
+      "time": 0.2,
+      "bytes": 8555320
+    },
+    {
+      "file": "set0.f00002",
+      "step": 20000,
+      "time": 0.4000000000001,
+      "bytes": 8555320
+    },
+    {
+      "file": "set0.f00003",
+      "step": 30000,
+      "time": 0.6000000000003,
+      "bytes": 8555320
+    },
+    {
+      "file": "set0.f00004",
+      "step": 40000,
+      "time": 0.8000000000005,
+      "bytes": 8555320
+    },
+    {
+      "file": "set0.f00005",
+      "step": 50000,
+      "time": 1.000000000001,
+      "bytes": 8555320
+    }
+  ],
+  "cage_gap_q_minus_max_Uout": 0.122095245216314,
+  "velocity_cage_count": 18.0,
+  "pressure_cage_count": 10.0,
+  "cage_geometry_warning": false,
+  "history_sampled_max_CFL": 0.0482897960573099,
+  "sampled_CFL_warning": false
+}
