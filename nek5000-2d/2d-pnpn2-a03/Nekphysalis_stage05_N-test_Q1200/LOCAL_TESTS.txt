@@ -1,0 +1,1 @@
+PASS: exact Stage01 Git source blob; exact SIZE/STAGE12/set.box blobs; 8 source normalization comparisons to original; four active loops, GL64/128, q, selftest policies, unchanged legacy controls, diagnostics and full coordinate output; Python AST, Bash syntax, empty diagnostic scripts; package checksum and ZIP verification. Actual HPC preparation/compile/link/MPI/CFD not tested.
