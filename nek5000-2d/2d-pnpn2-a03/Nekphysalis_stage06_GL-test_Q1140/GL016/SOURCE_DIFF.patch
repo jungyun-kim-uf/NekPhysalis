@@ -1,0 +1,158 @@
+--- Stage01/set.usr
++++ GL016/set.usr
+@@ -3523,7 +3523,7 @@
+       phys_tol_cage    = 1.0e-8
+       phys_tol_a       = 2.00000000e-05
+       phys_tol_w       = 2.00000000e-05
+-      r_sample_over_a = 1.30000000
++      r_sample_over_a = 1.14000000
+       cage_thickness_u = 1.00000000
+       cage_thickness_p = 1.00000000
+       eta3_u = 1.0d0
+@@ -4072,7 +4072,7 @@
+      $            /max(h_gll_mean,1.0e-30)
+ c     UM0R Q130 diagnostic override:
+ c     keep zero-cage as fatal, but report small/negative R2H gap only.
+-c     This is intentionally for global-uniform mesh screening at fixed q/a=1.30.
++c     This is intentionally for global-uniform mesh screening at fixed q/a=1.14.
+       if (phys_mode.ge.4) then
+          if (n_cage_u_g.le.0) then
+             if (nid.eq.0) write(6,'(A,I8,3E16.8)')
+@@ -8583,7 +8583,7 @@
+       common /physalis_m0_ctl/ phys_m0_project_on
+ 
+       rsave=r_sample_over_a
+-      r_sample_over_a = 1.30000000
++      r_sample_over_a = 1.14000000
+ c     Reinitialize to the canonical single Lebedev orientation.  This makes
+ c     direct mode independent of any previous rotated diagnostic call.
+       call physalis_lebedev_init
+@@ -15000,7 +15000,7 @@
+          s35fr8(s35n)=0.0
+       enddo
+       call s35ad_selftest
+-      call stage01_n4_selftest
++c     N=3: n=4 manufactured mode is outside truncation.
+       s35first=.false.
+       return
+       end
+@@ -15048,6 +15048,45 @@
+ 
+ c-----------------------------------------------------------------------
+       subroutine s35ar_gl_init(g,w)
++c     Stage01: GL16 coefficient-extraction rule.
++      integer ng
++      parameter(ng=16)
++      real g(ng),w(ng)
++      g(1)=-9.89400934991649939e-01
++      w(1)=2.71524594117541762e-02
++      g(2)=-9.44575023073232600e-01
++      w(2)=6.22535239386474565e-02
++      g(3)=-8.65631202387831755e-01
++      w(3)=9.51585116824926053e-02
++      g(4)=-7.55404408355002999e-01
++      w(4)=1.24628971255534071e-01
++      g(5)=-6.17876244402643771e-01
++      w(5)=1.49595988816576708e-01
++      g(6)=-4.58016777657227370e-01
++      w(6)=1.69156519395002647e-01
++      g(7)=-2.81603550779258915e-01
++      w(7)=1.82603415044923639e-01
++      g(8)=-9.50125098376374405e-02
++      w(8)=1.89450610455068641e-01
++      g(9)=9.50125098376374405e-02
++      w(9)=1.89450610455068641e-01
++      g(10)=2.81603550779258915e-01
++      w(10)=1.82603415044923639e-01
++      g(11)=4.58016777657227370e-01
++      w(11)=1.69156519395002647e-01
++      g(12)=6.17876244402643771e-01
++      w(12)=1.49595988816576708e-01
++      g(13)=7.55404408355002999e-01
++      w(13)=1.24628971255534071e-01
++      g(14)=8.65631202387831755e-01
++      w(14)=9.51585116824926053e-02
++      g(15)=9.44575023073232600e-01
++      w(15)=6.22535239386474565e-02
++      g(16)=9.89400934991649939e-01
++      w(16)=2.71524594117541762e-02
++      return
++      end
++      subroutine stage38_gl64_init(g,w)
+ c     Stage01: GL64 coefficient-extraction rule.
+       integer ng
+       parameter(ng=64)
+@@ -15187,7 +15226,7 @@
+       include 'TOTAL'
+ 
+       integer s35ng
+-      parameter(s35ng=64)
++      parameter(s35ng=16)
+       real s35gx(s35ng),s35gw(s35ng)
+       real s35xx(s35ng),s35yy(s35ng),s35zz(s35ng)
+       real s35uz(s35ng),s35ur(s35ng),s35pp(s35ng)
+@@ -15250,8 +15289,8 @@
+       call s35ar_gl_init(s35gx,s35gw)
+ 
+       s35a=phys_a
+-c     Stage01: harmonic degree N=4 is fixed.
+-c     Harmonic and CV radii both use q/a=1.30.
++c     Stage07: harmonic degree N=3 is fixed.
++c     Harmonic and CV radii both use q/a=1.14.
+       s35rs=r_sample_over_a*s35a
+       s35rho=max(abs(param(1)),1.0e-30)
+       s35mu=abs(param(2))
+@@ -15293,7 +15332,7 @@
+          s35nfg=iglsum(s35nf,1)
+          if (s35nfg.gt.0) then
+             if (nid.eq.0) write(6,'(A,I8)')
+-     $         'S35AR FATAL GL064 findpts failures=',s35nfg
++     $         'S35AR FATAL GL016 findpts failures=',s35nfg
+             call exitt
+          endif
+          s35cache=.true.
+@@ -15317,7 +15356,7 @@
+       s35roa=s35rs/max(s35a,1.0e-30)
+       s35aor=s35a/max(s35rs,1.0e-30)
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35sp=0.0
+          s35su=0.0
+          do s35i=1,s35ng
+@@ -15386,7 +15425,7 @@
+             open(s35fu,file='stage35AD_coeff8.dat',
+      $           status='unknown',position='append')
+          endif
+-         do s35n=1,4
++         do s35n=1,3
+             write(s35fu,'(I10,1x,1p6e22.13)') istep,time,
+      $         float(s35n),s35pr8(s35n),s35fr8(s35n),
+      $         s35p8(s35n),s35f8(s35n)
+@@ -15432,7 +15471,7 @@
+       s35ur=0.0
+       s35ut=0.0
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35fn=float(s35n)
+          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+ 
+@@ -15518,7 +15557,7 @@
+       s35ct=s35rz/s35rr
+       s35pl=0.0
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35fn=float(s35n)
+          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+          s35ap=(1.0-0.5*s35fn*(2.0*s35fn-1.0)
+@@ -18184,7 +18223,7 @@
+       ra(5)=1.20d0
+       ra(6)=1.30d0
+       ra(7)=1.50d0
+-      call s35ar_gl_init(xi,wi)
++      call stage38_gl64_init(xi,wi)
+       n=0
+       do k=1,nr
+        do j=1,nt

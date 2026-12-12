@@ -1,0 +1,12 @@
+GL004: reverse patch exact; compiled GL initializer moments 0..7, max error 3.3306690738754696E-016
+GL008: reverse patch exact; compiled GL initializer moments 0..15, max error 1.3322676295501878E-015
+GL012: reverse patch exact; compiled GL initializer moments 0..23, max error 4.7184478546569153E-016
+GL016: reverse patch exact; compiled GL initializer moments 0..31, max error 6.6613381477509392E-016
+GL024: reverse patch exact; compiled GL initializer moments 0..47, max error 2.3314683517128287E-015
+GL032: reverse patch exact; compiled GL initializer moments 0..63, max error 1.3322676295501878E-015
+GL040: reverse patch exact; compiled GL initializer moments 0..79, max error 6.3143934525555778E-015
+GL048: reverse patch exact; compiled GL initializer moments 0..95, max error 7.2719608112947753E-015
+GL064: reverse patch exact; compiled GL initializer moments 0..127, max error 2.2204460492503131E-015
+GL096: reverse patch exact; compiled GL initializer moments 0..191, max error 6.1339822110539899E-015
+GL128: reverse patch exact; compiled GL initializer moments 0..255, max error 1.1768364061026659E-014
+All input hashes, reverse patches, Python AST and shell syntax checked. No full CFD compile/run.

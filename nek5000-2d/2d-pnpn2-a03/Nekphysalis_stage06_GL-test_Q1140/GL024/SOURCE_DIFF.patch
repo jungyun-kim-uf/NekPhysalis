@@ -1,0 +1,174 @@
+--- Stage01/set.usr
++++ GL024/set.usr
+@@ -3523,7 +3523,7 @@
+       phys_tol_cage    = 1.0e-8
+       phys_tol_a       = 2.00000000e-05
+       phys_tol_w       = 2.00000000e-05
+-      r_sample_over_a = 1.30000000
++      r_sample_over_a = 1.14000000
+       cage_thickness_u = 1.00000000
+       cage_thickness_p = 1.00000000
+       eta3_u = 1.0d0
+@@ -4072,7 +4072,7 @@
+      $            /max(h_gll_mean,1.0e-30)
+ c     UM0R Q130 diagnostic override:
+ c     keep zero-cage as fatal, but report small/negative R2H gap only.
+-c     This is intentionally for global-uniform mesh screening at fixed q/a=1.30.
++c     This is intentionally for global-uniform mesh screening at fixed q/a=1.14.
+       if (phys_mode.ge.4) then
+          if (n_cage_u_g.le.0) then
+             if (nid.eq.0) write(6,'(A,I8,3E16.8)')
+@@ -8583,7 +8583,7 @@
+       common /physalis_m0_ctl/ phys_m0_project_on
+ 
+       rsave=r_sample_over_a
+-      r_sample_over_a = 1.30000000
++      r_sample_over_a = 1.14000000
+ c     Reinitialize to the canonical single Lebedev orientation.  This makes
+ c     direct mode independent of any previous rotated diagnostic call.
+       call physalis_lebedev_init
+@@ -15000,7 +15000,7 @@
+          s35fr8(s35n)=0.0
+       enddo
+       call s35ad_selftest
+-      call stage01_n4_selftest
++c     N=3: n=4 manufactured mode is outside truncation.
+       s35first=.false.
+       return
+       end
+@@ -15048,6 +15048,61 @@
+ 
+ c-----------------------------------------------------------------------
+       subroutine s35ar_gl_init(g,w)
++c     Stage01: GL24 coefficient-extraction rule.
++      integer ng
++      parameter(ng=24)
++      real g(ng),w(ng)
++      g(1)=-9.95187219997021311e-01
++      w(1)=1.23412297999886903e-02
++      g(2)=-9.74728555971309474e-01
++      w(2)=2.85313886289335593e-02
++      g(3)=-9.38274552002732798e-01
++      w(3)=4.42774388174194122e-02
++      g(4)=-8.86415527004401071e-01
++      w(4)=5.92985849154363601e-02
++      g(5)=-8.20001985973902947e-01
++      w(5)=7.33464814110801611e-02
++      g(6)=-7.40124191578554358e-01
++      w(6)=8.61901615319532050e-02
++      g(7)=-6.48093651936975546e-01
++      w(7)=9.76186521041139260e-02
++      g(8)=-5.45421471388839563e-01
++      w(8)=1.07444270115965565e-01
++      g(9)=-4.33793507626045127e-01
++      w(9)=1.15505668053725516e-01
++      g(10)=-3.15042679696163397e-01
++      w(10)=1.21670472927803294e-01
++      g(11)=-1.91118867473616311e-01
++      w(11)=1.25837456346828247e-01
++      g(12)=-6.40568928626056300e-02
++      w(12)=1.27938195346752021e-01
++      g(13)=6.40568928626056300e-02
++      w(13)=1.27938195346752021e-01
++      g(14)=1.91118867473616311e-01
++      w(14)=1.25837456346828247e-01
++      g(15)=3.15042679696163397e-01
++      w(15)=1.21670472927803294e-01
++      g(16)=4.33793507626045127e-01
++      w(16)=1.15505668053725516e-01
++      g(17)=5.45421471388839563e-01
++      w(17)=1.07444270115965565e-01
++      g(18)=6.48093651936975546e-01
++      w(18)=9.76186521041139260e-02
++      g(19)=7.40124191578554358e-01
++      w(19)=8.61901615319532050e-02
++      g(20)=8.20001985973902947e-01
++      w(20)=7.33464814110801611e-02
++      g(21)=8.86415527004401071e-01
++      w(21)=5.92985849154363601e-02
++      g(22)=9.38274552002732798e-01
++      w(22)=4.42774388174194122e-02
++      g(23)=9.74728555971309474e-01
++      w(23)=2.85313886289335593e-02
++      g(24)=9.95187219997021311e-01
++      w(24)=1.23412297999886903e-02
++      return
++      end
++      subroutine stage38_gl64_init(g,w)
+ c     Stage01: GL64 coefficient-extraction rule.
+       integer ng
+       parameter(ng=64)
+@@ -15187,7 +15242,7 @@
+       include 'TOTAL'
+ 
+       integer s35ng
+-      parameter(s35ng=64)
++      parameter(s35ng=24)
+       real s35gx(s35ng),s35gw(s35ng)
+       real s35xx(s35ng),s35yy(s35ng),s35zz(s35ng)
+       real s35uz(s35ng),s35ur(s35ng),s35pp(s35ng)
+@@ -15250,8 +15305,8 @@
+       call s35ar_gl_init(s35gx,s35gw)
+ 
+       s35a=phys_a
+-c     Stage01: harmonic degree N=4 is fixed.
+-c     Harmonic and CV radii both use q/a=1.30.
++c     Stage07: harmonic degree N=3 is fixed.
++c     Harmonic and CV radii both use q/a=1.14.
+       s35rs=r_sample_over_a*s35a
+       s35rho=max(abs(param(1)),1.0e-30)
+       s35mu=abs(param(2))
+@@ -15293,7 +15348,7 @@
+          s35nfg=iglsum(s35nf,1)
+          if (s35nfg.gt.0) then
+             if (nid.eq.0) write(6,'(A,I8)')
+-     $         'S35AR FATAL GL064 findpts failures=',s35nfg
++     $         'S35AR FATAL GL024 findpts failures=',s35nfg
+             call exitt
+          endif
+          s35cache=.true.
+@@ -15317,7 +15372,7 @@
+       s35roa=s35rs/max(s35a,1.0e-30)
+       s35aor=s35a/max(s35rs,1.0e-30)
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35sp=0.0
+          s35su=0.0
+          do s35i=1,s35ng
+@@ -15386,7 +15441,7 @@
+             open(s35fu,file='stage35AD_coeff8.dat',
+      $           status='unknown',position='append')
+          endif
+-         do s35n=1,4
++         do s35n=1,3
+             write(s35fu,'(I10,1x,1p6e22.13)') istep,time,
+      $         float(s35n),s35pr8(s35n),s35fr8(s35n),
+      $         s35p8(s35n),s35f8(s35n)
+@@ -15432,7 +15487,7 @@
+       s35ur=0.0
+       s35ut=0.0
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35fn=float(s35n)
+          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+ 
+@@ -15518,7 +15573,7 @@
+       s35ct=s35rz/s35rr
+       s35pl=0.0
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35fn=float(s35n)
+          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+          s35ap=(1.0-0.5*s35fn*(2.0*s35fn-1.0)
+@@ -18184,7 +18239,7 @@
+       ra(5)=1.20d0
+       ra(6)=1.30d0
+       ra(7)=1.50d0
+-      call s35ar_gl_init(xi,wi)
++      call stage38_gl64_init(xi,wi)
+       n=0
+       do k=1,nr
+        do j=1,nt
