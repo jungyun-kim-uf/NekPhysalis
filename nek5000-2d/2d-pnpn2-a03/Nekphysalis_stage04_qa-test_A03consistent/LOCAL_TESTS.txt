@@ -1,0 +1,1 @@
+74 combinations exact; all inverse source patches byte-identical to verified Stage01 blob; SIZE/STAGE12/set.box Git hashes verified; Python AST and Bash syntax passed. No HPC compile/CFD/prepare execution.
