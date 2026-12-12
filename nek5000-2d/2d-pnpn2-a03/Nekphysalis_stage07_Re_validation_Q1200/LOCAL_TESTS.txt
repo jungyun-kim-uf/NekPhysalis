@@ -1,0 +1,1 @@
+PASS: original package manifest; all three Q1140-to-Q1200 source edits reversible; all three Stage01 reverse patches recover Git blob f07f52893879c01d2126999a8fcf616d1209bfcd; SIZE/STAGE12/set.box/set.par/set.slurm byte identical to Q1140; Python AST and Bash syntax. Not tested: HPC materialization, compile, CFD, runtime.

@@ -1,0 +1,231 @@
+--- Stage01/set.usr
++++ Re0001/set.usr
+@@ -364,7 +364,7 @@
+ c        cfg_flow(3) is the Physalis axial/free-stream velocity.
+          cfg_flow(1)=0.0
+          cfg_flow(2)=0.0
+-         cfg_flow(3)=1.0000000000000000e+00
++         cfg_flow(3)=1.0000000000000000e-02
+          cfg_vt_ref=abs(cfg_flow(3))
+          cfg_osc_amp(1)=0.0
+          cfg_osc_amp(2)=0.0
+@@ -3523,7 +3523,7 @@
+       phys_tol_cage    = 1.0e-8
+       phys_tol_a       = 2.00000000e-05
+       phys_tol_w       = 2.00000000e-05
+-      r_sample_over_a = 1.30000000
++      r_sample_over_a = 1.20000000
+       cage_thickness_u = 1.00000000
+       cage_thickness_p = 1.00000000
+       eta3_u = 1.0d0
+@@ -4072,7 +4072,7 @@
+      $            /max(h_gll_mean,1.0e-30)
+ c     UM0R Q130 diagnostic override:
+ c     keep zero-cage as fatal, but report small/negative R2H gap only.
+-c     This is intentionally for global-uniform mesh screening at fixed q/a=1.30.
++c     This is intentionally for global-uniform mesh screening at fixed q/a=1.20.
+       if (phys_mode.ge.4) then
+          if (n_cage_u_g.le.0) then
+             if (nid.eq.0) write(6,'(A,I8,3E16.8)')
+@@ -8583,7 +8583,7 @@
+       common /physalis_m0_ctl/ phys_m0_project_on
+ 
+       rsave=r_sample_over_a
+-      r_sample_over_a = 1.30000000
++      r_sample_over_a = 1.20000000
+ c     Reinitialize to the canonical single Lebedev orientation.  This makes
+ c     direct mode independent of any previous rotated diagnostic call.
+       call physalis_lebedev_init
+@@ -15000,7 +15000,7 @@
+          s35fr8(s35n)=0.0
+       enddo
+       call s35ad_selftest
+-      call stage01_n4_selftest
++c     N=3: n=4 manufactured mode is outside truncation.
+       s35first=.false.
+       return
+       end
+@@ -15048,6 +15048,109 @@
+ 
+ c-----------------------------------------------------------------------
+       subroutine s35ar_gl_init(g,w)
++c     Stage01: GL48 coefficient-extraction rule.
++      integer ng
++      parameter(ng=48)
++      real g(ng),w(ng)
++      g(1)=-9.98771007252426068e-01
++      w(1)=3.15334605230984137e-03
++      g(2)=-9.93530172266350764e-01
++      w(2)=7.32755390127613499e-03
++      g(3)=-9.84124583722826851e-01
++      w(3)=1.14772345792346145e-02
++      g(4)=-9.70591592546247273e-01
++      w(4)=1.55793157229432259e-02
++      g(5)=-9.52987703160430799e-01
++      w(5)=1.96161604573560563e-02
++      g(6)=-9.31386690706554332e-01
++      w(6)=2.35707608393240474e-02
++      g(7)=-9.05879136715569633e-01
++      w(7)=2.74265097083570344e-02
++      g(8)=-8.76572020274247854e-01
++      w(8)=3.11672278327980966e-02
++      g(9)=-8.43588261624393487e-01
++      w(9)=3.47772225647703936e-02
++      g(10)=-8.07066204029442624e-01
++      w(10)=3.82413510658305006e-02
++      g(11)=-7.67159032515740358e-01
++      w(11)=4.15450829434645466e-02
++      g(12)=-7.24034130923814634e-01
++      w(12)=4.46745608566942315e-02
++      g(13)=-6.77872379632663891e-01
++      w(13)=4.76166584924902422e-02
++      g(14)=-6.28867396776513599e-01
++      w(14)=5.03590355538542020e-02
++      g(15)=-5.77224726083972683e-01
++      w(15)=5.28901894851934382e-02
++      g(16)=-5.23160974722232996e-01
++      w(16)=5.51995036999840330e-02
++      g(17)=-4.66902904750958414e-01
++      w(17)=5.72772921004029156e-02
++      g(18)=-4.08686481990716721e-01
++      w(18)=5.91148396983953439e-02
++      g(19)=-3.48755886292160699e-01
++      w(19)=6.07044391658936033e-02
++      g(20)=-2.87362487355455554e-01
++      w(20)=6.20394231598924220e-02
++      g(21)=-2.24763790394689050e-01
++      w(21)=6.31141922862537286e-02
++      g(22)=-1.61222356068891709e-01
++      w(22)=6.39242385846478661e-02
++      g(23)=-9.70046992094626970e-02
++      w(23)=6.44661644359498243e-02
++      g(24)=-3.23801709628693674e-02
++      w(24)=6.47376968126836538e-02
++      g(25)=3.23801709628693674e-02
++      w(25)=6.47376968126836538e-02
++      g(26)=9.70046992094626970e-02
++      w(26)=6.44661644359498243e-02
++      g(27)=1.61222356068891709e-01
++      w(27)=6.39242385846478661e-02
++      g(28)=2.24763790394689050e-01
++      w(28)=6.31141922862537286e-02
++      g(29)=2.87362487355455554e-01
++      w(29)=6.20394231598924220e-02
++      g(30)=3.48755886292160699e-01
++      w(30)=6.07044391658936033e-02
++      g(31)=4.08686481990716721e-01
++      w(31)=5.91148396983953439e-02
++      g(32)=4.66902904750958414e-01
++      w(32)=5.72772921004029156e-02
++      g(33)=5.23160974722232996e-01
++      w(33)=5.51995036999840330e-02
++      g(34)=5.77224726083972683e-01
++      w(34)=5.28901894851934382e-02
++      g(35)=6.28867396776513599e-01
++      w(35)=5.03590355538542020e-02
++      g(36)=6.77872379632663891e-01
++      w(36)=4.76166584924902422e-02
++      g(37)=7.24034130923814634e-01
++      w(37)=4.46745608566942315e-02
++      g(38)=7.67159032515740358e-01
++      w(38)=4.15450829434645466e-02
++      g(39)=8.07066204029442624e-01
++      w(39)=3.82413510658305006e-02
++      g(40)=8.43588261624393487e-01
++      w(40)=3.47772225647703936e-02
++      g(41)=8.76572020274247854e-01
++      w(41)=3.11672278327980966e-02
++      g(42)=9.05879136715569633e-01
++      w(42)=2.74265097083570344e-02
++      g(43)=9.31386690706554332e-01
++      w(43)=2.35707608393240474e-02
++      g(44)=9.52987703160430799e-01
++      w(44)=1.96161604573560563e-02
++      g(45)=9.70591592546247273e-01
++      w(45)=1.55793157229432259e-02
++      g(46)=9.84124583722826851e-01
++      w(46)=1.14772345792346145e-02
++      g(47)=9.93530172266350764e-01
++      w(47)=7.32755390127613499e-03
++      g(48)=9.98771007252426068e-01
++      w(48)=3.15334605230984137e-03
++      return
++      end
++      subroutine stage38_gl64_init(g,w)
+ c     Stage01: GL64 coefficient-extraction rule.
+       integer ng
+       parameter(ng=64)
+@@ -15187,7 +15290,7 @@
+       include 'TOTAL'
+ 
+       integer s35ng
+-      parameter(s35ng=64)
++      parameter(s35ng=48)
+       real s35gx(s35ng),s35gw(s35ng)
+       real s35xx(s35ng),s35yy(s35ng),s35zz(s35ng)
+       real s35uz(s35ng),s35ur(s35ng),s35pp(s35ng)
+@@ -15250,8 +15353,8 @@
+       call s35ar_gl_init(s35gx,s35gw)
+ 
+       s35a=phys_a
+-c     Stage01: harmonic degree N=4 is fixed.
+-c     Harmonic and CV radii both use q/a=1.30.
++c     Stage07: harmonic degree N=3 is fixed.
++c     Harmonic and CV radii both use q/a=1.20.
+       s35rs=r_sample_over_a*s35a
+       s35rho=max(abs(param(1)),1.0e-30)
+       s35mu=abs(param(2))
+@@ -15293,7 +15396,7 @@
+          s35nfg=iglsum(s35nf,1)
+          if (s35nfg.gt.0) then
+             if (nid.eq.0) write(6,'(A,I8)')
+-     $         'S35AR FATAL GL064 findpts failures=',s35nfg
++     $         'S35AR FATAL GL048 findpts failures=',s35nfg
+             call exitt
+          endif
+          s35cache=.true.
+@@ -15317,7 +15420,7 @@
+       s35roa=s35rs/max(s35a,1.0e-30)
+       s35aor=s35a/max(s35rs,1.0e-30)
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35sp=0.0
+          s35su=0.0
+          do s35i=1,s35ng
+@@ -15386,7 +15489,7 @@
+             open(s35fu,file='stage35AD_coeff8.dat',
+      $           status='unknown',position='append')
+          endif
+-         do s35n=1,4
++         do s35n=1,3
+             write(s35fu,'(I10,1x,1p6e22.13)') istep,time,
+      $         float(s35n),s35pr8(s35n),s35fr8(s35n),
+      $         s35p8(s35n),s35f8(s35n)
+@@ -15432,7 +15535,7 @@
+       s35ur=0.0
+       s35ut=0.0
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35fn=float(s35n)
+          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+ 
+@@ -15518,7 +15621,7 @@
+       s35ct=s35rz/s35rr
+       s35pl=0.0
+ 
+-      do s35n=1,4
++      do s35n=1,3
+          s35fn=float(s35n)
+          call s35ad_y0(s35n,s35ct,s35y,s35dy)
+          s35ap=(1.0-0.5*s35fn*(2.0*s35fn-1.0)
+@@ -18184,7 +18287,7 @@
+       ra(5)=1.20d0
+       ra(6)=1.30d0
+       ra(7)=1.50d0
+-      call s35ar_gl_init(xi,wi)
++      call stage38_gl64_init(xi,wi)
+       n=0
+       do k=1,nr
+        do j=1,nt
