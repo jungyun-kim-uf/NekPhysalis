@@ -1,0 +1,1 @@
+PASS: reference Git blob, reverse edits for all 3, SIZE/STAGE12/set.box blob hashes, GL48 moments degrees 0–95, Python AST and Bash syntax. Not tested: HPC git materialization, compile, CFD, runtime.
