@@ -1,0 +1,34 @@
+Each mat file contains the following:
+
+1)"xyz" - Grid location (x,y,z) for flow fields
+
+2)"flow_var" - Normalized flow field variables, (u,v,w,p), corresponding to "xyz".
+             (u,v,w) are normalized using the mean FLUID velocity in the domain (U_bar).
+              p is normalized using (rho*U_bar*U_bar)
+
+3) "bx_sz" - Size of the triply periodic box. Assuming particle diameter is unity.
+             Domain range is [-0.5*bx_sz, 0.5*bx_sz]
+
+4) "Re" - Reynolds number. Calculated as Re = (rho*U_bar*D_p)/mu
+
+5) "phi" - Particle volume fraction
+
+6) "fnl" - Particle information.
+           Ordering (pos_x, pos_y, pos_z, f_x, f_y, f_z, t_x, t_y, t_z)
+           (pos_x, pos_y, pos_z) - Normalized position of particle center
+           (f_x,f_y,f_z) - Normalized force on the particle. Normalized using (3*pi*mu*U_bar).
+           (t_x,t_y,t_z) - Normalized torque on the particle. Normalized using (mu*D_p*D_p*U_bar)
+
+Additional information:
+> The mean flow is along x-axis. Therefore, mean values along y and z are aprroximately zero.
+> The flow field mesh is not uniformly-spaced. 
+> D_p = 1.0
+> U_bar = 1.0
+> rho = 1.0
+
+
+
+
+Marker force is the summation of  
+total particle force is the summation of force on all the marker's force (surface) force.
+So, particle force  1000 *2000 forces 
