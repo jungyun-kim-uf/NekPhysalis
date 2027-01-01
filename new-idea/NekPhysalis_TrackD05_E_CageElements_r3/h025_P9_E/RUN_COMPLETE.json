@@ -1,0 +1,106 @@
+{
+  "status": "FULL_TIME_OUTPUT_COMPLETE_NOT_ACCURACY_VALIDATED",
+  "case": "h025_P9_E",
+  "native_momentum_file": "native_momentum.csv",
+  "interior_free": true,
+  "helm_mask_audit": [
+    1482.0,
+    0.0,
+    976.0,
+    1144.0,
+    0.0
+  ],
+  "projector_audit": [
+    1024.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fields": [
+    {
+      "file": "set0.f00001",
+      "step": 200000,
+      "time": 0.2000000000002,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00002",
+      "step": 400000,
+      "time": 0.3999999999962,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00003",
+      "step": 600000,
+      "time": 0.5999999999964,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00004",
+      "step": 800000,
+      "time": 0.8000000000022,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00005",
+      "step": 1000000,
+      "time": 1.000000000008,
+      "bytes": 12812936,
+      "code": "XUP"
+    }
+  ],
+  "adjacent_fields": [
+    {
+      "file": "dtaset0.f00001",
+      "step": 999998,
+      "time": 0.9999980000079,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "dtaset0.f00002",
+      "step": 999999,
+      "time": 0.9999990000079,
+      "bytes": 12812936,
+      "code": "XUP"
+    }
+  ],
+  "geometry": {
+    "mode": 1008,
+    "u_copies": 2120,
+    "p_copies": 1152,
+    "u_min": 0.7071067811865476,
+    "u_max": 1.274754878398196,
+    "p_min": 0.7141266091246682,
+    "p_max": 1.269020286516578,
+    "q": 1.281699322842641,
+    "sampling_overlap_warning": false
+  },
+  "max_pre_Uin_target_error": 0.0,
+  "max_pre_Uout_target_error": 0.0,
+  "max_pre_P_target_error": 0.0,
+  "max_post_Uin_mismatch": 0.0,
+  "max_post_Uout_mismatch": 0.0,
+  "max_post_P_gaugefree_RMS": 2.667367559615603e-17,
+  "final_post_audit": [
+    1000000.0,
+    1.0,
+    1.000000000007918,
+    976.0,
+    1144.0,
+    1152.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.801179111120964e-17,
+    0.01133935082677643,
+    6.43698779113605,
+    1.014061314994234
+  ]
+}

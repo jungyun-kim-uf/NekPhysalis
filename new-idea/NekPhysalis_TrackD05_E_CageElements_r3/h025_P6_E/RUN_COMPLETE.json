@@ -1,0 +1,106 @@
+{
+  "status": "FULL_TIME_OUTPUT_COMPLETE_NOT_ACCURACY_VALIDATED",
+  "case": "h025_P6_E",
+  "native_momentum_file": "native_momentum.csv",
+  "interior_free": true,
+  "helm_mask_audit": [
+    702.0,
+    0.0,
+    492.0,
+    614.0,
+    0.0
+  ],
+  "projector_audit": [
+    400.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fields": [
+    {
+      "file": "set0.f00001",
+      "step": 100000,
+      "time": 0.2000000000002,
+      "bytes": 6284936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00002",
+      "step": 200000,
+      "time": 0.4000000000004,
+      "bytes": 6284936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00003",
+      "step": 300000,
+      "time": 0.5999999999978,
+      "bytes": 6284936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00004",
+      "step": 400000,
+      "time": 0.7999999999924,
+      "bytes": 6284936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00005",
+      "step": 500000,
+      "time": 0.9999999999871,
+      "bytes": 6284936,
+      "code": "XUP"
+    }
+  ],
+  "adjacent_fields": [
+    {
+      "file": "dtaset0.f00001",
+      "step": 499998,
+      "time": 0.9999959999871,
+      "bytes": 6284936,
+      "code": "XUP"
+    },
+    {
+      "file": "dtaset0.f00002",
+      "step": 499999,
+      "time": 0.9999979999871,
+      "bytes": 6284936,
+      "code": "XUP"
+    }
+  ],
+  "geometry": {
+    "mode": 1008,
+    "u_copies": 1106,
+    "p_copies": 450,
+    "u_min": 0.7071067811865476,
+    "u_max": 1.274754878398196,
+    "p_min": 0.7236919979737323,
+    "p_max": 1.261325317266424,
+    "q": 1.285171545064863,
+    "sampling_overlap_warning": false
+  },
+  "max_pre_Uin_target_error": 0.0,
+  "max_pre_Uout_target_error": 0.0,
+  "max_pre_P_target_error": 0.0,
+  "max_post_Uin_mismatch": 0.0,
+  "max_post_Uout_mismatch": 0.0,
+  "max_post_P_gaugefree_RMS": 1.993566852703482e-17,
+  "final_post_audit": [
+    500000.0,
+    1.0,
+    0.9999999999870809,
+    492.0,
+    614.0,
+    450.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    8.914661174531424e-18,
+    0.01129282161689972,
+    6.417902803393707,
+    1.015027223509206
+  ]
+}
