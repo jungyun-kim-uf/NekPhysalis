@@ -1,0 +1,4 @@
+PASS: 36 unique decks, 28 x 32 MPI and 8 x 64 MPI; masks, radius formula, clearance, hashes, mesh, time, Slurm, quadrature identities.
+PASS: dry-run launcher selection; shared P6 h025 exists only once.
+LIMITATION: static/analytic tests only; gfortran not installed; no build or physical trajectory run.
+PASS: all 36 cases keep identical core, SIZE, par, box, Slurm and build/mesh scripts; minimum static cage clearance=0.004329137768a.
