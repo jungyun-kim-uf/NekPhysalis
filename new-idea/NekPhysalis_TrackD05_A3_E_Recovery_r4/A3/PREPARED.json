@@ -1,0 +1,40 @@
+{
+  "stage": "Recovery_r4",
+  "cases": [
+    {
+      "case": "h0125_P6_A3",
+      "variation": "A3",
+      "domain": "small",
+      "group": "h0125",
+      "study": "h",
+      "Nx": 160,
+      "Nr": 80,
+      "Nel": 12800,
+      "h_over_a": 0.125,
+      "P": 6,
+      "N": 4,
+      "GL": 2176,
+      "q_over_a": 1.03125,
+      "dt": 1e-05,
+      "numSteps": 100000,
+      "writeInterval": 20000,
+      "final_time": 1.0,
+      "Re": 100,
+      "ranks": 32,
+      "mode": 1008,
+      "u_topology": "Uout_S1",
+      "p_topology": "None",
+      "interior_free": false,
+      "dual_velocity_cage": false,
+      "pressure_interior_free": false,
+      "pressure_cage": false,
+      "walltime": "72:00:00",
+      "zmin": -10,
+      "zmax": 10,
+      "rmax": 10,
+      "optional": false,
+      "panels": 34,
+      "recovery_variant": "A3_exact_zero_support_rows"
+    }
+  ]
+}

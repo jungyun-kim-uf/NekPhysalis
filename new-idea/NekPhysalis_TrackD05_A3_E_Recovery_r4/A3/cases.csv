@@ -1,0 +1,2 @@
+case,variation,domain,group,study,Nx,Nr,Nel,h_over_a,P,N,GL,q_over_a,dt,numSteps,writeInterval,final_time,Re,ranks,mode,u_topology,p_topology,interior_free,dual_velocity_cage,pressure_interior_free,pressure_cage,walltime,zmin,zmax,rmax,optional,panels,recovery_variant
+h0125_P6_A3,A3,small,h0125,h,160,80,12800,0.125,6,4,2176,1.03125,1e-05,100000,20000,1.0,100,32,1008,Uout_S1,None,False,False,False,False,72:00:00,-10,10,10,False,34,A3_exact_zero_support_rows

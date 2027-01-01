@@ -1,0 +1,4 @@
+1.0 cage 17 bad rank [] near []
+0.5 cage 37 bad rank [] near []
+0.25 cage 73 bad rank [] near []
+0.125 cage 141 bad rank [(np.float64(-1.0), np.float64(0.0), 1, 0, 0), (np.float64(-0.125), np.float64(0.875), 1, 0, 0), (np.float64(0.0), np.float64(0.875), 1, 0, 0), (np.float64(0.875), np.float64(0.0), 1, 0, 0)] near []
