@@ -1,0 +1,116 @@
+{
+  "status": "FULL_TIME_OUTPUT_COMPLETE_NOT_ACCURACY_VALIDATED",
+  "case": "h025_P9_B3",
+  "interior_free": true,
+  "helm_mask_audit": [
+    2458.0,
+    0.0,
+    0.0,
+    142.0,
+    0.0
+  ],
+  "projector_audit": [
+    1576.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fields": [
+    {
+      "file": "set0.f00001",
+      "step": 20000,
+      "time": 0.2000000000001,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00002",
+      "step": 40000,
+      "time": 0.4000000000003,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00003",
+      "step": 60000,
+      "time": 0.5999999999999,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00004",
+      "step": 80000,
+      "time": 0.799999999999,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00005",
+      "step": 100000,
+      "time": 0.9999999999981,
+      "bytes": 12812936,
+      "code": "XUP"
+    }
+  ],
+  "adjacent_fields": [
+    {
+      "file": "dtaset0.f00001",
+      "step": 99998,
+      "time": 0.9999799999981,
+      "bytes": 12812936,
+      "code": "XUP"
+    },
+    {
+      "file": "dtaset0.f00002",
+      "step": 99999,
+      "time": 0.9999899999981,
+      "bytes": 12812936,
+      "code": "XUP"
+    }
+  ],
+  "geometry": {
+    "mode": 1008,
+    "u_copies": 142,
+    "p_copies": 0,
+    "u_min": 1.0,
+    "u_max": 1.030892540407276,
+    "p_min": 0.0,
+    "p_max": 0.0,
+    "q": 1.041666666666667,
+    "sampling_overlap_warning": false
+  },
+  "max_pre_Uin_target_error": 0.0,
+  "max_pre_Uout_target_error": 0.0,
+  "max_pre_P_target_error": null,
+  "max_post_Uin_mismatch": 0.0,
+  "max_post_Uout_mismatch": 0.0,
+  "max_post_P_gaugefree_RMS": null,
+  "pressure_cage": false,
+  "final_full_pressure_schur": [
+    100000.0,
+    0.0,
+    0.9999999999980838,
+    2.099386948821025e-08,
+    2.099343829166248e-08,
+    0.9999794608350779,
+    7.631742695037538e-17,
+    2.182629000657162e-14
+  ],
+  "final_post_audit": [
+    100000.0,
+    1.0,
+    0.9999999999980838,
+    0.0,
+    142.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.252564286634053
+  ]
+}
