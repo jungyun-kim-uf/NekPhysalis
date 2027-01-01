@@ -1,0 +1,1176 @@
+CASE_META.json: OK
+SIZE: OK
+STAGE12: OK
+makenek: OK
+prepare_mesh.sh: OK
+set.box: OK
+set.par: OK
+set.slurm: OK
+set.usr: OK
+/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/CORE_NOPIN/SHA256SUMS.txt: OK
+core/3rd_party/dictionary.c: OK
+core/3rd_party/dictionary.h: OK
+core/3rd_party/finiparser.c: OK
+core/3rd_party/iniparser.c: OK
+core/3rd_party/iniparser.h: OK
+core/3rd_party/nek_in_situ.f: OK
+core/3rd_party/visit.f: OK
+core/ADJOINT: OK
+core/AVG: OK
+core/BCDICT: OK
+core/CTIMER: OK
+core/CVODE: OK
+core/DEALIAS: OK
+core/DOMAIN: OK
+core/DPROCMAP: OK
+core/DXYZ: OK
+core/EIGEN: OK
+core/ESOLV: OK
+core/FDMH1: OK
+core/GEOM: OK
+core/GFLDR: OK
+core/GMRES: OK
+core/HEADER: OK
+core/HSMG: OK
+core/INPUT: OK
+core/IXYZ: OK
+core/MASS: OK
+core/MVGEOM: OK
+core/NEKNEK: OK
+core/NEKUSE: OK
+core/NONCON: OK
+core/OBJDATA: OK
+core/OPCTR: OK
+core/ORTHOP: OK
+core/ORTHOSTRS: OK
+core/ORTHOT: OK
+core/PARALLEL.default: OK
+core/PARALLEL.dprocmap: OK
+core/PARALLEL.patch: OK
+core/PARDICT: OK
+core/RESTART: OK
+core/SCRCT: OK
+core/SEMHAT: OK
+core/SIZE.inc: OK
+core/SIZE.template: OK
+core/SOLN: OK
+core/STEADY: OK
+core/TOPOL: OK
+core/TOTAL: OK
+core/TSTEP: OK
+core/VPROJ: OK
+core/WZ: OK
+core/WZF: OK
+core/ZPER: OK
+core/a04_upcage_hooks.f: OK
+core/bdry.f: OK
+core/byte.c: OK
+core/byte_mpi.f: OK
+core/calcz.f: OK
+core/chelpers.c: OK
+core/coef.f: OK
+core/comm_mpi.f: OK
+core/conduct.f: OK
+core/connect1.f: OK
+core/connect2.f: OK
+core/convect.f: OK
+core/convect2.f: OK
+core/crs.h: OK
+core/crs_amg.c: OK
+core/crs_amg_io.h: OK
+core/crs_xxt.c: OK
+core/cvode_aux.h: OK
+core/cvode_driver.f: OK
+core/cvode_jtimes.h: OK
+core/cvode_preco_dummy.h: OK
+core/dprocmap.f: OK
+core/drive.f: OK
+core/drive1.f: OK
+core/drive2.f: OK
+core/dssum.f: OK
+core/eigsolv.f: OK
+core/experimental/LPM: OK
+core/experimental/RANS_KOMG: OK
+core/experimental/avm.f: OK
+core/experimental/crs_hypre.c: OK
+core/experimental/crs_hypre.h: OK
+core/experimental/fem_amg_preco.c: OK
+core/experimental/fem_amg_preco.h: OK
+core/experimental/lpm.h: OK
+core/experimental/lpm_comm.f: OK
+core/experimental/lpm_io.f: OK
+core/experimental/lpm_solve.f: OK
+core/experimental/meshsmoother.f: OK
+core/experimental/rans_komg.f: OK
+core/fast3d.f: OK
+core/fasts.f: OK
+core/fcrs.c: OK
+core/gauss.f: OK
+core/genxyz.f: OK
+core/gfldr.f: OK
+core/gmres.f: OK
+core/hmholtz.f: OK
+core/hpf.f: OK
+core/hrefine.f: OK
+core/hsmg.f: OK
+core/ic.f: OK
+core/induct.f: OK
+core/interp.f: OK
+core/intp_usr.f: OK
+core/lb_setqvol.f: OK
+core/makefile.template: OK
+core/makenek.inc: OK
+core/makeq.f: OK
+core/makeq_aux.f: OK
+core/map2.f: OK
+core/math.f: OK
+core/mkuserfile: OK
+core/mpi_dummy.f: OK
+core/mpi_dummy.h: OK
+core/multimesh.f: OK
+core/mvmesh.f: OK
+core/mxm_std.f: OK
+core/mxm_wrapper.f: OK
+core/name.h: OK
+core/navier0.f: OK
+core/navier1.f: OK
+core/navier2.f: OK
+core/navier3.f: OK
+core/navier4.f: OK
+core/navier5.f: OK
+core/navier6.f: OK
+core/navier7.f: OK
+core/navier8.f: OK
+core/nekio.c: OK
+core/papi.f: OK
+core/partitioner.c: OK
+core/pertsupport.f: OK
+core/perturb.f: OK
+core/plan4.f: OK
+core/plan5.f: OK
+core/planx.f: OK
+core/postpro.f: OK
+core/prepost.f: OK
+core/reader_par.f: OK
+core/reader_re2.f: OK
+core/reader_rea.f: OK
+core/speclib.f: OK
+core/ssolv.f: OK
+core/subs1.f: OK
+core/subs2.f: OK
+core/vprops.f: OK
+core/zero.usr: OK
+ input file name:
+-2
+1
+ T F F           1   1.0000000000000000     
+           1  i1#
+           1  i1#
+Box
+-20 -10
+Reading         200 =       20       10       10 elements for box   1.
+Reading           1 =
+-10.0 10.0 1.0
+0.0 10.0 1.0
+v  ,O  ,A  ,v
+ Beginning construction of box.re2
+         200  elements will be created for            1  boxes.
+
+Input .rea / .re2 name:
+ reading set.re2                                                                         
+Input mesh tolerance (default 0.2):
+NOTE: smaller is better, but generous is more forgiving for bad meshes.
+ reading mesh data ...
+ start locglob_lexico:           4         200         800   1.0000000000000000E-002
+ locglob:           1           1         800
+ locglob:           2          21         800
+ locglob:           1         231         800
+ locglob:           2         231         800
+ done locglob_lexico:         231         231         800           4
+ start periodic vtx:         200         231
+ done periodic vtx
+ start rec_bisect:         200
+ done:    0.5% 
+ done:    1.0% 
+ done:    2.0% 
+ done:    3.0% 
+ done:    4.0% 
+ done:    5.0% 
+ done:    6.0% 
+ done:    7.0% 
+ done:    8.0% 
+ done:    9.0% 
+ done:   10.0% 
+ done:   11.0% 
+ done:   12.0% 
+ done:   13.0% 
+ done:   14.0% 
+ done:   15.0% 
+ done:   16.0% 
+ done:   17.0% 
+ done:   18.0% 
+ done:   19.0% 
+ done:   20.0% 
+ done:   21.0% 
+ done:   22.0% 
+ done:   23.0% 
+ done:   24.0% 
+ done:   25.0% 
+ done:   26.0% 
+ done:   27.0% 
+ done:   28.0% 
+ done:   29.0% 
+ done:   30.0% 
+ done:   31.0% 
+ done:   32.0% 
+ done:   33.0% 
+ done:   34.0% 
+ done:   35.0% 
+ done:   36.0% 
+ done:   37.0% 
+ done:   38.0% 
+ done:   39.0% 
+ done:   40.0% 
+ done:   41.0% 
+ done:   42.0% 
+ done:   43.0% 
+ done:   44.0% 
+ done:   45.0% 
+ done:   46.0% 
+ done:   47.0% 
+ done:   48.0% 
+ done:   49.0% 
+ done:   50.0% 
+ done:   51.0% 
+ done:   52.0% 
+ done:   53.0% 
+ done:   54.0% 
+ done:   55.0% 
+ done:   56.0% 
+ done:   57.0% 
+ done:   58.0% 
+ done:   59.0% 
+ done:   60.0% 
+ done:   61.0% 
+ done:   62.0% 
+ done:   63.0% 
+ done:   64.0% 
+ done:   65.0% 
+ done:   66.0% 
+ done:   67.0% 
+ done:   68.0% 
+ done:   69.0% 
+ done:   70.0% 
+ done:   71.0% 
+ done:   72.0% 
+ done:   73.0% 
+ done:   74.0% 
+ done:   75.0% 
+ done:   76.0% 
+ done:   77.0% 
+ done:   78.0% 
+ done:   79.0% 
+ done:   80.0% 
+ done:   81.0% 
+ done:   82.0% 
+ done:   83.0% 
+ done:   84.0% 
+ done:   85.0% 
+ done:   86.0% 
+ done:   87.0% 
+ done:   88.0% 
+ done:   89.0% 
+ done:   90.0% 
+ done:   91.0% 
+ done:   92.0% 
+ done:   93.0% 
+ done:   94.0% 
+ done:   95.0% 
+ done:   96.0% 
+ done:   97.0% 
+ done:   98.0% 
+ done:   99.0% 
+ done:  100.0% 
+  
+ done rec_bisect
+writing set.ma2                                                                         
+MESH READY: /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3
+NEK_SOURCE_ROOT=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh
+FC=mpifort -mcmodel=large
+CC=mpicc
+LD=mpifort -mcmodel=large
+FFLAGS=-fallow-argument-mismatch -std=legacy -w
+using source path: /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh
+generating makefile ... done
+building 3rd-party dependencies ... done
+
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/drive1.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/drive1.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/drive2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/drive2.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/plan5.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/plan5.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/nekio.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/nekio.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/plan4.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/plan4.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/bdry.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/bdry.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/coef.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/coef.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/conduct.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/conduct.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/connect1.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/connect1.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/connect2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/connect2.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/dssum.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/dssum.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/eigsolv.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/eigsolv.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/gauss.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/gauss.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/genxyz.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/genxyz.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier1.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier1.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/makeq.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/makeq.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier0.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier0.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier2.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier3.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier3.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier4.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier4.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/prepost.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/prepost.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/speclib.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/speclib.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/map2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/map2.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/mvmesh.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/mvmesh.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/ic.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/ic.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/gfldr.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/gfldr.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/ssolv.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/ssolv.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/planx.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/planx.o
+mpifort -mcmodel=large -c  -O3 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/math.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/math.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/mxm_wrapper.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/mxm_wrapper.o 
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/hmholtz.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/hmholtz.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/subs1.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/subs1.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/subs2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/subs2.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/gmres.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/gmres.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/hsmg.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/hsmg.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/convect.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/convect.o
+mpifort -mcmodel=large -c  -O0 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/convect2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/convect2.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/induct.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/induct.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/perturb.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/perturb.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier5.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier5.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier6.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier6.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier7.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier7.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/navier8.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/navier8.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/fast3d.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/fast3d.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/fasts.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/fasts.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/calcz.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/calcz.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/byte.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/byte.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/chelpers.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/chelpers.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/byte_mpi.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/byte_mpi.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/postpro.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/postpro.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/interp.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/interp.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/cvode_driver.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/cvode_driver.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/multimesh.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/multimesh.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/vprops.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/vprops.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/makeq_aux.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/makeq_aux.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/papi.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/papi.o
+mpifort -mcmodel=large -c   -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/3rd_party/nek_in_situ.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/nek_in_situ.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/reader_rea.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/reader_rea.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/reader_par.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/reader_par.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/reader_re2.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/reader_re2.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/3rd_party/finiparser.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/finiparser.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/3rd_party/iniparser.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/iniparser.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/3rd_party/dictionary.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/dictionary.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/hpf.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/hpf.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/hrefine.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/hrefine.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/fcrs.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/fcrs.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/crs_xxt.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/crs_xxt.o
+In file included from /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/fcrs.c:6:
+/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/crs.h:5:2: warning: #warning "crs.h" requires "comm.h" [-Wcpp]
+    5 | #warning "crs.h" requires "comm.h"
+      |  ^~~~~~~
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/crs_amg.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/crs_amg.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental/fem_amg_preco.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/fem_amg_preco.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental/crs_hypre.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/crs_hypre.o
+mpicc -c  -O2  -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/include  /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/partitioner.c -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/partitioner.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/dprocmap.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/dprocmap.o
+mpifort -mcmodel=large -c  -O3 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/mxm_std.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/mxm_std.o
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/comm_mpi.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/comm_mpi.o
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+cat: write error: Broken pipe
+mpifort -mcmodel=large  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj  -c /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/set.f -o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/set.o
+done
+mpifort -mcmodel=large -c  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/drive.f
+mpifort -mcmodel=large  -O2 -fallow-argument-mismatch -std=legacy -w -cpp -fdefault-real-8 -fdefault-double-8 -w -std=legacy -fallow-argument-mismatch -std=legacy -w -DMPI -DUNDERSCORE -DTIMER -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3 -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core -I./ -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/core/experimental -I/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj -o nek5000 drive.o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/set.o /blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/obj/libnek5000.a -L/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/blasLapack -lblasLapack -L/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P3_C3/.nek_uniformmesh/3rd_party/gslib/lib -lgs -Wl,--allow-multiple-definition
+
+
+#############################################################
+#                  Compilation successful!                  #
+#############################################################
+   text	   data	    bss	    dec	    hex	filename
+2315170	  40260	22579072	24934502	17c7866	nek5000
+
+/----------------------------------------------------------\\
+|      _   __ ______ __ __  ______  ____   ____   ____     |
+|     / | / // ____// //_/ / ____/ / __ \\/ __ \\/ __ \\   |
+|    /  |/ // __/  / ,<   /___ \\ / / / // / / // / / /    |
+|   / /|  // /___ / /| | ____/ / / /_/ // /_/ // /_/ /     |
+|  /_/ |_//_____//_/ |_|/_____/  \\___/ \\___/ \\___/      |
+|                                                          |
+|----------------------------------------------------------|
+|                                                          |
+| COPYRIGHT (c) 2008-2020 UCHICAGO ARGONNE, LLC            |
+| Version:  20.0-dev                                       |
+| Web:      https://nek5000.mcs.anl.gov                    |
+|                                                          |
+\\----------------------------------------------------------/
+
+ Number of MPI ranks :          32
+  
+ Reading set.par                                                                                                                             
+general = [(null)]
+general:stopat = [numSteps]
+general:timestepper = [BDF2]
+general:variabledt = [no]
+general:targetcfl = [0.5]
+general:dt = [1e-05]
+general:writeinterval = [20000]
+general:writedoubleprecision = [yes]
+general:writenfiles = [1]
+general:numsteps = [100000]
+problemtype = [(null)]
+problemtype:equation = [incompNS]
+problemtype:axisymmetry = [yes]
+problemtype:swirl = [no]
+pressure = [(null)]
+pressure:residualtol = [1E-6]
+pressure:solver = [GMRES]
+pressure:preconditioner = [semg_xxt]
+pressure:residualproj = [no]
+pressure:writetofieldfile = [yes]
+velocity = [(null)]
+velocity:density = [1.0]
+velocity:viscosity = [1.0000000000E-04]
+velocity:residualtol = [1E-8]
+velocity:residualproj = [no]
+velocity:writetofieldfile = [yes]
+ reading set.re2                                                                                                                             
+ hdr:#v002      200  2      200 hdr                                                  
+ partioning elements to MPI ranks
+ reading mesh 
+   readp_re2_mesh:pack/cr/unpack : 0.17E-03 0.49E-03 0.91E-05
+   readp_re2_mesh:byte_read_mpi  : 0.67E+00
+ reading boundary faces                   60 for ifield   1
+   readp_re2_bc:pack/cr/unpack : 0.61E-05 0.17E-03 0.46E-05
+   readp_re2_bc:byte_read_mpi  : 0.20E+00
+ done :: read .re2 file    0.92     sec
+
+ Reading set.ma2                                                                                                                             
+ done :: partioning   0.93980     sec
+
+ reading mesh 
+   readp_re2_mesh:pack/cr/unpack : 0.14E-03 0.21E-03 0.88E-05
+   readp_re2_mesh:byte_read_mpi  : 0.68E+00
+ reading boundary faces                   60 for ifield   1
+   readp_re2_bc:pack/cr/unpack : 0.66E-05 0.12E-03 0.93E-05
+   readp_re2_bc:byte_read_mpi  : 0.21E+00
+ done :: read .re2 file    0.93     sec
+
+ nelgt/nelgv/lelt:         200         200          15
+ lx1/lx2/lx3/lxd:            4           2           4           8
+
+ setup mesh topology
+   Right-handed check complete for         200 elements. OK.
+   setvert2d:   4        1091        1891        1091        1091
+gs_setup: 403 unique labels shared
+   pairwise times (avg, min, max): 4.96196e-06 4.4874e-06 5.2549e-06
+   crystal router                : 1.58965e-05 1.57146e-05 1.61334e-05
+   all reduce                    : 5.16956e-05 5.12515e-05 5.24738e-05
+   used all_to_all method: pairwise
+   handle bytes (avg, min, max): 1621 1236 2004
+   buffer bytes (avg, min, max): 490 272 688
+   setupds time 4.3537E-03 seconds   0  4        1091         200
+ 
+ nElements   max/min/bal: 7 6 1.17
+ nMessages   max/min/avg: 7 2 4.75
+ msgSize     max/min/avg: 10 1 6.50
+ msgSizeSum  max/min/avg: 43 17 30.62
+ 
+ max multiplicity            4
+ done :: setup mesh topology
+  
+ call usrdat
+2D Physalis case_id=  4 SP mode=  0 Re_Omega=  0.000000E+00
+Physalis harmonic self-test:   0.70000E+00 -0.40000E+00  0.25000E+00  0.11102E-15  0.88818E-15  0.17764E-14  0.31974E-13
+ RE100 STAGE27: MEANFREE_PRESSURE_HARMONICS
+ Physalis/Nek ZP/SP validation enabled
+ Physalis/Nek: SPB embedded B runtime V20
+ Physalis/Nek: validation_case=           1
+ Physalis/Nek: zp_problem=          71
+ Physalis/Nek: extractor_mode=           4
+ Physalis/Nek: estimator=q125 direct Lebedev
+ Physalis/Nek: same 38 points as 3D master
+ Physalis/Nek: IFAXIS rotate/sample/rotate bridge
+ Physalis/Nek: not yet a full np>1 solver
+ Physalis/Nek: q checked by cage/sample gap
+ Physalis/Nek: phys_mode=           7
+ Physalis/Nek: lx1=           4
+ Physalis/Nek: lx2=           2
+ Physalis/Nek: P_vel=           3
+ Physalis/Nek: lmax=           3
+ Physalis/Nek: r_sample/a=   1.5000000000000000     
+ Physalis/Nek: nominal q=   1.5000000000000000     
+ STAGE8 SP scalar-product path retained
+ STAGE9 topology cage diagnostic
+ Physalis/Nek: beta_coeff=   1.0000000000000000E-002
+ STAGE4 m0_project_on=           1
+ STAGE4 diag_precon_mode=           1
+ STAGE5 vel_scale n3/n4=   1.0000000000000000        0.0000000000000000     
+ STAGE5 coeff_scale n3/n4=   1.0000000000000000        0.0000000000000000     
+ STAGE6 pressure scales P3/Phi3=   1.0000000000000000        1.0000000000000000     
+ STAGE6 pressure scales P4/Phi4=   0.0000000000000000        0.0000000000000000     
+ STAGE6 radial_clamp=           0
+ STAGE8 fixed_cage=           1
+ STAGE8 cage U rin/rout=   1.0027999999999999        1.0750999999999999     
+ STAGE8 cage P rin/rout=  0.91649999999999998        1.0000000000000000     
+ STAGE9 cage mode/Pfilter=        1106           0
+ STAGE23 SP-Nek active/frozen=           1           0
+ STAGE23 interior/lift=           0           0
+ STAGE24 Udynamic/Pdynamic=           1           1
+ STAGE25 pressure reference mode=           2
+ STAGE26 direct mean-free correction=           1
+ STAGE27 pressure-cage pnmax=           3
+ STAGE23 pressure unknowns=EXTERIOR_ONLY
+ STAGE10 U mode/ntheta=           0          12
+ STAGE10 U target r/a=   1.0000000000000000     
+ STAGE11 P mode/ntheta=           2           8
+ STAGE11 P target r/a=  0.90000000000000002     
+ STAGE12 virtual P on/ntheta=           0           8
+ STAGE12 virtual P target r/a=  0.90000000000000002     
+ Physalis/Nek: coeff mixer=Anderson7 m=2
+ Physalis/Nek: solver=S23_SPNEK_PEXT_GMRES
+ Physalis/Nek: gate=current-state global L2
+ Physalis/Nek: inactive coeff beta=  0.29999999999999999     
+ Physalis/Nek: Anderson beta0/fallback=  0.50000000000000000       0.34999999999999998     
+ Physalis/Nek: safeguard=window+Picard5
+ Physalis/Nek: sampling=step-cache+owner-local-eval
+ Physalis/Nek: eta3_u velocity cage=   1.0000000000000000     
+ Physalis/Nek: velocity cage gate tol=   5.0000000000000001E-003
+ Physalis/Nek: n_phys_iter=           1
+ Physalis/Nek: pressure_relax_coeff=   1.0000000000000000     
+ done :: usrdat
+
+ generate geometry data
+ done :: generate geometry data
+  
+ call usrdat2
+ STAGE23 pressure solver=GMRES
+ STAGE23 P042/P095=   1.0000000000000000        0.0000000000000000     
+ done :: usrdat2
+
+  Found the following boundary conditions
+
+    for velocity:
+
+            "A  "           20
+            "O  "           10
+            "v  "           30
+
+  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00 xyz repair 1
+  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00 xyz repair 2
+  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00 xyz repair 3
+ regenerate geometry data           1
+ done :: regenerate geometry data           1
+  
+ Checking axisymmetry BCs:
+ verify mesh topology
+  -5.0000000000000003E-002   5.0000000000000003E-002  Xrange
+   0.0000000000000000        5.0000000000000003E-002  Yrange
+   0.0000000000000000        0.0000000000000000       Zrange
+ done :: verify mesh topology
+  
+Mesh check complete for         200 elements. OK.
+ mesh metrics:
+ GLL grid spacing min/max    : 1.13E-03 2.24E-03
+ scaled Jacobian  min/max/avg: 1.00E+00 1.00E+00 1.00E+00
+ aspect ratio     min/max/avg: 1.00E+00 1.00E+00 1.00E+00
+
+ IFTRAN    = T
+ IFFLOW    = T
+ IFHEAT    = F
+ IFSPLIT   = F
+ IFLOMACH  = F
+ IFUSERVP  = F
+ IFUSERMV  = F
+ IFPERT    = F
+ IFADJ     = F
+ IFSTRS    = F
+ IFCHAR    = F
+ IFCYCLIC  = F
+ IFAXIS    = T
+ IFMVBD    = F
+ IFMELT    = F
+ IFNEKNEK  = F
+ IFNEKNEKC = F
+ IFSYNC    = F
+   
+ IFVCOR    = F
+ IFINTQ    = F
+ IFGEOM    = F
+ IFSURT    = F
+ IFWCNO    = F
+   
+ IFTMSH for field           1    =  F
+ IFADVC for field           1    =  T
+ IFNONL for field           1    =  F
+   
+ Dealiasing enabled, lxd=           8
+  
+ Estimated eigenvalues
+ EIGAA =    986.96044010893570     
+ EIGGA =    6283533.7585729938     
+ EIGAE =    986.96044010893570     
+ EIGAS =    4.9999999999999996E-002
+ EIGGE =    6283533.7585729938     
+ EIGGS =    2.0000000000000000     
+  
+ initialize pressure solver
+ setup h1 coarse grid, nx_crs=           2
+gs_setup: 127 unique labels shared
+   pairwise times (avg, min, max): 3.75964e-06 3.1479e-06 4.0146e-06
+   crystal router                : 7.12921e-06 6.9952e-06 7.3418e-06
+   all reduce                    : 2.78398e-05 2.75639e-05 2.80939e-05
+   used all_to_all method: pairwise
+   handle bytes (avg, min, max): 859 660 1044
+   buffer bytes (avg, min, max): 214 112 304
+ done :: setup h1 coarse grid    3.4157729999999553E-003  sec
+  
+ call usrdat3
+ done :: usrdat3
+
+ set initial conditions
+ nekuic (1) for ifld            1
+ call nekuic for vel  
+ xyz min   -0.50000E-01   0.0000       0.0000    
+ uvwpt min   0.0000     -0.14399       0.0000       0.0000       0.0000    
+ PS min      0.0000      0.99000E+22
+ xyz max    0.50000E-01  0.50000E-01   0.0000    
+ uvwpt max  0.92475      0.14399       0.0000       0.0000       0.0000    
+ PS max      0.0000     -0.99000E+22
+ done :: set initial conditions
+  
+ call userchk
+S35AD axisym8 selftest PASS err/a/nu=   4.32326E-18   5.00000E-03   1.00000E-04
+S35AD axisym8 N4 test PASS err/a/nu=   3.90313E-18   5.00000E-03   1.00000E-04
+STAGE24 BASE stage23 active/freeze/int/lift=   1   0   0   0
+STAGE24 CONTROL active/Udyn/Pdyn=   1   1   1
+ STAGE27 MEAN-FREE PRESSURE CORE: ACTIVE
+STAGE27 CONTROL pressure-cage pnmax=   3
+ STAGE27 ABSOLUTE PRESSURE REFERENCE: REMOVED
+ STAGE27 VELOCITY/EXTRACTION LMAX: 3
+STAGE31 PCG production P042/tol=  0.10000000E+01  0.10000000E-05
+ STAGE35A LOCALCART PCG MAXIT=10000
+ STAGE31 SPATIAL RESUME: PHYSICS UNCHANGED
+ SPMOVE init: x/y/z=   0.0000000000000000        0.0000000000000000        0.0000000000000000     
+ SPMOVE domain x=   0.0000000000000000        5.0000000000000003E-002
+ SPMOVE domain y=   0.0000000000000000        0.0000000000000000     
+ SPMOVE domain z=  -5.0000000000000003E-002   5.0000000000000003E-002
+ SPMOVE a,rhop_ratio,gz=   5.0000000000000001E-003   1.0000000000000000        0.0000000000000000     
+AXISYM-M0-PROJECT bfmatch_stokes_selftest leak=  0.13147378E-14
+BFmatch Stokes self-test q=  0.1500E+01 F,Fexact,err=  0.94247780E-05  0.94247780E-05  0.17974597E-15
+STAGE9 cage mode/Pfilter=  1106     0
+STAGE10 U mode/ntheta/found=       0      12       0
+STAGE10 U target r/a,maxerr/a,meanerr/a=  0.10000000E+01  0.00000000E+00  0.00000000E+00
+STAGE11 P mode/ntheta/found/selected=       2       8       0       0
+STAGE11 P target r/a,maxerr/a,meanerr/a=  0.90000000E+00  0.00000000E+00  0.00000000E+00
+STAGE12 virtual on/ncon/ntheta/setup=       0       0       8       0
+STAGE12 rp/a,geomerr/a,gram_pivmin=  0.90000000E+00  0.00000000E+00  0.00000000E+00
+Physalis cage_u nodes=       8 r/a[min,max]=  0.72360680E+00  0.82135994E+00 inside_u nodes=       8
+Physalis cage_p nodes=       0 r/a[min,max]=  0.00000000E+00  0.00000000E+00 inside_p nodes=       6
+Physalis r_sample/a=  0.15000000E+01 h_u_local[min,mean]=  0.11327046E-02  0.16947357E-02 h_p_local[min,mean]=  0.24494897E-02  0.27618195E-02
+Physalis R2H inner gap [hmean]=  0.20022002E+01
+
+S&P pressure cage intentionally OFF: nodes=       0 stage11_p_mode=       2
+STAGE23 MAP Uin/Ucage/Pin/Pcage=        8        8        6        0
+STAGE23 MAP Umin/Umax/Pmin/Pmax=  0.72360680E+00  0.82135994E+00  0.00000000E+00  0.00000000E+00
+STAGE23 MAP q/a,q-gap/hmean=  0.15000000E+01  0.20022002E+01
+STAGE33C P cage/lift widths over a=  0.83500000E-01  0.55236389E+00
+Physalis pressure reference locked:        0   0.00000000E+00
+ PHYSALIS SEM PRESSURE FRAME: DIRECT
+Physalis local-sample equivalence error=   0.00000E+00
+Physalis sample cache: calls/step/nloc/mode=         1         0         0         1
+AXISYM-M0-PROJECT after_solve leak=  0.11670945E-14
+ STAGE24 REFERENCE CAGES: SAVED
+ done :: userchk
+
+Mesh check complete for         200 elements. OK.
+ dofs:                  1800
+  
+ Initialization successfully completed    1.9345     sec
+
+Starting time loop ...
+
+     DT/DTCFL/DTFS/DTINIT   0.100E-04   0.221-315   0.221-315   0.100E-04
+Step      1, t= 1.0000000E-05, DT= 1.0000000E-05, C=  0.007 0.0000E+00 0.0000E+00
+ dealias, pndoi:           4           8
+             Solving for fluid
+          1  Hmholtz VELX       1   2.6089E+00   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELX       2   3.3510E-03   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELX       3   3.9267E-06   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELX       4   4.2048E-09   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELX       3   4.2048E-09   2.6089E+00   1.0000E-08
+          1  Hmholtz VELY       1   2.0217E+00   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELY       2   1.6865E-03   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELY       3   1.3443E-06   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELY       4   1.5774E-09   1.0000E-04   1.0000E-08   1.0000E+05   F
+          1  Hmholtz VELY       3   1.5774E-09   2.0217E+00   1.0000E-08
+S1DIV BEFORE        1   0.460866658469805E-04   0.000000000000000E+00   0.460866658469805E-04
+STAGE33C P inside/free/cage/removed=        6      800        0        0
+STAGE33C A(Premoved) full/ext/extfrac/reduced=  0.00000000E+00  0.00000000E+00  0.00000000E+00  0.00000000E+00
+    1 1.00000E-06 9.21872E+00 9.21872E+00 1.00000E+00       1 Divergence
+    2 1.00000E-06 1.62048E+00 9.21872E+00 1.75781E-01       1 Divergence
+    3 1.00000E-06 1.34689E+00 9.21872E+00 1.46104E-01       1 Divergence
+    4 1.00000E-06 1.31954E+00 9.21872E+00 1.43137E-01       1 Divergence
+    5 1.00000E-06 1.17967E+00 9.21872E+00 1.27965E-01       1 Divergence
+    6 1.00000E-06 1.05255E+00 9.21872E+00 1.14175E-01       1 Divergence
+    7 1.00000E-06 1.04011E+00 9.21872E+00 1.12826E-01       1 Divergence
+    8 1.00000E-06 9.93709E-01 9.21872E+00 1.07793E-01       1 Divergence
+    9 1.00000E-06 9.04918E-01 9.21872E+00 9.81609E-02       1 Divergence
+   10 1.00000E-06 8.88112E-01 9.21872E+00 9.63379E-02       1 Divergence
+   11 1.00000E-06 7.78059E-01 9.21872E+00 8.43999E-02       1 Divergence
+   12 1.00000E-06 7.16835E-01 9.21872E+00 7.77586E-02       1 Divergence
+   13 1.00000E-06 7.03620E-01 9.21872E+00 7.63251E-02       1 Divergence
+   14 1.00000E-06 4.89748E-01 9.21872E+00 5.31254E-02       1 Divergence
+   15 1.00000E-06 4.14133E-01 9.21872E+00 4.49231E-02       1 Divergence
+   16 1.00000E-06 4.04357E-01 9.21872E+00 4.38626E-02       1 Divergence
+   17 1.00000E-06 3.63273E-01 9.21872E+00 3.94061E-02       1 Divergence
+   18 1.00000E-06 2.76127E-01 9.21872E+00 2.99529E-02       1 Divergence
+   19 1.00000E-06 2.66595E-01 9.21872E+00 2.89188E-02       1 Divergence
+   20 1.00000E-06 2.57610E-01 9.21872E+00 2.79442E-02       1 Divergence
+   21 1.00000E-06 2.06910E-01 9.21872E+00 2.24446E-02       1 Divergence
+   22 1.00000E-06 2.05638E-01 9.21872E+00 2.23066E-02       1 Divergence
+   23 1.00000E-06 1.97438E-01 9.21872E+00 2.14171E-02       1 Divergence
+   24 1.00000E-06 1.51015E-01 9.21872E+00 1.63813E-02       1 Divergence
+   25 1.00000E-06 1.50138E-01 9.21872E+00 1.62862E-02       1 Divergence
+   26 1.00000E-06 1.44034E-01 9.21872E+00 1.56241E-02       1 Divergence
+   27 1.00000E-06 1.16420E-01 9.21872E+00 1.26286E-02       1 Divergence
+   28 1.00000E-06 1.15862E-01 9.21872E+00 1.25681E-02       1 Divergence
+   29 1.00000E-06 1.09798E-01 9.21872E+00 1.19104E-02       1 Divergence
+   30 1.00000E-06 8.82201E-02 9.21872E+00 9.56968E-03       1 Divergence
+   31 1.00000E-06 8.77330E-02 9.21872E+00 9.51684E-03       1 Divergence
+   32 1.00000E-06 7.91785E-02 9.21872E+00 8.58889E-03       1 Divergence
+   33 1.00000E-06 5.96664E-02 9.21872E+00 6.47231E-03       1 Divergence
+   34 1.00000E-06 5.90349E-02 9.21872E+00 6.40381E-03       1 Divergence
+   35 1.00000E-06 5.54089E-02 9.21872E+00 6.01047E-03       1 Divergence
+   36 1.00000E-06 4.97725E-02 9.21872E+00 5.39907E-03       1 Divergence
+   37 1.00000E-06 4.94510E-02 9.21872E+00 5.36420E-03       1 Divergence
+   38 1.00000E-06 4.39116E-02 9.21872E+00 4.76331E-03       1 Divergence
+   39 1.00000E-06 3.94076E-02 9.21872E+00 4.27474E-03       1 Divergence
+   40 1.00000E-06 3.89388E-02 9.21872E+00 4.22389E-03       1 Divergence
+   41 1.00000E-06 3.16266E-02 9.21872E+00 3.43069E-03       1 Divergence
+   42 1.00000E-06 3.04415E-02 9.21872E+00 3.30214E-03       1 Divergence
+   43 1.00000E-06 2.93460E-02 9.21872E+00 3.18330E-03       1 Divergence
+   44 1.00000E-06 2.22962E-02 9.21872E+00 2.41858E-03       1 Divergence
+   45 1.00000E-06 2.21342E-02 9.21872E+00 2.40101E-03       1 Divergence
+   46 1.00000E-06 2.02567E-02 9.21872E+00 2.19735E-03       1 Divergence
+   47 1.00000E-06 1.62754E-02 9.21872E+00 1.76548E-03       1 Divergence
+   48 1.00000E-06 1.60159E-02 9.21872E+00 1.73732E-03       1 Divergence
+   49 1.00000E-06 1.26682E-02 9.21872E+00 1.37418E-03       1 Divergence
+   50 1.00000E-06 1.15667E-02 9.21872E+00 1.25469E-03       1 Divergence
+   51 1.00000E-06 1.11666E-02 9.21872E+00 1.21130E-03       1 Divergence
+   52 1.00000E-06 7.55009E-03 9.21872E+00 8.18995E-04       1 Divergence
+   53 1.00000E-06 7.42201E-03 9.21872E+00 8.05102E-04       1 Divergence
+   54 1.00000E-06 7.03924E-03 9.21872E+00 7.63581E-04       1 Divergence
+   55 1.00000E-06 5.86511E-03 9.21872E+00 6.36218E-04       1 Divergence
+   56 1.00000E-06 5.81551E-03 9.21872E+00 6.30837E-04       1 Divergence
+   57 1.00000E-06 5.29904E-03 9.21872E+00 5.74813E-04       1 Divergence
+   58 1.00000E-06 4.84188E-03 9.21872E+00 5.25223E-04       1 Divergence
+   59 1.00000E-06 4.78728E-03 9.21872E+00 5.19300E-04       1 Divergence
+   60 1.00000E-06 4.10626E-03 9.21872E+00 4.45426E-04       1 Divergence
+   61 1.00000E-06 4.11158E-03 9.21872E+00 4.46004E-04       1 Divergence
+   62 1.00000E-06 4.00638E-03 9.21872E+00 4.34592E-04       1 Divergence
+   63 1.00000E-06 3.39390E-03 9.21872E+00 3.68153E-04       1 Divergence
+   64 1.00000E-06 3.42277E-03 9.21872E+00 3.71285E-04       1 Divergence
+   65 1.00000E-06 3.12246E-03 9.21872E+00 3.38708E-04       1 Divergence
+   66 1.00000E-06 2.74000E-03 9.21872E+00 2.97221E-04       1 Divergence
+   67 1.00000E-06 2.70462E-03 9.21872E+00 2.93384E-04       1 Divergence
+   68 1.00000E-06 2.25953E-03 9.21872E+00 2.45103E-04       1 Divergence
+   69 1.00000E-06 1.95569E-03 9.21872E+00 2.12143E-04       1 Divergence
+   70 1.00000E-06 1.90661E-03 9.21872E+00 2.06820E-04       1 Divergence
+   71 1.00000E-06 1.80241E-03 9.21872E+00 1.95516E-04       1 Divergence
+   72 1.00000E-06 1.37545E-03 9.21872E+00 1.49202E-04       1 Divergence
+   73 1.00000E-06 1.34420E-03 9.21872E+00 1.45812E-04       1 Divergence
+   74 1.00000E-06 1.25582E-03 9.21872E+00 1.36225E-04       1 Divergence
+   75 1.00000E-06 9.01838E-04 9.21872E+00 9.78269E-05       1 Divergence
+   76 1.00000E-06 8.82874E-04 9.21872E+00 9.57697E-05       1 Divergence
+   77 1.00000E-06 8.02569E-04 9.21872E+00 8.70587E-05       1 Divergence
+   78 1.00000E-06 6.86797E-04 9.21872E+00 7.45003E-05       1 Divergence
+   79 1.00000E-06 6.77378E-04 9.21872E+00 7.34785E-05       1 Divergence
+   80 1.00000E-06 5.61170E-04 9.21872E+00 6.08729E-05       1 Divergence
+   81 1.00000E-06 5.29590E-04 9.21872E+00 5.74472E-05       1 Divergence
+   82 1.00000E-06 5.21923E-04 9.21872E+00 5.66155E-05       1 Divergence
+   83 1.00000E-06 4.25110E-04 9.21872E+00 4.61138E-05       1 Divergence
+   84 1.00000E-06 4.10924E-04 9.21872E+00 4.45750E-05       1 Divergence
+   85 1.00000E-06 3.99942E-04 9.21872E+00 4.33837E-05       1 Divergence
+   86 1.00000E-06 3.31730E-04 9.21872E+00 3.59844E-05       1 Divergence
+   87 1.00000E-06 3.25486E-04 9.21872E+00 3.53071E-05       1 Divergence
+   88 1.00000E-06 3.15727E-04 9.21872E+00 3.42485E-05       1 Divergence
+   89 1.00000E-06 2.50799E-04 9.21872E+00 2.72054E-05       1 Divergence
+   90 1.00000E-06 2.48535E-04 9.21872E+00 2.69599E-05       1 Divergence
+   91 1.00000E-06 2.22743E-04 9.21872E+00 2.41620E-05       1 Divergence
+   92 1.00000E-06 1.75997E-04 9.21872E+00 1.90913E-05       1 Divergence
+   93 1.00000E-06 1.73725E-04 9.21872E+00 1.88448E-05       1 Divergence
+   94 1.00000E-06 1.45741E-04 9.21872E+00 1.58093E-05       1 Divergence
+   95 1.00000E-06 1.30175E-04 9.21872E+00 1.41207E-05       1 Divergence
+   96 1.00000E-06 1.27352E-04 9.21872E+00 1.38145E-05       1 Divergence
+   97 1.00000E-06 9.93742E-05 9.21872E+00 1.07796E-05       1 Divergence
+   98 1.00000E-06 9.06212E-05 9.21872E+00 9.83014E-06       1 Divergence
+   99 1.00000E-06 8.69961E-05 9.21872E+00 9.43690E-06       1 Divergence
+  100 1.00000E-06 6.46615E-05 9.21872E+00 7.01415E-06       1 Divergence
+  101 1.00000E-06 6.32180E-05 9.21872E+00 6.85757E-06       1 Divergence
+  102 1.00000E-06 6.01764E-05 9.21872E+00 6.52764E-06       1 Divergence
+  103 1.00000E-06 4.83368E-05 9.21872E+00 5.24334E-06       1 Divergence
+  104 1.00000E-06 4.78277E-05 9.21872E+00 5.18811E-06       1 Divergence
+  105 1.00000E-06 4.17599E-05 9.21872E+00 4.52991E-06       1 Divergence
+  106 1.00000E-06 3.45671E-05 9.21872E+00 3.74966E-06       1 Divergence
+  107 1.00000E-06 3.38685E-05 9.21872E+00 3.67389E-06       1 Divergence
+  108 1.00000E-06 2.64995E-05 9.21872E+00 2.87454E-06       1 Divergence
+  109 1.00000E-06 2.57842E-05 9.21872E+00 2.79694E-06       1 Divergence
+  110 1.00000E-06 2.45150E-05 9.21872E+00 2.65926E-06       1 Divergence
+  111 1.00000E-06 2.00065E-05 9.21872E+00 2.17020E-06       1 Divergence
+  112 1.00000E-06 1.98311E-05 9.21872E+00 2.15118E-06       1 Divergence
+  113 1.00000E-06 1.69072E-05 9.21872E+00 1.83400E-06       1 Divergence
+  114 1.00000E-06 1.56424E-05 9.21872E+00 1.69681E-06       1 Divergence
+  115 1.00000E-06 1.51616E-05 9.21872E+00 1.64465E-06       1 Divergence
+  116 1.00000E-06 1.24514E-05 9.21872E+00 1.35066E-06       1 Divergence
+  117 1.00000E-06 1.23446E-05 9.21872E+00 1.33908E-06       1 Divergence
+  118 1.00000E-06 1.09576E-05 9.21872E+00 1.18862E-06       1 Divergence
+  119 1.00000E-06 9.28450E-06 9.21872E+00 1.00714E-06       1 Divergence
+  120 1.00000E-06 9.06408E-06 9.21872E+00 9.83225E-07       1 Divergence
+  121 1.00000E-06 8.72466E-06 9.21872E+00 9.46407E-07       1 Divergence
+  122 1.00000E-06 6.57444E-06 9.21872E+00 7.13162E-07       1 Divergence
+  123 1.00000E-06 6.18424E-06 9.21872E+00 6.70835E-07       1 Divergence
+  124 1.00000E-06 5.81570E-06 9.21872E+00 6.30858E-07       1 Divergence
+  125 1.00000E-06 4.46300E-06 9.21872E+00 4.84124E-07       1 Divergence
+  126 1.00000E-06 4.42487E-06 9.21872E+00 4.79988E-07       1 Divergence
+  127 1.00000E-06 3.59782E-06 9.21872E+00 3.90274E-07       1 Divergence
+  128 1.00000E-06 3.36854E-06 9.21872E+00 3.65402E-07       1 Divergence
+  129 1.00000E-06 3.21845E-06 9.21872E+00 3.49121E-07       1 Divergence
+  130 1.00000E-06 2.53248E-06 9.21872E+00 2.74710E-07       1 Divergence
+  131 1.00000E-06 2.49668E-06 9.21872E+00 2.70827E-07       1 Divergence
+  132 1.00000E-06 2.37146E-06 9.21872E+00 2.57244E-07       1 Divergence
+  133 1.00000E-06 1.90332E-06 9.21872E+00 2.06463E-07       1 Divergence
+  134 1.00000E-06 1.88298E-06 9.21872E+00 2.04256E-07       1 Divergence
+  135 1.00000E-06 1.68175E-06 9.21872E+00 1.82427E-07       1 Divergence
+  136 1.00000E-06 1.44981E-06 9.21872E+00 1.57268E-07       1 Divergence
+  137 1.00000E-06 1.42830E-06 9.21872E+00 1.54935E-07       1 Divergence
+  138 1.00000E-06 1.10185E-06 9.21872E+00 1.19523E-07       1 Divergence
+  139 1.00000E-06 1.07309E-06 9.21872E+00 1.16403E-07       1 Divergence
+  140 1.00000E-06 1.02919E-06 9.21872E+00 1.11642E-07       1 Divergence
+  141 1.00000E-06 8.52358E-07 9.21872E+00 9.24595E-08       1 Divergence
+          1  U-Press std.     140   8.5236E-07   9.2187E+00   1.0000E-06   3.4441E-02
+S35BI FCONS step/nmask/maxRawCorrection=       1       8  0.23599321E+05
+S1DIV AFTER        1   0.208328933540966E-11   0.000000000000000E+00   0.208328933540966E-11
+          1  Fluid done  1.0000E-05  9.4869E-02
+Step      2, t= 2.0000000E-05, DT= 1.0000000E-05, C=  0.008 1.1256E-01 1.1256E-01
+             Solving for fluid
+          2  Hmholtz VELX       4   1.8529E-09   1.9847E+04   1.0000E-08
+          2  Hmholtz VELY       4   2.3936E-10   1.7484E+03   1.0000E-08
+S1DIV BEFORE        2   0.598625006254466E-04   0.000000000000000E+00   0.598625006254466E-04
+          2  U-Press std.     165   9.0891E-07   2.7187E+01   1.0000E-06   1.1083E-02
+S35BI FCONS step/nmask/maxRawCorrection=       2       8  0.57827319E+06
+S1DIV AFTER        2   0.198198140394246E-11   0.000000000000000E+00   0.198198140394246E-11
+          2  Fluid done  2.0000E-05  1.5927E-02
+Step      3, t= 3.0000000E-05, DT= 1.0000000E-05, C=  0.044 1.3963E-01 2.7069E-02
+             Solving for fluid
+          3  Hmholtz VELX       4   2.3830E-09   8.0183E+03   1.0000E-08
+          3  Hmholtz VELY       4   2.4602E-09   4.7700E+03   1.0000E-08
+S1DIV BEFORE        3   0.161261920874312E-04   0.000000000000000E+00   0.161261920874312E-04
+          3  U-Press std.     148   9.3105E-07   4.9487E+00   1.0000E-06   8.3908E-03
+S35BI FCONS step/nmask/maxRawCorrection=       3       8  0.43373915E+05
+S1DIV AFTER        3   0.242074375433322E-11   0.000000000000000E+00   0.242074375433322E-11
+          3  Fluid done  3.0000E-05  1.2771E-02
+Step      4, t= 4.0000000E-05, DT= 1.0000000E-05, C=  0.105 1.6484E-01 2.5207E-02
+             Solving for fluid
+          4  Hmholtz VELX       4   2.2788E-09   5.7547E+03   1.0000E-08
+          4  Hmholtz VELY       4   2.9148E-09   5.6280E+03   1.0000E-08
+S1DIV BEFORE        4   0.174762602277699E-04   0.000000000000000E+00   0.174762602277699E-04
+          4  U-Press std.     158   9.5183E-07   1.2741E+01   1.0000E-06   8.7717E-03
+S35BI FCONS step/nmask/maxRawCorrection=       4       8  0.22105944E+06
+S1DIV AFTER        4   0.273593757657884E-11   0.000000000000000E+00   0.273593757657884E-11
+          4  Fluid done  4.0000E-05  1.3251E-02
+Step      5, t= 5.0000000E-05, DT= 1.0000000E-05, C=  0.189 1.9008E-01 2.5242E-02
+             Solving for fluid
+          5  Hmholtz VELX       4   3.4242E-09   8.2954E+03   1.0000E-08
+          5  Hmholtz VELY       4   4.2841E-09   8.1826E+03   1.0000E-08
+S1DIV BEFORE        5   0.248100782472401E-04   0.000000000000000E+00   0.248100782472401E-04
+          5  U-Press std.     161   9.9449E-07   1.8923E+01   1.0000E-06   8.8643E-03
+S35BI FCONS step/nmask/maxRawCorrection=       5       8  0.21647844E+06
+S1DIV AFTER        5   0.263082316800858E-11   0.000000000000000E+00   0.263082316800858E-11
+          5  Fluid done  5.0000E-05  1.3287E-02
+Step      6, t= 6.0000000E-05, DT= 1.0000000E-05, C=  0.301 2.1539E-01 2.5316E-02
+             Solving for fluid
+          6  Hmholtz VELX       4   5.1124E-09   1.1761E+04   1.0000E-08
+          6  Hmholtz VELY       4   6.3779E-09   1.1818E+04   1.0000E-08
+S1DIV BEFORE        6   0.416754579009525E-04   0.000000000000000E+00   0.416754579009525E-04
+          6  U-Press std.     165   9.8790E-07   3.2009E+01   1.0000E-06   8.9136E-03
+S35BI FCONS step/nmask/maxRawCorrection=       6       8  0.32889769E+06
+S1DIV AFTER        6   0.217504046437791E-11   0.000000000000000E+00   0.217504046437791E-11
+          6  Fluid done  6.0000E-05  1.3602E-02
+Step      7, t= 7.0000000E-05, DT= 1.0000000E-05, C=  0.442 2.4047E-01 2.5071E-02
+             Solving for fluid
+          7  Hmholtz VELX       4   7.8302E-09   1.6615E+04   1.0000E-08
+          7  Hmholtz VELY       5   8.5290E-12   1.7616E+04   1.0000E-08
+S1DIV BEFORE        7   0.890652062526763E-04   0.000000000000000E+00   0.890652062526763E-04
+          7  U-Press std.     171   9.8501E-07   6.5723E+01   1.0000E-06   9.3518E-03
+S35BI FCONS step/nmask/maxRawCorrection=       7       8  0.50633861E+06
+S1DIV AFTER        7   0.197073473082794E-11   0.000000000000000E+00   0.197073473082794E-11
+          7  Fluid done  7.0000E-05  1.5381E-02
+Step      8, t= 8.0000000E-05, DT= 1.0000000E-05, C=  0.605 2.6737E-01 2.6907E-02
+             Solving for fluid
+          8  Hmholtz VELX       5   1.2187E-11   2.4971E+04   1.0000E-08
+          8  Hmholtz VELY       5   1.5024E-11   2.9777E+04   1.0000E-08
+S1DIV BEFORE        8   0.226046646030501E-03   0.000000000000000E+00   0.226046646030501E-03
+          8  U-Press std.     181   9.7754E-07   1.6239E+02   1.0000E-06   9.7383E-03
+S35BI FCONS step/nmask/maxRawCorrection=       8       8  0.94091651E+06
+S1DIV AFTER        8   0.263161000683059E-11   0.000000000000000E+00   0.263161000683059E-11
+          8  Fluid done  8.0000E-05  1.7065E-02
+Step      9, t= 9.0000000E-05, DT= 1.0000000E-05, C=  1.002 3.0392E-01 3.6548E-02
+             Solving for fluid
+          9  Hmholtz VELX       5   2.5738E-11   4.7751E+04   1.0000E-08
+          9  Hmholtz VELY       5   3.0453E-11   5.9169E+04   1.0000E-08
+S1DIV BEFORE        9   0.626094528934155E-03   0.000000000000000E+00   0.626094528934155E-03
+          9  U-Press std.     192   9.2799E-07   4.4871E+02   1.0000E-06   1.0163E-02
+S35BI FCONS step/nmask/maxRawCorrection=       9       8  0.22593724E+07
+S1DIV AFTER        9   0.186265782724075E-11   0.000000000000000E+00   0.186265782724075E-11
+          9  Fluid done  9.0000E-05  2.1071E-02
+Step     10, t= 1.0000000E-04, DT= 1.0000000E-05, C=  1.935 3.3573E-01 3.1810E-02
+             Solving for fluid
+         10  Hmholtz VELX       5   6.9715E-11   1.4463E+05   1.0000E-08
+         10  Hmholtz VELY       5   5.7841E-11   1.2280E+05   1.0000E-08
+S1DIV BEFORE       10   0.175762122625137E-02   0.000000000000000E+00   0.175762122625137E-02
+         10  U-Press std.     205   9.0680E-07   1.2690E+03   1.0000E-06   1.1014E-02
+S35BI FCONS step/nmask/maxRawCorrection=      10       8  0.51871826E+07
+S1DIV AFTER       10   0.235388270681784E-11   0.000000000000000E+00   0.235388270681784E-11
+         10  Fluid done  1.0000E-04  1.5504E-02
+Step     11, t= 1.1000000E-04, DT= 1.0000000E-05, C=  4.061 3.6213E-01 2.6402E-02
+             Solving for fluid
+         11  Hmholtz VELX       5   3.0904E-10   6.7161E+05   1.0000E-08
+         11  Hmholtz VELY       5   1.9654E-10   3.8724E+05   1.0000E-08
+S1DIV BEFORE       11   0.509049220240315E-02   0.000000000000000E+00   0.509049220240315E-02
+         11  U-Press std.     217   9.9681E-07   3.7025E+03   1.0000E-06   1.1668E-02
+S35BI FCONS step/nmask/maxRawCorrection=      11       8  0.11409882E+08
+S1DIV AFTER       11   0.272595209867753E-11   0.000000000000000E+00   0.272595209867753E-11
+         11  Fluid done  1.1000E-04  1.4428E-02
+ CFL, Ctarg!   16.824653663394731       0.50000000000000000     
+
+       12  1.1000E-04 Write checkpoint
+       FILE:set0.f00001                                                                                                                         
+
+       12  1.1000E-04 done :: Write checkpoint
+                              file size =     129.E-06GB
+                              avg data-throughput =     0.0GB/s
+                              io-nodes =    32
+
+        
+        
+           1  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           3  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           4  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           6  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           7  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           8  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           9  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          10  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          11  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          12  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          13  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          14  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          15  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          16  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          17  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          18  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          19  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          20  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          21  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          22  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          23  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          24  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          25  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          26  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          27  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          28  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          29  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          30  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+          31  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           2  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+        
+           5  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+           0  Emergency exit:          12    time =   1.1000000000000000E-004
+  Latest solution and data are dumped for post-processing.
+  *** STOP ***
+ 
+runtime statistics:
+ init time   1.9344622790000001        5.3418508636226427     
+ prep time           1   5.2209586000000030E-002  0.14417227210429404     
+ pres time          11  0.15727405599999988       0.43429875112547245     
+ crsl time        1914   2.7901580999990738E-002   7.7047811259615490E-002
+ crsl min    2.4137265000006014E-002
+ crsl max    3.2562822999991248E-002
+ crsl avg    2.7958868999997832E-002
+ hmhz time          22   5.5257229999999602E-002  0.15258807835192370     
+ eslv time          11  0.13453118600000025       0.37149627569361338     
+ makf time   7.1044799999997466E-004   1.9618409226985207E-003
+ makq time   0.0000000000000000        0.0000000000000000     
+ proj time   0.0000000000000000        0.0000000000000000     
+ usvp time          13   5.5779999996730112E-006   1.5403166264344809E-005
+ usfq time           0   6.7569000000489154E-005   1.8658597012980645E-004
+ usbc time          11   6.7824599999921631E-004   1.8729178749959054E-003
+ usbc min    5.2704100000022791E-004
+ usbc max    4.3240530000012711E-003
+ usb  avg    1.8508440312500485E-003
+ uchk time   8.3707616000000762E-002  0.23115136732081845     
+ mltd time        3920   2.9578650000057216E-003   8.1678892766664027E-003
+ cdtp time        3874   2.9640549999920829E-003   8.1849824281493358E-003
+ axhm time         181   2.6482900000024401E-004   7.3130245945913542E-004
+ advc time          22   3.2389199999682816E-004   8.9439984365987291E-004
+ mxmf time   0.0000000000000000        0.0000000000000000     
+ adc3 time   0.0000000000000000        0.0000000000000000     
+ col2 time   0.0000000000000000        0.0000000000000000     
+ col3 time   0.0000000000000000        0.0000000000000000     
+ a2s2 time   0.0000000000000000        0.0000000000000000     
+ add2 time   0.0000000000000000        0.0000000000000000     
+ invc time   0.0000000000000000        0.0000000000000000     
+ tgop time        7397   8.0869421000035135E-002  0.22331393643561490     
+ dadd time           0   0.0000000000000000        0.0000000000000000     
+ vdss time        1927   1.0914187000003128E-002   3.0138586771433100E-002
+ vdss min    6.6872480000021994E-003
+ vdss max    4.2527601999993170E-002
+ vdss avg    1.4960667843749331E-002
+ dsum time        6002   2.1448839000012043E-002   5.9229120350253850E-002
+ dsum min    2.1381102999981305E-002
+ dsum max    7.7482872000014247E-002
+ dsum avg    3.8973367875001635E-002
+ ddsl time        1914   1.4530845000010562E-002   4.0125676140141051E-002
+ 
+
+#  nid       tusbc       tdadd       tcrsl       tvdss       tdsum        tgop    qqq    F
+           0  6.7825E-04  0.0000E+00  2.7902E-02  1.0914E-02  2.1449E-02  8.0869E-02 qqq
+           1  4.0990E-03  0.0000E+00  2.8649E-02  3.7069E-02  7.4747E-02  1.2930E-01 qqq
+           2  4.0567E-03  0.0000E+00  2.5368E-02  1.4614E-02  5.4003E-02  1.7780E-01 qqq
+           3  4.1539E-03  0.0000E+00  2.6266E-02  4.2528E-02  7.7483E-02  1.0801E-01 qqq
+           4  4.1211E-03  0.0000E+00  3.1909E-02  6.6872E-03  4.8062E-02  1.5845E-01 qqq
+           5  4.1968E-03  0.0000E+00  2.9324E-02  3.9490E-02  7.5107E-02  9.5705E-02 qqq
+           6  4.1401E-03  0.0000E+00  2.7034E-02  4.1631E-02  7.6295E-02  1.1235E-01 qqq
+           7  4.3241E-03  0.0000E+00  2.9455E-02  1.1453E-02  5.2099E-02  1.6484E-01 qqq
+           8  4.1880E-03  0.0000E+00  2.4611E-02  1.3323E-02  5.4389E-02  1.7528E-01 qqq
+           9  4.1424E-03  0.0000E+00  2.4137E-02  1.4197E-02  5.5242E-02  1.5324E-01 qqq
+          10  5.9467E-04  0.0000E+00  2.7149E-02  9.6844E-03  2.9632E-02  1.7756E-01 qqq
+          11  6.3750E-04  0.0000E+00  2.7438E-02  1.0485E-02  3.0335E-02  1.7220E-01 qqq
+          12  6.2087E-04  0.0000E+00  2.6054E-02  9.2223E-03  2.7786E-02  1.9554E-01 qqq
+          13  4.1223E-03  0.0000E+00  2.4321E-02  1.4309E-02  5.5300E-02  1.4482E-01 qqq
+          14  6.0329E-04  0.0000E+00  2.6368E-02  1.0961E-02  2.9931E-02  1.9572E-01 qqq
+          15  5.6154E-04  0.0000E+00  2.6877E-02  1.0438E-02  2.9933E-02  1.8480E-01 qqq
+          16  5.8856E-04  0.0000E+00  2.9256E-02  8.8735E-03  2.3281E-02  1.9132E-01 qqq
+          17  6.5534E-04  0.0000E+00  3.0004E-02  7.5441E-03  2.6081E-02  1.7760E-01 qqq
+          18  7.5877E-04  0.0000E+00  2.9824E-02  8.8421E-03  2.5636E-02  2.0095E-01 qqq
+          19  5.5162E-04  0.0000E+00  2.7532E-02  1.4680E-02  2.6868E-02  1.7438E-01 qqq
+          20  4.1222E-03  0.0000E+00  2.8936E-02  1.0932E-02  5.1473E-02  1.7522E-01 qqq
+          21  7.0859E-04  0.0000E+00  3.0190E-02  1.0127E-02  2.9459E-02  1.8095E-01 qqq
+          22  6.5239E-04  0.0000E+00  2.7535E-02  1.3783E-02  2.7603E-02  1.7879E-01 qqq
+          23  8.5421E-04  0.0000E+00  2.7262E-02  1.4532E-02  3.1871E-02  1.6822E-01 qqq
+          24  6.5138E-04  0.0000E+00  2.6713E-02  1.2545E-02  2.7081E-02  1.8590E-01 qqq
+          25  5.9271E-04  0.0000E+00  2.8665E-02  1.1009E-02  2.6119E-02  1.8813E-01 qqq
+          26  5.2704E-04  0.0000E+00  3.2563E-02  7.7687E-03  2.1381E-02  2.0152E-01 qqq
+          27  5.8058E-04  0.0000E+00  3.1679E-02  1.0503E-02  2.3063E-02  1.8453E-01 qqq
+          28  7.5797E-04  0.0000E+00  2.6566E-02  1.4005E-02  3.1118E-02  1.7045E-01 qqq
+          29  6.4432E-04  0.0000E+00  2.7645E-02  1.3854E-02  2.9634E-02  1.9496E-01 qqq
+          30  6.7952E-04  0.0000E+00  2.9218E-02  1.1420E-02  2.7340E-02  1.8539E-01 qqq
+          31  6.6127E-04  0.0000E+00  2.8235E-02  1.1315E-02  2.7347E-02  1.9628E-01 qqq
+  
+an error occured: dying ...
+  
