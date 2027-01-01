@@ -1,0 +1,11 @@
+/apps/python/3.10/lib/python3.10/site-packages/scipy/__init__.py:132: UserWarning: A NumPy version >=1.21.6 and <1.28.0 is required for this version of SciPy (detected version 2.1.3)
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+Traceback (most recent call last):
+  File "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_FillAll_post_r1/fill_case.py", line 18, in <module>
+    from field_tools import Field, header, surface, volume_grid
+  File "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_FillAll_post_r1/field_tools.py", line 27, in <module>
+    from scipy.special import roots_jacobi, roots_legendre
+  File "/apps/python/3.10/lib/python3.10/site-packages/scipy/special/__init__.py", line 772, in <module>
+    from . import _ufuncs
+  File "scipy/special/_ufuncs.pyx", line 1, in init scipy.special._ufuncs
+ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject

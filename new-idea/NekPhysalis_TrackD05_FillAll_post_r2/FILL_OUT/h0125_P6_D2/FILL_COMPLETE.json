@@ -1,0 +1,17 @@
+{
+ "case": "h0125_P6_D2",
+ "source_dir": "/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_D2",
+ "field": "set0.f00005",
+ "step": 100000,
+ "time": 0.9999999999981,
+ "dt": 1e-05,
+ "P": 6,
+ "h_over_a": 0.125,
+ "variation": "D2",
+ "pressure_cage_or_E": false,
+ "dta_fields": [
+  "dtaset0.f00001",
+  "dtaset0.f00002"
+ ],
+ "seconds": 72.0
+}

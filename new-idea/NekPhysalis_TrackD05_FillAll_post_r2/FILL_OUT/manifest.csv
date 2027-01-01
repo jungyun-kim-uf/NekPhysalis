@@ -1,0 +1,160 @@
+case,chosen,status,mtime,dir
+h0125_P6_A3,True,COMPLETE_t1,1798181556.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3_E_Recovery_r4/A3/h0125_P6_A3
+h025_P6_E,True,COMPLETE_t1,1798023681.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_E_CageElements_r3/h025_P6_E
+h025_P3_E,True,COMPLETE_t1,1798013816.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_E_CageElements_r3/h025_P3_E
+h025_P9_E,True,COMPLETE_t1,1798039805.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_E_CageElements_r3/h025_P9_E
+h050_P6_E,False,final field t=0.050465,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_E_CageElements_r3/h050_P6_E
+h025_P12_E,True,COMPLETE_t1,1798147394.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_E_CageElements_r3/h025_P12_E
+h0125_P6_E,True,COMPLETE_t1,1798036751.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_E_CageElements_r3/h0125_P6_E
+h0125_P6_B,True,COMPLETE_t1,1797813859.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_B
+h050_P6_B2,True,COMPLETE_t1,1797802438.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_B2
+h025_P6_D2,False,COMPLETE_t1,1797804368.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_D2
+h025_P6_C2,False,COMPLETE_t1,1797804099.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_C2
+h100_P6_A,True,COMPLETE_t1,1797798674.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_A
+h0125_P6_D2,True,COMPLETE_t1,1797810664.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_D2
+h050_P6_D,True,COMPLETE_t1,1797802445.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_D
+h025_P6_D,False,COMPLETE_t1,1797804118.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_D
+h0125_P6_D,True,COMPLETE_t1,1797814797.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_D
+h050_P6_A2,True,COMPLETE_t1,1797802166.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_A2
+h050_P6_D2,True,COMPLETE_t1,1797802468.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_D2
+h025_P6_C,False,COMPLETE_t1,1797804337.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_C
+h100_P6_B2,True,COMPLETE_t1,1797800471.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_B2
+h0125_P6_C,True,COMPLETE_t1,1797811315.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_C
+h100_P6_D,True,COMPLETE_t1,1797800791.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_D
+h025_P6_B,False,COMPLETE_t1,1797803555.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_B
+h100_P6_B,True,COMPLETE_t1,1797800334.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_B
+h050_P6_B,True,COMPLETE_t1,1797801487.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_B
+h100_P6_C2,True,COMPLETE_t1,1797801153.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_C2
+h025_P6_A,False,COMPLETE_t1,1797802876.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_A
+h0125_P6_A2,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_A2
+h025_P6_A2,False,COMPLETE_t1,1797804299.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_A2
+h050_P6_C,True,COMPLETE_t1,1797801461.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_C
+h0125_P6_B2,True,COMPLETE_t1,1797809713.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_B2
+h100_P6_A2,True,COMPLETE_t1,1797800800.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_A2
+h100_P6_D2,True,COMPLETE_t1,1797801203.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_D2
+h0125_P6_C2,True,COMPLETE_t1,1797808805.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_C2
+h050_P6_A,True,COMPLETE_t1,1797801557.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_A
+h025_P6_B2,False,COMPLETE_t1,1797803825.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h025_P6_B2
+h100_P6_C,False,final field t=0.05635,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h100_P6_C
+h0125_P6_A,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h0125_P6_A
+h050_P6_C2,True,COMPLETE_t1,1797802148.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_h_refinement_ABCD_ABCD2_72h/h050_P6_C2
+F2L_h025_P12,True,COMPLETE_t1,1798162647.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_h025_P12
+F2L_03_h025_P6_L6_Ne64_previous,True,COMPLETE_t1,1798137524.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_03_h025_P6_L6_Ne64_previous
+F2L_04_h025_P6_L8_Ne64_previous,True,COMPLETE_t1,1798140574.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_04_h025_P6_L8_Ne64_previous
+F2L_07_h025_P6_L4_Ne128_previous,True,COMPLETE_t1,1798143201.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_07_h025_P6_L4_Ne128_previous
+F2L_h100_P6,True,COMPLETE_t1,1798143667.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_h100_P6
+F2L_h050_P6,True,COMPLETE_t1,1798144901.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_h050_P6
+F2L_06_h025_P6_L4_Ne32_previous,True,COMPLETE_t1,1798143975.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_06_h025_P6_L4_Ne32_previous
+F2L_01_h025_P6_L4_Ne64_previous,True,COMPLETE_t1,1798137584.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_01_h025_P6_L4_Ne64_previous
+F2L_h0125_P6,False,final field t=0.00044,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_h0125_P6
+F2L_h025_P3,True,COMPLETE_t1,1798144974.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_h025_P3
+F2L_02_h025_P6_L4_Ne64_zero,True,COMPLETE_t1,1798166245.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_02_h025_P6_L4_Ne64_zero
+F2L_h025_P9,True,COMPLETE_t1,1798151821.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_h025_P9
+F2L_05_h025_P6_L12_Ne64_previous,True,COMPLETE_t1,1798141025.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD06_F2L_Native_r1/F2L_05_h025_P6_L12_Ne64_previous
+h025_P3_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P3_A3
+h025_P6_B3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P6_B3
+h100_P6_B3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h100_P6_B3
+h0125_P6_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h0125_P6_A3
+h0125_P6_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h0125_P6_D3
+h0125_P6_B3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h0125_P6_B3
+h025_P9_B3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P9_B3
+h025_P9_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P9_D3
+h025_P3_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P3_D3
+h025_P12_C3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P12_C3
+h025_P9_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P9_A3
+h050_P6_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h050_P6_A3
+h025_P3_C3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P3_C3
+h025_P6_C3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P6_C3
+h025_P12_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P12_A3
+h100_P6_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h100_P6_A3
+h025_P3_B3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P3_B3
+h0125_P6_C3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h0125_P6_C3
+h025_P6_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P6_A3
+h025_P6_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P6_D3
+h050_P6_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h050_P6_D3
+h050_P6_C3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h050_P6_C3
+h050_P6_B3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h050_P6_B3
+h100_P6_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h100_P6_D3
+h025_P12_D3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P12_D3
+h025_P9_C3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_A3D3_SamplingRefinement/h025_P9_C3
+h025_P3_E,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_E_CageElements/h025_P3_E
+h025_P9_E,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_E_CageElements/h025_P9_E
+h025_P12_E,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_E_CageElements/h025_P12_E
+h050_P6_E,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_E_CageElements/h050_P6_E
+h0125_P6_E,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_E_CageElements/h0125_P6_E
+h025_P6_E,False,final field t=0.00012,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_E_CageElements/h025_P6_E
+h025_P12_D,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_D
+h025_P12_A,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_A
+h025_P12_D2,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_D2
+h025_P12_A2,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_A2
+h025_P12_C2,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_C2
+h025_P12_C,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_C
+h025_P12_B,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_B
+h025_P12_B2,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/old2/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h_backup_20261220_154310/h025_P12_B2
+h100_P6_C3,True,COMPLETE_t1,1797978474.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P6_C3
+h025_P6_A3,True,COMPLETE_t1,1797980397.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P6_A3
+h025_P12_C3,True,COMPLETE_t1,1798009719.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P12_C3
+h0125_P6_D3,True,COMPLETE_t1,1797992713.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h0125_P6_D3
+h025_P6_C3,True,COMPLETE_t1,1797981453.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P6_C3
+h0125_P6_C3,True,COMPLETE_t1,1797984709.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h0125_P6_C3
+h050_P6_B3,True,COMPLETE_t1,1797978831.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h050_P6_B3
+h100_P6_B3,True,COMPLETE_t1,1797978693.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P6_B3
+h025_P9_C3,True,COMPLETE_t1,1797986308.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P9_C3
+h100_P6_A3,True,COMPLETE_t1,1797978621.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P6_A3
+h050_P6_C3,True,COMPLETE_t1,1797980479.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h050_P6_C3
+h0125_P6_B3,True,COMPLETE_t1,1797988578.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h0125_P6_B3
+h025_P3_D3,True,COMPLETE_t1,1797983332.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P3_D3
+h025_P12_A3,True,COMPLETE_t1,1797998737.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P12_A3
+h025_P12_B3,True,COMPLETE_t1,1798007237.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P12_B3
+h100_P6_D3,True,COMPLETE_t1,1797978745.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P6_D3
+h025_P9_A3,True,COMPLETE_t1,1797994265.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P9_A3
+h0125_P6_A3,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h0125_P6_A3
+h025_P12_D3,True,COMPLETE_t1,1798010762.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P12_D3
+h025_P6_D3,True,COMPLETE_t1,1797980937.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P6_D3
+h025_P6_B3,True,COMPLETE_t1,1797981849.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P6_B3
+h025_P9_B3,True,COMPLETE_t1,1797989057.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P9_B3
+h025_P3_A3,True,COMPLETE_t1,1797982350.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P3_A3
+h025_P9_D3,True,COMPLETE_t1,1797986668.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P9_D3
+h050_P6_A3,True,COMPLETE_t1,1797978947.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h050_P6_A3
+h025_P3_C3,True,COMPLETE_t1,1797983180.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P3_C3
+h050_P6_D3,True,COMPLETE_t1,1797980392.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h050_P6_D3
+h025_P3_B3,True,COMPLETE_t1,1797982114.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h025_P3_B3
+h0125_P6_A2,True,COMPLETE_t1,1798216016.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/h_ABCD/h0125_P6_A2
+h0125_P6_A,True,COMPLETE_t1,1798215779.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/h_ABCD/h0125_P6_A
+h0125_P6_A3,False,final field t=0.8,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/A3/h0125_P6_A3
+F2L_h0125_P6,True,COMPLETE_t1,1798195290.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/F2L/F2L_h0125_P6
+h025_P12_D,True,COMPLETE_t1,1798208675.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/p_ABCD/h025_P12_D
+h025_P6_A,True,COMPLETE_t1,1798184919.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/p_ABCD/h025_P6_A
+h050_P6_E,True,COMPLETE_t1,1798202324.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_Rerun8_r5/E/h050_P6_E
+h025_P6_D2,True,COMPLETE_t1,1797816200.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_D2
+h025_P12_D,False,no set0 field,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_D
+h025_P12_A,True,COMPLETE_t1,1797942986.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_A
+h025_P3_D2,True,COMPLETE_t1,1797811222.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_D2
+h025_P3_B2,True,COMPLETE_t1,1797811408.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_B2
+h025_P6_A2,True,COMPLETE_t1,1797812805.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_A2
+h025_P9_B,True,COMPLETE_t1,1797819134.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_B
+h025_P9_B2,True,COMPLETE_t1,1797819875.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_B2
+h025_P3_D,True,COMPLETE_t1,1797810229.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_D
+h025_P9_A2,True,COMPLETE_t1,1797822236.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_A2
+h025_P9_D2,True,COMPLETE_t1,1797822250.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_D2
+h025_P9_C2,True,COMPLETE_t1,1797820495.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_C2
+h025_P12_D2,True,COMPLETE_t1,1797977032.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_D2
+h025_P6_B,True,COMPLETE_t1,1797813933.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_B
+h025_P3_A,True,COMPLETE_t1,1797805732.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_A
+h025_P9_C,True,COMPLETE_t1,1797818145.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_C
+h025_P3_A2,True,COMPLETE_t1,1797810052.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_A2
+h025_P6_D,True,COMPLETE_t1,1797813599.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_D
+h025_P12_A2,True,COMPLETE_t1,1797957306.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_A2
+h025_P6_A,False,final field t=0.8,,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_A
+h025_P9_D,True,COMPLETE_t1,1797819721.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_D
+h025_P12_C2,True,COMPLETE_t1,1797969086.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_C2
+h025_P12_C,True,COMPLETE_t1,1797954473.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_C
+h025_P6_C,True,COMPLETE_t1,1797813024.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_C
+h025_P3_C2,True,COMPLETE_t1,1797811117.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_C2
+h025_P6_B2,True,COMPLETE_t1,1797814356.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_B2
+h025_P3_B,True,COMPLETE_t1,1797807206.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_B
+h025_P12_B,True,COMPLETE_t1,1797958356.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_B
+h025_P9_A,True,COMPLETE_t1,1797819732.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P9_A
+h025_P6_C2,True,COMPLETE_t1,1797814870.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P6_C2
+h025_P3_C,True,COMPLETE_t1,1797808570.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P3_C
+h025_P12_B2,True,COMPLETE_t1,1797962497.0,/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_p_refinement_ABCD_ABCD2_72h/h025_P12_B2

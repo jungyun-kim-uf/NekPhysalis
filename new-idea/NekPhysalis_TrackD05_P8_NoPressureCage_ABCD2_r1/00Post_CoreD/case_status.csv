@@ -1,0 +1,5 @@
+case,P,dt,q_over_a,ranks,u_topology,p_topology,mode,interior_free,dual_velocity_cage,status,available_times,rejected
+A2,8,1e-05,1.5,32,Uout_S1,None,1008,False,False,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+B2,8,1e-05,1.5,32,Uout_S1,None,1008,True,False,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+C2,8,1e-05,1.5,32,Uin_S1,None,1106,True,False,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+D2,8,1e-05,1.5,32,Uout_S1+Uin_S1,None,1008,True,True,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
