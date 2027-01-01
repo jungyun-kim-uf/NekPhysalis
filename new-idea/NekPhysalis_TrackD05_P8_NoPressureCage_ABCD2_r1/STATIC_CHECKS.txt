@@ -1,0 +1,11 @@
+A2: parent inputs identical, flags/fixed form/input hashes/bash syntax PASS
+B2: parent inputs identical, flags/fixed form/input hashes/bash syntax PASS
+C2: parent inputs identical, flags/fixed form/input hashes/bash syntax PASS
+D2: parent inputs identical, flags/fixed form/input hashes/bash syntax PASS
+Core modified only: ['induct.f', 'a04_upcage_hooks.f']
+Core hashes, Python compilation, shell syntax PASS
+Local rank proxy results checked; native compile/MPI NOT tested
+r1: A2 set.usr = A2 v1 with the particle-interior pressure removal restored (cage still OFF, lift OFF);
+    B2/C2/D2 set.usr unchanged. induct.f guard allows interior P removal only when core_d_interior_flag()=1.
+r1 local test (6400 el, P8, 4 ranks, 12 steps): A2 runs, pressure converges to 1e-6 each step;
+    projector audit fixedIntP=68, errors 0; operator audit removed=68, pressure cage=0. B2 unchanged and runs.

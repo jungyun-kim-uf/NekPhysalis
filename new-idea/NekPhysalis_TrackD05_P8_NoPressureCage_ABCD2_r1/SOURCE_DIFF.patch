@@ -1,0 +1,639 @@
+--- parent/A/set.usr
++++ A2/set.usr
+@@ -2182,12 +2182,9 @@
+       do k=1,lz2
+       do j=1,ly2
+       do i=1,lx2
+-         oldcp=((cdif.eq.1.and.old_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          old_cage_p(i,j,k,e).eq.1)
+-         newcp=((cdif.eq.1.and.mask_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          mask_cage_p(i,j,k,e).eq.1)
++c        All GL pressure points remain free, even in A2.
++         oldcp=.false.
++         newcp=.false.
+          if (newcp .and. .not.oldcp) then
+             new_p_l=new_p_l+1
+          elseif (oldcp .and. .not.newcp) then
+@@ -3478,7 +3475,7 @@
+       stage10_target_r_over_a = 1.00000000
+       stage10_target_err_max = 0.0
+       stage10_target_err_mean = 0.0
+-      stage11_p_mode = 0
++      stage11_p_mode = 2
+       stage11_ntheta_p = 8
+       stage11_bins_found = 0
+       stage11_nodes_selected = 0
+@@ -3487,8 +3484,8 @@
+       stage11_target_err_mean = 0.0
+       stage23_active = 1
+       stage23_freeze = 0
+-      stage23_interior_on = core_d_interior_flag()
+-      stage23_lift_on = 1
++      stage23_interior_on = 0
++      stage23_lift_on = 0
+       stage24_active = 1
+       stage24_udyn = 1
+       stage24_pdyn = 1
+@@ -11853,7 +11850,7 @@
+ 
+       integer zbj_e,zbj_i,zbj_j,zbj_k
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (phys_uzawa_dirich_on.eq.0) return
+ 
+       if (stage12_virtual_p_on.eq.1) then
+@@ -13072,14 +13069,14 @@
+      $      'FATAL STAGE24: Stage23 freeze must be zero'
+          call exitt
+       endif
+-      if (stage23_interior_on.ne.core_d_interior_flag()) then
++      if (stage23_interior_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL CORE D: interior flag inconsistent'
+          call exitt
+       endif
+-      if (stage23_lift_on.ne.1) then
++      if (stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+-     $      'FATAL STAGE24: pressure-cage lift inactive'
++     $      'FATAL TD05-2: pressure-cage lift must be off'
+          call exitt
+       endif
+ 
+@@ -13664,8 +13661,8 @@
+          call exitt
+       endif
+       if (stage23_active.ne.1 .or. stage23_freeze.ne.0 .or.
+-     $    stage23_interior_on.ne.core_d_interior_flag() .or.
+-     $    stage23_lift_on.ne.1) then
++     $    stage23_interior_on.ne.0 .or.
++     $    stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL STAGE27: Stage23 pressure base changed'
+          call exitt
+@@ -14334,7 +14331,7 @@
+       save done
+       data done /.false./
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (done) return
+       done=.true.
+ 
+@@ -18498,9 +18495,8 @@
+          do cdj=1,ly2
+          do cdi=1,lx2
+             cdwant=1.0
+-            if (cdcp(cdi,cdj,cdk,cde).eq.1.or.
+-     $         (cdif.eq.1.and.cdip(cdi,cdj,cdk,cde).eq.1))
+-     $           cdwant=0.0
++            if (cdcp(cdi,cdj,cdk,cde).ne.0)
++     $           cdperr=cdperr+1
+             if (cdp(cdi,cdj,cdk,cde).ne.cdwant) cdperr=cdperr+1
+             if (cdkind.eq.0.and.cdip(cdi,cdj,cdk,cde).eq.1
+      $          .and.cdcp(cdi,cdj,cdk,cde).ne.1) then
+--- parent/B/set.usr
++++ B2/set.usr
+@@ -2182,12 +2182,9 @@
+       do k=1,lz2
+       do j=1,ly2
+       do i=1,lx2
+-         oldcp=((cdif.eq.1.and.old_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          old_cage_p(i,j,k,e).eq.1)
+-         newcp=((cdif.eq.1.and.mask_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          mask_cage_p(i,j,k,e).eq.1)
++c        All GL pressure points remain free, even in A2.
++         oldcp=.false.
++         newcp=.false.
+          if (newcp .and. .not.oldcp) then
+             new_p_l=new_p_l+1
+          elseif (oldcp .and. .not.newcp) then
+@@ -3478,7 +3475,7 @@
+       stage10_target_r_over_a = 1.00000000
+       stage10_target_err_max = 0.0
+       stage10_target_err_mean = 0.0
+-      stage11_p_mode = 0
++      stage11_p_mode = 2
+       stage11_ntheta_p = 8
+       stage11_bins_found = 0
+       stage11_nodes_selected = 0
+@@ -3487,8 +3484,8 @@
+       stage11_target_err_mean = 0.0
+       stage23_active = 1
+       stage23_freeze = 0
+-      stage23_interior_on = core_d_interior_flag()
+-      stage23_lift_on = 1
++      stage23_interior_on = 0
++      stage23_lift_on = 0
+       stage24_active = 1
+       stage24_udyn = 1
+       stage24_pdyn = 1
+@@ -11853,7 +11850,7 @@
+ 
+       integer zbj_e,zbj_i,zbj_j,zbj_k
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (phys_uzawa_dirich_on.eq.0) return
+ 
+       if (stage12_virtual_p_on.eq.1) then
+@@ -13072,14 +13069,14 @@
+      $      'FATAL STAGE24: Stage23 freeze must be zero'
+          call exitt
+       endif
+-      if (stage23_interior_on.ne.core_d_interior_flag()) then
++      if (stage23_interior_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL CORE D: interior flag inconsistent'
+          call exitt
+       endif
+-      if (stage23_lift_on.ne.1) then
++      if (stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+-     $      'FATAL STAGE24: pressure-cage lift inactive'
++     $      'FATAL TD05-2: pressure-cage lift must be off'
+          call exitt
+       endif
+ 
+@@ -13664,8 +13661,8 @@
+          call exitt
+       endif
+       if (stage23_active.ne.1 .or. stage23_freeze.ne.0 .or.
+-     $    stage23_interior_on.ne.core_d_interior_flag() .or.
+-     $    stage23_lift_on.ne.1) then
++     $    stage23_interior_on.ne.0 .or.
++     $    stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL STAGE27: Stage23 pressure base changed'
+          call exitt
+@@ -14334,7 +14331,7 @@
+       save done
+       data done /.false./
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (done) return
+       done=.true.
+ 
+@@ -18498,9 +18495,8 @@
+          do cdj=1,ly2
+          do cdi=1,lx2
+             cdwant=1.0
+-            if (cdcp(cdi,cdj,cdk,cde).eq.1.or.
+-     $         (cdif.eq.1.and.cdip(cdi,cdj,cdk,cde).eq.1))
+-     $           cdwant=0.0
++            if (cdcp(cdi,cdj,cdk,cde).ne.0)
++     $           cdperr=cdperr+1
+             if (cdp(cdi,cdj,cdk,cde).ne.cdwant) cdperr=cdperr+1
+             if (cdkind.eq.0.and.cdip(cdi,cdj,cdk,cde).eq.1
+      $          .and.cdcp(cdi,cdj,cdk,cde).ne.1) then
+--- parent/C/set.usr
++++ C2/set.usr
+@@ -2182,12 +2182,9 @@
+       do k=1,lz2
+       do j=1,ly2
+       do i=1,lx2
+-         oldcp=((cdif.eq.1.and.old_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          old_cage_p(i,j,k,e).eq.1)
+-         newcp=((cdif.eq.1.and.mask_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          mask_cage_p(i,j,k,e).eq.1)
++c        All GL pressure points remain free, even in A2.
++         oldcp=.false.
++         newcp=.false.
+          if (newcp .and. .not.oldcp) then
+             new_p_l=new_p_l+1
+          elseif (oldcp .and. .not.newcp) then
+@@ -3478,7 +3475,7 @@
+       stage10_target_r_over_a = 1.00000000
+       stage10_target_err_max = 0.0
+       stage10_target_err_mean = 0.0
+-      stage11_p_mode = 0
++      stage11_p_mode = 2
+       stage11_ntheta_p = 8
+       stage11_bins_found = 0
+       stage11_nodes_selected = 0
+@@ -3487,8 +3484,8 @@
+       stage11_target_err_mean = 0.0
+       stage23_active = 1
+       stage23_freeze = 0
+-      stage23_interior_on = core_d_interior_flag()
+-      stage23_lift_on = 1
++      stage23_interior_on = 0
++      stage23_lift_on = 0
+       stage24_active = 1
+       stage24_udyn = 1
+       stage24_pdyn = 1
+@@ -11853,7 +11850,7 @@
+ 
+       integer zbj_e,zbj_i,zbj_j,zbj_k
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (phys_uzawa_dirich_on.eq.0) return
+ 
+       if (stage12_virtual_p_on.eq.1) then
+@@ -13072,14 +13069,14 @@
+      $      'FATAL STAGE24: Stage23 freeze must be zero'
+          call exitt
+       endif
+-      if (stage23_interior_on.ne.core_d_interior_flag()) then
++      if (stage23_interior_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL CORE D: interior flag inconsistent'
+          call exitt
+       endif
+-      if (stage23_lift_on.ne.1) then
++      if (stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+-     $      'FATAL STAGE24: pressure-cage lift inactive'
++     $      'FATAL TD05-2: pressure-cage lift must be off'
+          call exitt
+       endif
+ 
+@@ -13664,8 +13661,8 @@
+          call exitt
+       endif
+       if (stage23_active.ne.1 .or. stage23_freeze.ne.0 .or.
+-     $    stage23_interior_on.ne.core_d_interior_flag() .or.
+-     $    stage23_lift_on.ne.1) then
++     $    stage23_interior_on.ne.0 .or.
++     $    stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL STAGE27: Stage23 pressure base changed'
+          call exitt
+@@ -14334,7 +14331,7 @@
+       save done
+       data done /.false./
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (done) return
+       done=.true.
+ 
+@@ -18498,9 +18495,8 @@
+          do cdj=1,ly2
+          do cdi=1,lx2
+             cdwant=1.0
+-            if (cdcp(cdi,cdj,cdk,cde).eq.1.or.
+-     $         (cdif.eq.1.and.cdip(cdi,cdj,cdk,cde).eq.1))
+-     $           cdwant=0.0
++            if (cdcp(cdi,cdj,cdk,cde).ne.0)
++     $           cdperr=cdperr+1
+             if (cdp(cdi,cdj,cdk,cde).ne.cdwant) cdperr=cdperr+1
+             if (cdkind.eq.0.and.cdip(cdi,cdj,cdk,cde).eq.1
+      $          .and.cdcp(cdi,cdj,cdk,cde).ne.1) then
+--- parent/D/set.usr
++++ D2/set.usr
+@@ -2182,12 +2182,9 @@
+       do k=1,lz2
+       do j=1,ly2
+       do i=1,lx2
+-         oldcp=((cdif.eq.1.and.old_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          old_cage_p(i,j,k,e).eq.1)
+-         newcp=((cdif.eq.1.and.mask_inside_p(i,j,k,e).eq.1)
+-     $          .or.
+-     $          mask_cage_p(i,j,k,e).eq.1)
++c        All GL pressure points remain free, even in A2.
++         oldcp=.false.
++         newcp=.false.
+          if (newcp .and. .not.oldcp) then
+             new_p_l=new_p_l+1
+          elseif (oldcp .and. .not.newcp) then
+@@ -3478,7 +3475,7 @@
+       stage10_target_r_over_a = 1.00000000
+       stage10_target_err_max = 0.0
+       stage10_target_err_mean = 0.0
+-      stage11_p_mode = 0
++      stage11_p_mode = 2
+       stage11_ntheta_p = 8
+       stage11_bins_found = 0
+       stage11_nodes_selected = 0
+@@ -3487,8 +3484,8 @@
+       stage11_target_err_mean = 0.0
+       stage23_active = 1
+       stage23_freeze = 0
+-      stage23_interior_on = core_d_interior_flag()
+-      stage23_lift_on = 1
++      stage23_interior_on = 0
++      stage23_lift_on = 0
+       stage24_active = 1
+       stage24_udyn = 1
+       stage24_pdyn = 1
+@@ -11853,7 +11850,7 @@
+ 
+       integer zbj_e,zbj_i,zbj_j,zbj_k
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (phys_uzawa_dirich_on.eq.0) return
+ 
+       if (stage12_virtual_p_on.eq.1) then
+@@ -13072,14 +13069,14 @@
+      $      'FATAL STAGE24: Stage23 freeze must be zero'
+          call exitt
+       endif
+-      if (stage23_interior_on.ne.core_d_interior_flag()) then
++      if (stage23_interior_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL CORE D: interior flag inconsistent'
+          call exitt
+       endif
+-      if (stage23_lift_on.ne.1) then
++      if (stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+-     $      'FATAL STAGE24: pressure-cage lift inactive'
++     $      'FATAL TD05-2: pressure-cage lift must be off'
+          call exitt
+       endif
+ 
+@@ -13664,8 +13661,8 @@
+          call exitt
+       endif
+       if (stage23_active.ne.1 .or. stage23_freeze.ne.0 .or.
+-     $    stage23_interior_on.ne.core_d_interior_flag() .or.
+-     $    stage23_lift_on.ne.1) then
++     $    stage23_interior_on.ne.0 .or.
++     $    stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL STAGE27: Stage23 pressure base changed'
+          call exitt
+@@ -14334,7 +14331,7 @@
+       save done
+       data done /.false./
+ 
+-      cdif=core_d_interior_flag()
++      cdif=0
+       if (done) return
+       done=.true.
+ 
+@@ -18498,9 +18495,8 @@
+          do cdj=1,ly2
+          do cdi=1,lx2
+             cdwant=1.0
+-            if (cdcp(cdi,cdj,cdk,cde).eq.1.or.
+-     $         (cdif.eq.1.and.cdip(cdi,cdj,cdk,cde).eq.1))
+-     $           cdwant=0.0
++            if (cdcp(cdi,cdj,cdk,cde).ne.0)
++     $           cdperr=cdperr+1
+             if (cdp(cdi,cdj,cdk,cde).ne.cdwant) cdperr=cdperr+1
+             if (cdkind.eq.0.and.cdip(cdi,cdj,cdk,cde).eq.1
+      $          .and.cdcp(cdi,cdj,cdk,cde).ne.1) then
+--- parent/core/induct.f
++++ ACTIVE_CORE_BK/core/induct.f
+@@ -263,7 +263,9 @@
+       call stage23_operator_audit(h1,h2,h2inv,intype)
+       call stage23_pressure_rhs_lift(dp,h1,h2,h2inv,
+      $ intype)
++      call td05_full_p_audit(dp,h1,h2,h2inv,intype,0)
+                     call esolver  (dp,h1,h2,h2inv,intype)
++      call td05_full_p_audit(dp,h1,h2,h2inv,intype,1)
+       if (phys_mode.ge.5) call stage23_pressure_restore(dp)
+                     call cmult(dp,scaledi,ntot2)
+       if (ifprjp)   call gensolnp (dp,h1,h2,h2inv,pset(1,i),nprv(i))
+@@ -1170,8 +1172,9 @@
+       integer mask_cage_p(lx2,ly2,lz2,lelv)
+       common /physalis_masks_p/ mask_inside_p,mask_cage_p
+       integer i,j,k,e
+-      cdif=core_d_interior_flag()
+-      if (istep.gt.100) return
++      cdif=0
++      if (istep.gt.100.and.mod(istep,1000).ne.0.and.
++     $    lastep.ne.1) return
+       call opdiv(d,u,v,w)
+       ss=0.0
+       sp=0.0
+@@ -1199,3 +1202,61 @@
+      $ 'S1DIV',tag,istep,ss,sp,sf
+       return
+       end
++
++
++c-----------------------------------------------------------------------
++      subroutine td05_full_p_audit(qp,ha,hb,hbi,ity,iph)
++      use, intrinsic :: ieee_arithmetic
++      include 'SIZE'
++      include 'TOTAL'
++      integer ity,iph,nn,ii,igo,tdbad
++      real qp(lx2,ly2,lz2,lelv)
++      real ha(lx1,ly1,lz1,lelv),hb(lx1,ly1,lz1,lelv)
++      real hbi(lx1,ly1,lz1,lelv)
++      real tdrhs(lx2*ly2*lz2*lelv)
++      real tdax(lx2*ly2*lz2*lelv)
++      real tdn,tdr,tdrel,tdmax,tdsol
++      real tdphibc(lx2,ly2,lz2,lelv)
++      integer tddirich,tdpending
++      common /phys_cage_phi_bc/ tdphibc,tddirich
++      common /phys_cage_lift_state/ tdpending
++      save tdrhs,tdax
++      if (ity.ne.1.or.tddirich.ne.0.or.tdpending.ne.0) then
++         if (nid.eq.0) write(6,*) 'TD05 forbidden P restriction'
++         call exitt
++      endif
++      if (istep.gt.10.and.mod(istep,1000).ne.0.and.
++     $    lastep.ne.1) return
++      nn=lx2*ly2*lz2*nelv
++      if (iph.eq.0) then
++         call copy(tdrhs,qp,nn)
++         return
++      endif
++      call cdabdtp(tdax,qp,ha,hb,hbi,ity)
++      call add2s2(tdax,tdrhs,-1.0,nn)
++      tdn=sqrt(max(0.0,glsc3(tdrhs,tdrhs,bm2inv,nn)/volvm2))
++      tdr=sqrt(max(0.0,glsc3(tdax,tdax,bm2inv,nn)/volvm2))
++      tdrel=tdr/max(tdn,1.0e-30)
++      tdmax=0.0
++      tdsol=sqrt(max(0.0,glsc2(qp,qp,nn)))
++      igo=0
++      if (ifvcor) igo=1
++      tdbad=0
++      do ii=1,nn
++         if (.not.ieee_is_finite(tdax(ii))) tdbad=1
++         tdmax=max(tdmax,abs(tdax(ii)))
++      enddo
++      tdbad=iglsum(tdbad,1)
++      if (tdbad.ne.0) call exitt
++      tdmax=glmax(tdmax,1)
++      if (.not.ieee_is_finite(tdr).or.
++     $    .not.ieee_is_finite(tdsol)) call exitt
++      if (nid.eq.0) then
++         open(97,file='td05_full_pressure_schur.dat',
++     $        status='unknown',position='append')
++         write(97,'(I10,I3,6(1X,ES23.15))')
++     $       istep,igo,time,tdn,tdr,tdrel,tdmax,tdsol
++         close(97)
++      endif
++      return
++      end
+--- parent/core/a04_upcage_hooks.f
++++ ACTIVE_CORE_BK/core/a04_upcage_hooks.f
+@@ -23,13 +23,18 @@
+       bad=0
+       warn=0
+       if (core_d_case_id().eq.3) us=0
+-      if (ldim.ne.2.or.ncu.le.0.or.ncp.le.0) bad=1
++c     Pressure cage intentionally absent (all GL rows retained).
++      ps=0
++      pl=0
++      pc=0
++      if (ldim.ne.2.or.ncu.le.0.or.ncp.ne.0) bad=1
+       if (.not.ieee_is_finite(umin).or.
+      $    .not.ieee_is_finite(umax).or.
+      $    .not.ieee_is_finite(pminr).or.
+      $    .not.ieee_is_finite(pmaxr)) bad=1
+ c     Fail rather than substitute a rigid value at the singular center.
+-      if (umin.le.1.e-10.or.pminr.le.1.e-10) bad=1
++      if (umin.le.1.e-10) bad=1
++      if (pminr.ne.0.0.or.pmaxr.ne.0.0) bad=1
+       if (us.eq.1.and.umin.lt.1.-1.e-10) bad=1
+       if (us.eq.-1.and.umax.gt.1.+1.e-10) bad=1
+       if (ps.eq.1.and.pminr.lt.1.-1.e-10) bad=1
+@@ -178,9 +183,10 @@
+       a4np=iglsum(a4np,1)
+       a4ps=glsum(a4ps,1)
+       a4pwgt=glsum(a4pwgt,1)
+-      if (a4ni+a4no.le.0.or.a4np.le.0.or.a4pwgt.le.0.0)
++      if (a4ni+a4no.le.0.or.a4np.ne.0.or.a4pwgt.ne.0.0)
+      $ call exitt
+-      a4pm=a4ps/a4pwgt
++c     P metrics are not applicable; keep zero sentinels in old format.
++      a4pm=0.0
+       do a4e=1,nelv
+       do a4k=1,lz2
+       do a4j=1,ly2
+@@ -193,7 +199,7 @@
+       enddo
+       enddo
+       a4psq=glsum(a4psq,1)
+-      a4prms=sqrt(max(0.0,a4psq/a4pwgt))
++      a4prms=0.0
+       a4g(1)=glmax(a4it,1)
+       a4g(2)=glmax(a4ot,1)
+       a4g(3)=glmax(a4pt,1)
+
+# ===== r1 (2026-12-20): A2 interior-pressure fix =====
+--- v1/A2/set.usr
++++ r1/A2/set.usr
+@@ -2182,9 +2182,8 @@
+       do k=1,lz2
+       do j=1,ly2
+       do i=1,lx2
+-c        All GL pressure points remain free, even in A2.
+-         oldcp=.false.
+-         newcp=.false.
++         oldcp=(cdif.eq.1.and.old_inside_p(i,j,k,e).eq.1)
++         newcp=(cdif.eq.1.and.mask_inside_p(i,j,k,e).eq.1)
+          if (newcp .and. .not.oldcp) then
+             new_p_l=new_p_l+1
+          elseif (oldcp .and. .not.newcp) then
+@@ -3484,7 +3483,7 @@
+       stage11_target_err_mean = 0.0
+       stage23_active = 1
+       stage23_freeze = 0
+-      stage23_interior_on = 0
++      stage23_interior_on = core_d_interior_flag()
+       stage23_lift_on = 0
+       stage24_active = 1
+       stage24_udyn = 1
+@@ -11850,7 +11849,7 @@
+ 
+       integer zbj_e,zbj_i,zbj_j,zbj_k
+ 
+-      cdif=0
++      cdif=core_d_interior_flag()
+       if (phys_uzawa_dirich_on.eq.0) return
+ 
+       if (stage12_virtual_p_on.eq.1) then
+@@ -13069,7 +13068,7 @@
+      $      'FATAL STAGE24: Stage23 freeze must be zero'
+          call exitt
+       endif
+-      if (stage23_interior_on.ne.0) then
++      if (stage23_interior_on.ne.core_d_interior_flag()) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL CORE D: interior flag inconsistent'
+          call exitt
+@@ -13661,7 +13660,7 @@
+          call exitt
+       endif
+       if (stage23_active.ne.1 .or. stage23_freeze.ne.0 .or.
+-     $    stage23_interior_on.ne.0 .or.
++     $    stage23_interior_on.ne.core_d_interior_flag() .or.
+      $    stage23_lift_on.ne.0) then
+          if (nid.eq.0) write(6,*)
+      $      'FATAL STAGE27: Stage23 pressure base changed'
+@@ -14331,7 +14330,7 @@
+       save done
+       data done /.false./
+ 
+-      cdif=0
++      cdif=core_d_interior_flag()
+       if (done) return
+       done=.true.
+ 
+@@ -18497,6 +18496,8 @@
+             cdwant=1.0
+             if (cdcp(cdi,cdj,cdk,cde).ne.0)
+      $           cdperr=cdperr+1
++            if (cdif.eq.1.and.cdip(cdi,cdj,cdk,cde).eq.1)
++     $           cdwant=0.0
+             if (cdp(cdi,cdj,cdk,cde).ne.cdwant) cdperr=cdperr+1
+             if (cdkind.eq.0.and.cdip(cdi,cdj,cdk,cde).eq.1
+      $          .and.cdcp(cdi,cdj,cdk,cde).ne.1) then
+--- v1/core/induct.f
++++ r1/core/induct.f
+@@ -1210,6 +1210,7 @@
+       include 'SIZE'
+       include 'TOTAL'
+       integer ity,iph,nn,ii,igo,tdbad
++      integer core_d_interior_flag
+       real qp(lx2,ly2,lz2,lelv)
+       real ha(lx1,ly1,lz1,lelv),hb(lx1,ly1,lz1,lelv)
+       real hbi(lx1,ly1,lz1,lelv)
+@@ -1221,7 +1222,14 @@
+       common /phys_cage_phi_bc/ tdphibc,tddirich
+       common /phys_cage_lift_state/ tdpending
+       save tdrhs,tdax
+-      if (ity.ne.1.or.tddirich.ne.0.or.tdpending.ne.0) then
++      if (ity.ne.1) then
++         if (nid.eq.0) write(6,*) 'TD05 forbidden P restriction'
++         call exitt
++      endif
++c     r1: only case A2 (rigid interior velocity) may remove the interior
++c     pressure rows; no case may have a pressure cage or lift.
++      if ((tddirich.ne.0.or.tdpending.ne.0).and.
++     $    core_d_interior_flag().ne.1) then
+          if (nid.eq.0) write(6,*) 'TD05 forbidden P restriction'
+          call exitt
+       endif
+@@ -1234,6 +1242,8 @@
+       endif
+       call cdabdtp(tdax,qp,ha,hb,hbi,ity)
+       call add2s2(tdax,tdrhs,-1.0,nn)
++c     r1: residual only on retained pressure rows (no-op unless A2)
++      call stage23_pressure_project(tdax)
+       tdn=sqrt(max(0.0,glsc3(tdrhs,tdrhs,bm2inv,nn)/volvm2))
+       tdr=sqrt(max(0.0,glsc3(tdax,tdax,bm2inv,nn)/volvm2))
+       tdrel=tdr/max(tdn,1.0e-30)
+--- v1/verify_run.py
++++ r1/verify_run.py
+@@ -49,7 +49,11 @@
+     assert ul==int(m['u_topology'][-1]) and pl==0 and uc==int('_C' in m['u_topology']) and pc==0,g
+     assert 1e-10<g[9]<=g[10] and g[11]==g[12]==0 and abs(g[13]-m['q_over_a'])<1e-10,g
+     op=rows(c/'stage23_operator_audit.dat')[-1]
+-    assert len(op)==9 and int(op[1])==ne*(n-2)**2 and op[2]==op[3]==0,op
++    assert len(op)==9 and op[2]==0,op
++    if m['pressure_interior_free']:
++        assert int(op[1])==ne*(n-2)**2 and op[3]==0,op
++    else:
++        assert int(op[1])+int(op[3])==ne*(n-2)**2 and op[3]==op[0]==pfix>0,op
+     schur=rows(c/'td05_full_pressure_schur.dat')
+     assert schur and all(len(x)==8 and all(map(math.isfinite,x)) for x in schur),schur[-3:]
+     assert any(int(x[0])==1 for x in schur) and any(int(x[0])==steps for x in schur)
