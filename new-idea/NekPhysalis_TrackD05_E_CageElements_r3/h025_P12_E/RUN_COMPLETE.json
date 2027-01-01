@@ -1,0 +1,106 @@
+{
+  "status": "FULL_TIME_OUTPUT_COMPLETE_NOT_ACCURACY_VALIDATED",
+  "case": "h025_P12_E",
+  "native_momentum_file": "native_momentum.csv",
+  "interior_free": true,
+  "helm_mask_audit": [
+    2550.0,
+    0.0,
+    1596.0,
+    1862.0,
+    0.0
+  ],
+  "projector_audit": [
+    1936.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fields": [
+    {
+      "file": "set0.f00001",
+      "step": 320000,
+      "time": 0.2000000000008,
+      "bytes": 21644936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00002",
+      "step": 640000,
+      "time": 0.3999999999954,
+      "bytes": 21644936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00003",
+      "step": 960000,
+      "time": 0.5999999999879,
+      "bytes": 21644936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00004",
+      "step": 1280000,
+      "time": 0.7999999999803,
+      "bytes": 21644936,
+      "code": "XUP"
+    },
+    {
+      "file": "set0.f00005",
+      "step": 1600000,
+      "time": 0.9999999999727,
+      "bytes": 21644936,
+      "code": "XUP"
+    }
+  ],
+  "adjacent_fields": [
+    {
+      "file": "dtaset0.f00001",
+      "step": 1599998,
+      "time": 0.9999987499727,
+      "bytes": 21644936,
+      "code": "XUP"
+    },
+    {
+      "file": "dtaset0.f00002",
+      "step": 1599999,
+      "time": 0.9999993749727,
+      "bytes": 21644936,
+      "code": "XUP"
+    }
+  ],
+  "geometry": {
+    "mode": 1008,
+    "u_copies": 3458,
+    "p_copies": 2178,
+    "u_min": 0.7071067811865476,
+    "u_max": 1.274754878398196,
+    "p_min": 0.7109554470516624,
+    "p_max": 1.271596575018535,
+    "q": 1.279963211731529,
+    "sampling_overlap_warning": false
+  },
+  "max_pre_Uin_target_error": 0.0,
+  "max_pre_Uout_target_error": 0.0,
+  "max_pre_P_target_error": 0.0,
+  "max_post_Uin_mismatch": 0.0,
+  "max_post_Uout_mismatch": 0.0,
+  "max_post_P_gaugefree_RMS": 5.137868575602889e-17,
+  "final_post_audit": [
+    1600000.0,
+    1.0,
+    0.9999999999727153,
+    1596.0,
+    1862.0,
+    2178.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.538430526060819e-17,
+    0.0112681230186922,
+    6.448574355912565,
+    1.013554178187262
+  ]
+}
