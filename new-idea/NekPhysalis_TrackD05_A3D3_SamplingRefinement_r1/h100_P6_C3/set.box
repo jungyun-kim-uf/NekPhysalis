@@ -1,0 +1,9 @@
+-2
+1
+# Global-uniform axisymmetric carrier mesh
+# Domain: z/a=[-10,10], r/a=[0,10]
+Box
+-20 -10
+-10.0 10.0 1.0
+0.0 10.0 1.0
+v  ,O  ,A  ,v

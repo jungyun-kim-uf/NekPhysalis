@@ -1,0 +1,9 @@
+NEK_SOURCE_ROOT=/blue/bala1s/jungyun.kim/Nek5000_physalis_2d/run/2d-pnpn2-a04/NekPhysalis_TrackD05_A3D3_SamplingRefinement_r1/h100_P6_D3/.nek_uniformmesh
+FC=mpifort -mcmodel=large
+FFLAGS=-fallow-argument-mismatch -std=legacy -w
+FCPP=-cpp
+FR8=-fdefault-real-8 -fdefault-double-8
+FF77=-w -std=legacy
+CC=mpicc
+CFLAGS=
+PPLIST= MPI UNDERSCORE TIMER
