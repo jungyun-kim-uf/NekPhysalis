@@ -1,0 +1,8 @@
+case,P,dt,q_over_a,ranks,u_topology,p_topology,mode,interior_free,dual_velocity_cage,variation,domain,h_over_a,pressure_cage,Nx,Nr,status,available_times,rejected
+h050_P6_E,6,1e-06,1.601972163417523,32,CageElements,CageElements,1008,True,True,E,small,0.5,True,40,20,STARTED_OR_FAILED,0.050465,
+h025_P6_E,6,2e-06,1.2851715450648629,32,CageElements,CageElements,1008,True,True,E,small,0.25,True,80,40,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+h0125_P6_E,6,3.125e-06,1.1576513904949441,32,CageElements,CageElements,1008,True,True,E,small,0.125,True,160,80,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+h025_P3_E,3,8e-06,1.2955882117315294,32,CageElements,CageElements,1008,True,True,E,small,0.25,True,80,40,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+h025_P9_E,9,1e-06,1.2816993228426405,32,CageElements,CageElements,1008,True,True,E,small,0.25,True,80,40,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+h025_P12_E,12,6.25e-07,1.2799632117315294,64,CageElements,CageElements,1008,True,True,E,small,0.25,True,80,40,OUTPUT_COMPLETE,"0.2,0.4,0.6,0.8,1.0",
+h025_P15_E,15,4e-07,1.2789215450648628,64,CageElements,CageElements,1008,True,True,E,small,0.25,True,80,40,NOT_STARTED,,

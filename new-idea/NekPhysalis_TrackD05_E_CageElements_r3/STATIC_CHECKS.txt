@@ -1,0 +1,19 @@
+h050_P6_E cage=10 inner=2 q/a=1.601972163, surrogate constant-null defect=5.981e-16, rank=49/50
+h025_P6_E cage=18 inner=16 q/a=1.285171545, surrogate constant-null defect=4.744e-16, rank=399/400
+h0125_P6_E cage=34 inner=82 q/a=1.157651390, surrogate constant-null defect=4.388e-16, rank=None/2050
+h025_P3_E cage=18 inner=16 q/a=1.295588212, surrogate constant-null defect=1.027e-16, rank=63/64
+h025_P9_E cage=18 inner=16 q/a=1.281699323, surrogate constant-null defect=1.763e-15, rank=None/1024
+h025_P12_E cage=18 inner=16 q/a=1.279963212, surrogate constant-null defect=5.885e-15, rank=None/1936
+h025_P15_E cage=18 inner=16 q/a=1.278921545, surrogate constant-null defect=6.828e-15, rank=None/3136
+PASS: geometry, masks, surrogate null and compatibility, GL integration identities, manifest, deck and launch checks.
+LIMITATION: no Fortran compiler, no native Nek5000 build/run. Rank check restricted to small surrogate systems; actual flow accuracy not validated.
+PASS: unchanged SIZE, mesh, par, STAGE12, mesh/build scripts; only three core files changed: gmres.f,navier0.f,a04_upcage_hooks.f; native masked operator and correction untouched.
+
+R3 STATIC VERIFICATION (2026-12-23):
+PASS: every r2 core/input/MPI script byte-identical; set.usr differs only in diagnostics.
+PASS: manufactured assembly/mass-inverse and free-vs-unmasked norm arithmetic (not native execution).
+PASS: shell syntax; Python syntax tested separately.
+PASS: seven-case test_static.py (geometry, surrogate null/rank, quadrature, hash, dry-run).
+PASS: Python syntax and synthetic regional plots for h and P.
+PASS: --max-p 9 dry-run selects five cases, all 32 ranks / 72 hours.
+NOT TESTED: Fortran compilation, MPI execution, actual native residual values, steady state, walltime and stability.
