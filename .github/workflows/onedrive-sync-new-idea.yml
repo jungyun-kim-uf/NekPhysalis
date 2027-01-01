@@ -1,0 +1,390 @@
+name: OneDrive Sync - New Idea
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to GitHub (false = preview only)'
+        type: boolean
+        default: false
+      max_batches:
+        description: 'Maximum batches (1 = smoke test; 0 = all pending)'
+        type: number
+        default: 1
+  schedule:
+    - cron: '17 5,11,17,23 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nekphysalis-onedrive-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Enable scheduled publication only after testing, by setting
+    # the repository variable NEKPHYSALIS_NEW_IDEA_AUTO to true.
+    if: >-
+      github.repository == 'jungyun-kim-uf/NekPhysalis' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       vars.NEKPHYSALIS_NEW_IDEA_AUTO == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+
+    steps:
+      - name: Install tools
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y rclone git-lfs
+          git --version
+          git lfs version
+          rclone version
+          df -h
+
+      - name: Sync new-idea in resumable batches
+        shell: bash
+        env:
+          RCLONE_SECRET: ${{ secrets.RCLONE_CONFIG }}
+          GH_TOKEN: ${{ github.token }}
+          SYNC_PUBLISH: ${{ inputs.publish }}
+          SYNC_MAX_BATCHES: ${{ inputs.max_batches }}
+          SYNC_REMOTE: ufonedrive:GitHub/NekPhysalis/new-idea
+          SYNC_REPO_URL: https://github.com/jungyun-kim-uf/NekPhysalis.git
+          SYNC_TIME_LIMIT_SECONDS: '16200'
+          GIT_LFS_SKIP_SMUDGE: '1'
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_SECRET"
+          export SYNC_WORK_DIR="$(mktemp -d "$RUNNER_TEMP/new-idea.XXXXXX")"
+          trap 'rm -rf -- "$SYNC_WORK_DIR"' EXIT
+          export RCLONE_CONFIG="$SYNC_WORK_DIR/rclone.conf"
+          printf '%s\n' "$RCLONE_SECRET" > "$RCLONE_CONFIG"
+          unset RCLONE_SECRET
+          # Credentials never appear in repository URLs or the manifest.
+          export GIT_ASKPASS="$SYNC_WORK_DIR/git-askpass"
+          cat > "$GIT_ASKPASS" <<'ASKPASS'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          ASKPASS
+          chmod 700 "$GIT_ASKPASS"
+
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            export SYNC_PUBLISH=true SYNC_MAX_BATCHES=0
+          fi
+          # Preview and smoke-test defaults are safe even if inputs are absent.
+          export SYNC_PUBLISH="${SYNC_PUBLISH:-false}"
+          export SYNC_MAX_BATCHES="${SYNC_MAX_BATCHES:-1}"
+
+          python3 -u - <<'PYTHON'
+          import json, os, sys, time, subprocess, shutil, tempfile, hashlib, fnmatch
+          from pathlib import Path, PurePosixPath
+
+          REMOTE = os.environ['SYNC_REMOTE']
+          URL = os.environ['SYNC_REPO_URL']
+          WORK = Path(os.environ['SYNC_WORK_DIR']).resolve()
+          PUBLISH = os.environ.get('SYNC_PUBLISH', 'false').lower() == 'true'
+          MAX_BATCHES = int(os.environ.get('SYNC_MAX_BATCHES', '0'))
+          if MAX_BATCHES < 0:
+              raise ValueError('max_batches must be nonnegative')
+          DEADLINE = time.monotonic() + int(os.environ.get('SYNC_TIME_LIMIT_SECONDS', '16200'))
+          MIB = 1024**2
+          BATCH_BYTES = 500 * MIB
+          BATCH_FILES = 500
+          MAX_GIT = 100 * MIB
+          MAX_LFS = 2_000_000_000  # conservative 2 GB per-object ceiling
+          STATE = '.github/onedrive-sync/new-idea-state.json'
+          ATTR = 'new-idea/.gitattributes'
+          RULE = b'slurm_*.log filter=lfs diff=lfs merge=lfs -text'
+          EXCLUDE = ['**/obj/**', '**/.nek_uniformmesh/**', '**/*.out', '**/*.swp',
+                     '**/*.o', '**/*.a', '**/*.mod', '**/nek5000', '**/.git/**',
+                     '**/.github/**', '**/.gitattributes', '**/.lfsconfig', '**/.gitmodules']
+          FILTERS = [a for pattern in EXCLUDE for a in ('--exclude', pattern)]
+          RCLONE_OPTS = ['--tpslimit', '4', '--tpslimit-burst', '4', '--retries', '5',
+                         '--low-level-retries', '10', '--retries-sleep', '30s']
+
+
+          def run(args, cwd=None, data=None, capture=False, stdin=None):
+              return subprocess.run(args, cwd=cwd, input=data, stdin=stdin,
+                                    stdout=subprocess.PIPE if capture else None,
+                                    check=True).stdout
+
+
+          def git(repo, *args, data=None, capture=True, stdin=None):
+              return run(['git', '-c', 'gc.auto=0', *args], cwd=repo, data=data,
+                         capture=capture, stdin=stdin)
+
+
+          def clone(repo):
+              run(['git', 'clone', '--quiet', '--depth=1', '--filter=blob:none',
+                   '--single-branch', '--no-tags', '--no-checkout', '--branch', 'main',
+                   URL, str(repo)])
+              git(repo, 'config', 'user.name', 'github-actions[bot]')
+              git(repo, 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+              git(repo, 'config', 'lfs.concurrenttransfers', '2')
+              if URL.startswith('https://github.com/'):
+                  git(repo, 'config', 'lfs.url', URL + '/info/lfs')
+                  git(repo, 'config', 'lfs.pushurl', URL + '/info/lfs')
+              git(repo, 'config', 'pack.window', '0')
+              git(repo, 'config', 'pack.depth', '0')
+              git(repo, 'read-tree', 'HEAD')
+
+
+          def tree(repo):
+              result = {}
+              for record in git(repo, 'ls-tree', '-r', '-z', 'HEAD').split(b'\0'):
+                  if record:
+                      meta, name = record.split(b'\t', 1)
+                      mode, typ, oid = meta.decode().split()
+                      result[name.decode('utf-8')] = (mode, typ, oid)
+              return result
+
+
+          def read_state(repo, existing):
+              if STATE not in existing:
+                  return {}
+              if existing[STATE][0] != '100644':
+                  raise RuntimeError('Unexpected manifest mode')
+              obj = json.loads(git(repo, 'show', 'HEAD:' + STATE))
+              if obj.get('version') != 1 or not isinstance(obj.get('files'), dict):
+                  raise RuntimeError('Invalid sync manifest')
+              return obj['files']
+
+
+          def validated_path(s):
+              parts = s.split('/')
+              if (not s or s.startswith('/') or any(x in ('', '.', '..') for x in parts)
+                      or any(c in s for c in '\r\n\x00\\')
+                      or any(x.casefold() in ('.git', '.github') for x in parts)):
+                  raise RuntimeError('Unsafe or unsupported source path: ' + repr(s))
+              return s
+
+
+          def eligible(s):
+              parts = s.split('/')
+              base = parts[-1].casefold()
+              return not (any(p.casefold() in ('obj', '.nek_uniformmesh', '.git', '.github')
+                              for p in parts[:-1]) or
+                          base in ('nek5000', '.gitattributes', '.lfsconfig', '.gitmodules') or
+                          base.endswith(('.out', '.swp', '.o', '.a', '.mod')))
+
+
+          def slurm(path):
+              return fnmatch.fnmatchcase(PurePosixPath(path).name, 'slurm_*.log')
+
+
+          def fingerprint(item):
+              hashes = item.get('Hashes') or {}
+              quickxor = next((v for k, v in hashes.items()
+                               if k.lower().replace('-', '') in ('quickxor', 'quickxorhash')), '') or ''
+              return [int(item['Size']), quickxor.lower(), item.get('ModTime', '')]
+
+
+          def needs_sync(item, state, current):
+              path = item['Path']; target = 'new-idea/' + path
+              old = state.get(path, {})
+              fp = fingerprint(item)
+              # Without a remote hash, do not trust a cached size/time alone.
+              return not (fp[1] and old.get('fingerprint') == fp and
+                          target in current and old.get('blob') == current[target][2])
+    
+
+          def remote_listing():
+              raw = run(['rclone', 'lsjson', REMOTE, '--recursive', '--files-only',
+                         '--hash-type', 'quickxor', '--no-mimetype', *FILTERS,
+                         *RCLONE_OPTS], capture=True)
+              result = []
+              seen = set()
+              for item in json.loads(raw):
+                  path = item['Path']
+                  if not eligible(path):
+                      continue
+                  validated_path(path)
+                  if path.casefold() in seen:
+                      raise RuntimeError('Case-insensitive path collision: ' + path)
+                  seen.add(path.casefold())
+                  size = int(item['Size'])
+                  if size < 0 or size > (MAX_LFS if slurm(path) else MAX_GIT):
+                      raise RuntimeError('File exceeds configured size limit: ' + path)
+                  result.append(item)
+              if not result:
+                  raise RuntimeError('No eligible source files; refusing to publish')
+              return sorted(result, key=lambda x: x['Path'])
+
+
+          def batches(items):
+              batch, nbytes = [], 0
+              for item in items:
+                  size = int(item['Size'])
+                  if batch and (len(batch) >= BATCH_FILES or nbytes + size > BATCH_BYTES):
+                      yield batch
+                      batch, nbytes = [], 0
+                  batch.append(item); nbytes += size
+              if batch:
+                  yield batch
+
+
+          def blob(repo, data):
+              return git(repo, 'hash-object', '-w', '--stdin', data=data).decode().strip()
+
+
+          def index_entries(repo, records):
+              raw = b''.join(f'{mode} {oid}\t{path}'.encode('utf-8') + b'\0'
+                             for mode, oid, path in records)
+              git(repo, 'update-index', '-z', '--index-info', data=raw)
+
+
+          def attributes(repo, current):
+              data = b''
+              if ATTR in current:
+                  if current[ATTR][0] != '100644':
+                      raise RuntimeError('Unexpected attributes file mode')
+                  data = git(repo, 'show', 'HEAD:' + ATTR)
+              if RULE not in data.splitlines():
+                  data = data.rstrip(b'\n') + (b'\n' if data else b'') + RULE + b'\n'
+              index_entries(repo, [('100644', blob(repo, data), ATTR)])
+
+
+          def filters(repo, paths):
+              data = b''.join(p.encode() + b'\0' for p in paths)
+              fields = git(repo, 'check-attr', '--cached', '-z', '--stdin', 'filter', data=data).split(b'\0')
+              if fields[-1] != b'' or len(fields[:-1]) != 3 * len(paths):
+                  raise RuntimeError('Invalid git check-attr output')
+              return {fields[i].decode(): fields[i+2].decode() for i in range(0, len(fields)-1, 3)}
+
+
+          def sha256_file(path):
+              h = hashlib.sha256()
+              with path.open('rb') as f:
+                  for block in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(block)
+              return h.hexdigest()
+
+
+          def lfs_blob(repo, src, dest):
+              # Git LFS intentionally represents an empty file as an empty Git blob.
+              if src.stat().st_size == 0:
+                  return blob(repo, b''), None
+              oid = sha256_file(src)
+              expected = (f'version https://git-lfs.github.com/spec/v1\n'
+                          f'oid sha256:{oid}\nsize {src.stat().st_size}\n').encode()
+              with src.open('rb') as f:
+                  pointer = git(repo, 'lfs', 'clean', dest, stdin=f)
+              if pointer != expected:
+                  raise RuntimeError('Unexpected LFS pointer: ' + dest)
+              return blob(repo, pointer), oid
+
+
+          def process(batch, number):
+              with tempfile.TemporaryDirectory(prefix='batch-', dir=WORK) as tmp:
+                  root = Path(tmp)
+                  repo = root / 'repo'; stage = root / 'download'; stage.mkdir()
+                  clone(repo)
+                  current = tree(repo); state = read_state(repo, current)
+                  batch = [x for x in batch if needs_sync(x, state, current)]
+                  if not batch:
+                      return 0
+                  nbytes = sum(int(x['Size']) for x in batch)
+                  # Reserve space for staging, Git/LFS objects, packing and runner logs.
+                  if shutil.disk_usage(root).free < 3 * nbytes + 2 * 1024**3:
+                      raise RuntimeError('Insufficient runner disk space before batch')
+                  print(f'Batch {number}: {len(batch)} files, {nbytes/MIB:.1f} MiB', flush=True)
+                  listing = root / 'files.txt'
+                  listing.write_text(''.join(x['Path']+'\n' for x in batch), encoding='utf-8')
+                  run(['rclone', 'copy', REMOTE, str(stage), '--files-from-raw', str(listing),
+                       '--no-traverse', '--transfers', '2', '--checkers', '4',
+                       '--stats', '1m', *RCLONE_OPTS])
+                  local_items = json.loads(run(['rclone', 'lsjson', str(stage), '--recursive',
+                                                '--files-only', '--hash-type', 'quickxor',
+                                                '--no-mimetype'], capture=True))
+                  actual = {x['Path']: fingerprint(x) for x in local_items}
+                  if set(actual) != {x['Path'] for x in batch}:
+                      raise RuntimeError('Downloaded path set differs from batch manifest')
+                  # Verify source size/hash against the snapshot; changing files retry next run.
+                  for item in batch:
+                      path = item['Path']; fp = fingerprint(item); got = actual[path]
+                      if fp[0] != got[0] or (fp[1] and fp[1] != got[1]):
+                          raise RuntimeError('Source changed or hash mismatch: ' + path)
+                  git(repo, 'lfs', 'install', '--local', '--skip-smudge')
+                  attributes(repo, current)
+                  targets = ['new-idea/' + x['Path'] for x in batch]
+                  attr = filters(repo, targets)
+                  records, lfs_oids = [], []
+                  for item, dest in zip(batch, targets):
+                      rel = item['Path']; src = stage / rel
+                      if dest in current and current[dest][0] not in ('100644', '100755'):
+                          raise RuntimeError('Refusing to overwrite non-regular Git entry: ' + dest)
+                      mode = current.get(dest, ('100644', '', ''))[0]
+                      if slurm(rel) and attr[dest] != 'lfs':
+                          raise RuntimeError('Nested attributes override Slurm LFS rule: ' + dest)
+                      if attr[dest] == 'lfs':
+                          oid, lfs_id = lfs_blob(repo, src, dest)
+                          if lfs_id:
+                              lfs_oids.append(lfs_id)
+                      elif attr[dest] in ('unspecified', 'unset'):
+                          oid = git(repo, 'hash-object', '-w', '--no-filters', '--', str(src)).decode().strip()
+                      else:
+                          raise RuntimeError('Unexpected Git filter for ' + dest + ': ' + attr[dest])
+                      records.append((mode, oid, dest))
+                      state[rel] = {'fingerprint': fingerprint(item), 'blob': oid}
+                  state_data = (json.dumps({'version': 1, 'files': state}, sort_keys=True,
+                                           ensure_ascii=False, separators=(',', ':')) + '\n').encode()
+                  records.append(('100644', blob(repo, state_data), STATE))
+                  index_entries(repo, records)
+                  new_tree = git(repo, 'write-tree', '--missing-ok').decode().strip()
+                  parent = git(repo, 'rev-parse', 'HEAD').decode().strip()
+                  old_tree = git(repo, 'rev-parse', 'HEAD^{tree}').decode().strip()
+                  if new_tree == old_tree:
+                      return 0
+                  commit = git(repo, 'commit-tree', new_tree, '-p', parent, '-m',
+                               f'OneDrive new-idea sync: batch {number} ({len(batch)} files)').decode().strip()
+                  # Never permit a file deletion or unrelated change in this commit.
+                  changed = git(repo, 'diff-tree', '--no-commit-id', '--no-renames', '-r',
+                                '--name-status', '-z', parent, commit).split(b'\0')[:-1]
+                  allowed = set(targets) | {STATE, ATTR}
+                  if len(changed) % 2:
+                      raise RuntimeError('Unexpected diff format')
+                  for status, path in zip(changed[::2], changed[1::2]):
+                      if status not in (b'A', b'M') or path.decode() not in allowed:
+                          raise RuntimeError('Unexpected Git change: ' + repr((status, path)))
+                  # Upload actual LFS objects first, then the Git commit containing pointers.
+                  if lfs_oids:
+                      git(repo, 'lfs', 'push', '--object-id', 'origin', *sorted(set(lfs_oids)), capture=False)
+                  # Explicit object upload replaces pre-push hook scanning the entire partial clone.
+                  # Never force-push; a concurrent main update is a safe failure.
+                  git(repo, 'push', '--no-verify', 'origin', commit + ':refs/heads/main', capture=False)
+                  print(f'BATCH {number} COMMITTED: {commit}', flush=True)
+                  return len(batch)
+
+
+          def main():
+              WORK.mkdir(parents=True, exist_ok=True)
+              items = remote_listing()
+              with tempfile.TemporaryDirectory(prefix='plan-', dir=WORK) as tmp:
+                  repo = Path(tmp) / 'repo'; clone(repo)
+                  current = tree(repo); state = read_state(repo, current)
+                  pending = [x for x in items if needs_sync(x, state, current)]
+              print(f'Source: {len(items)} files, {sum(int(x["Size"]) for x in items)/1024**3:.3f} GiB')
+              print(f'Pending: {len(pending)} files, {sum(int(x["Size"]) for x in pending)/1024**3:.3f} GiB')
+              print(f'Pending Slurm logs: {sum(slurm(x["Path"]) for x in pending)}')
+              if not PUBLISH:
+                  print('PREVIEW ONLY: no changes pushed'); return
+              count = 0; published = 0
+              for batch in batches(pending):
+                  if (MAX_BATCHES and count >= MAX_BATCHES) or time.monotonic() >= DEADLINE:
+                      print('PAUSED: remaining files will be considered in the next run.'); return
+                  count += 1
+                  published += process(batch, count)
+              print(f'SYNC COMPLETE: {published} files processed in {count} batches.')
+
+          if __name__ == '__main__':
+              main()
+          PYTHON
